@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
 import { site } from '../data/site';
+import { minisnap } from '../data/minisnap';
 ---
 
 <Layout>
@@ -135,6 +136,72 @@ import { site } from '../data/site';
               </div>
             ))
           }
+        </div>
+      </section>
+      <section id="apps" aria-labelledby="apps-title" class="mb-16 sm:mb-20">
+        <h2 id="apps-title" class="font-display mb-2 text-2xl font-medium">Apps</h2>
+        <p class="mb-6 text-sm text-muted">
+          Small desktop tools I built for my own workflow and shared as open source.
+        </p>
+        <div
+          class="group relative rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent"
+        >
+          <div class="flex items-start gap-4">
+            <img
+              src={minisnap.iconUrl}
+              width="44"
+              height="44"
+              alt=""
+              class="h-11 w-11 shrink-0 rounded-lg"
+            />
+            <div class="min-w-0 flex-1">
+              <a
+                href={minisnap.baseUrl}
+                class="font-medium after:absolute after:inset-0 group-hover:text-accent"
+              >
+                {minisnap.name}
+              </a>
+              <span
+                class="ml-1.5 inline-block rounded bg-accent-soft px-1.5 py-0.5 align-middle text-[10px] font-medium tracking-wide text-accent uppercase"
+              >
+                New
+              </span>
+              <p class="mt-1 text-sm leading-snug text-secondary">
+                {minisnap.shortDescription}
+              </p>
+            </div>
+          </div>
+          <div
+            class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted"
+          >
+            <span class="flex flex-wrap gap-x-3 gap-y-1">
+              <a
+                href={minisnap.githubUrl}
+                target="_blank"
+                rel="noopener"
+                class="relative z-20 hover:text-accent hover:underline"
+              >
+                GitHub
+              </a>
+              <a
+                href={minisnap.releasesUrl}
+                target="_blank"
+                rel="noopener"
+                class="relative z-20 hover:text-accent hover:underline"
+              >
+                Releases
+              </a>
+              <a
+                href={minisnap.issuesUrl}
+                target="_blank"
+                rel="noopener"
+                class="relative z-20 hover:text-accent hover:underline"
+              >
+                Issues
+              </a>
+            </span>
+            <span>macOS · Rust · MIT</span>
+          </div>
         </div>
       </section>
     </main>
