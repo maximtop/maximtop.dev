@@ -1,0 +1,39 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  ogType?: 'website' | 'article';
+  articlePublishedTime?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+---
+
+<Layout {...Astro.props}>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-3">Skip to content</a>
+  <div class="mx-auto max-w-3xl px-6 py-10 sm:py-16">
+    <header class="mb-12 flex items-center justify-between gap-4 sm:mb-16">
+      <a href="/" class="text-xs tracking-[0.2em] text-muted transition-colors hover:text-accent">MAXIMTOP.DEV</a>
+      <ThemeToggle />
+    </header>
+    <main id="main-content">
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-line pt-8 pb-4 sm:mt-20">
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
+        <a href="/" class="hover:text-accent hover:underline">Home</a>
+        <a href="/talks/" class="hover:text-accent hover:underline">All talks</a>
+        <a href="https://github.com/maximtop" class="hover:text-accent hover:underline">GitHub</a>
+        <a href={`mailto:${site.email}`} class="hover:text-accent hover:underline">Email</a>
+      </nav>
+      <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
+    </footer>
+  </div>
+</Layout>

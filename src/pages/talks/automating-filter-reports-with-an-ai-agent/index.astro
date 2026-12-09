@@ -1,0 +1,128 @@
+---
+import TalksShell from '../../../components/TalksShell.astro';
+import { abds2026 as talk } from '../../../data/talks';
+
+const pageUrl = `https://maximtop.dev${talk.url}`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: talk.title,
+    description: talk.description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'en',
+    image: `https://maximtop.dev${talk.ogImage}`,
+    author: {
+      '@type': 'Person',
+      name: 'Maxim Topciu',
+      url: 'https://maximtop.dev/',
+    },
+    about: { '@type': 'SoftwareSourceCode', name: 'FiltersAgent', codeRepository: talk.githubUrl },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maximtop.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Talks', item: 'https://maximtop.dev/talks/' },
+      { '@type': 'ListItem', position: 3, name: talk.title, item: pageUrl },
+    ],
+  },
+];
+---
+
+<TalksShell
+  title={`${talk.title} · ABDS 2026 · Maxim Topciu`}
+  description={talk.description}
+  ogImage={talk.ogImage}
+  ogImageAlt="Maxim Topciu — Browser Extensions Team Lead"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  ogType="article"
+  structuredData={schema}
+>
+  <nav aria-label="Breadcrumb" class="mb-10 text-sm text-muted">
+    <a href="/" class="hover:text-accent hover:underline">Home</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <a href="/talks/" class="hover:text-accent hover:underline">Talks</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <span aria-current="page">ABDS 2026</span>
+  </nav>
+
+  <article>
+    <header>
+      <p class="mb-5 text-xs font-medium tracking-[0.14em] text-accent uppercase">{talk.conference}</p>
+      <h1 class="font-display text-4xl leading-[1.12] font-medium text-balance sm:text-5xl">{talk.title}</h1>
+      <p class="mt-6 text-sm leading-relaxed text-muted">
+        <time datetime={talk.date}>{talk.dateLabel}</time> · Zoku, {talk.location}<br />
+        Maxim Topciu · Browser Extensions Team Lead at AdGuard
+      </p>
+      <p class="mt-8 text-lg leading-relaxed text-secondary">
+        On 4 November, I spoke at the Ad Blocker Dev Summit in Copenhagen about FiltersAgent,
+        an AI agent we have been building at AdGuard. Preparing the talk meant finishing work on
+        the project and running benchmarks while the conference deadline was getting closer.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={talk.githubUrl} class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]">
+          FiltersAgent on GitHub <span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+        <a href={talk.scheduleUrl} class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium hover:border-accent hover:text-accent">Conference schedule</a>
+      </div>
+    </header>
+
+    <div class="talk-body mt-12 border-t border-line pt-10">
+      <h2>Why I chose this topic</h2>
+      <p>
+        I think large language models have reached a point where they can be useful for ad blocking.
+        FiltersAgent gave me a concrete way to explore that idea, and I wanted to share the work
+        at the summit.
+      </p>
+      <p>
+        Filter maintainers spend a lot of time investigating user reports: opening a website,
+        reproducing the problem, and finding out what caused it. The agent takes a first pass at
+        that work in a real browser. It tries to reproduce the report, investigates the cause,
+        proposes a filter rule, and checks the result using page information and screenshots.
+        A maintainer reviews the evidence and decides what to commit.
+      </p>
+
+      <h2>Preparing a talk about work still in progress</h2>
+      <p>
+        I prepared the talk in a rush. The project was still in development, so I had to speed up
+        both the work on the agent and the benchmark runs. For a while, I thought I might not
+        finish in time.
+      </p>
+      <p>
+        There were two things to get ready at once: the project itself and a talk explaining what
+        it could do. The presentation brought together a real report, the agent's investigation,
+        and the results of testing it on reports that maintainers had already fixed.
+      </p>
+
+      <h2>What I took away</h2>
+      <p>
+        My main takeaway was that there is still plenty to work on and improve. The tests showed
+        both useful results and cases the agent could not handle. Getting to the same page a user
+        saw can be difficult: regional content, CAPTCHAs, and sign-in requirements can stop an
+        investigation before there is even a rule to test.
+      </p>
+      <p>
+        I still think LLMs can be useful here. Working on the project and preparing the talk made
+        the remaining work clearer to me. There is more to improve in how the agent reproduces
+        problems and checks its proposed fixes, with maintainers reviewing the results.
+      </p>
+      <p>
+        The <a href={talk.githubUrl}>FiltersAgent repository</a> has the code and documentation.
+        You can also find the talk in the <a href={talk.scheduleUrl}>ABDS 2026 programme</a>.
+      </p>
+    </div>
+  </article>
+</TalksShell>
+
+<style>
+  .talk-body { color: var(--secondary); font-size: 1rem; line-height: 1.8; }
+  .talk-body h2 { margin: 2.75rem 0 1rem; color: var(--ink); font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 1.875rem); font-weight: 500; line-height: 1.3; }
+  .talk-body h2:first-child { margin-top: 0; }
+  .talk-body p { margin: 1rem 0; }
+  .talk-body a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .talk-body a:hover { text-decoration-color: var(--accent); }
+</style>

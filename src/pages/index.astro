@@ -2,7 +2,9 @@
 import Layout from '../layouts/Layout.astro';
 import Icon from '../components/Icon.astro';
 import ThemeToggle from '../components/ThemeToggle.astro';
+import TalkCard from '../components/TalkCard.astro';
 import { site } from '../data/site';
+import { talks } from '../data/talks';
 import { minisnap } from '../data/minisnap';
 ---
 
@@ -202,6 +204,15 @@ import { minisnap } from '../data/minisnap';
             </span>
             <span>macOS · Rust · MIT</span>
           </div>
+        </div>
+      </section>
+      <section aria-labelledby="talks-title" class="mb-16 sm:mb-20">
+        <div class="mb-6 flex items-baseline justify-between gap-4">
+          <h2 id="talks-title" class="font-display text-2xl font-medium">Talks</h2>
+          <a href="/talks/" class="text-sm text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent">All talks →</a>
+        </div>
+        <div class="space-y-5">
+          {talks.map((talk) => <TalkCard talk={talk} />)}
         </div>
       </section>
     </main>

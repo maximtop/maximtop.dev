@@ -1,0 +1,129 @@
+---
+import TalksShell from '../../../components/TalksShell.astro';
+import { afds2025 as talk } from '../../../data/talks';
+
+const pageUrl = `https://maximtop.dev${talk.url}`;
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: talk.title,
+    description: talk.description,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
+    inLanguage: 'en',
+    image: `https://maximtop.dev${talk.ogImage}`,
+    author: {
+      '@type': 'Person',
+      name: 'Maxim Topciu',
+      url: 'https://maximtop.dev/',
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maximtop.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Talks', item: 'https://maximtop.dev/talks/' },
+      { '@type': 'ListItem', position: 3, name: talk.title, item: pageUrl },
+    ],
+  },
+];
+---
+
+<TalksShell
+  title={`${talk.title} · AFDS 2025 · Maxim Topciu`}
+  description={talk.description}
+  ogImage={talk.ogImage}
+  ogImageAlt="Maxim Topciu — Browser Extensions Team Lead"
+  ogImageWidth={1200}
+  ogImageHeight={630}
+  ogType="article"
+  structuredData={schema}
+>
+  <nav aria-label="Breadcrumb" class="mb-10 text-sm text-muted">
+    <a href="/" class="hover:text-accent hover:underline">Home</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <a href="/talks/" class="hover:text-accent hover:underline">Talks</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <span aria-current="page">AFDS 2025</span>
+  </nav>
+
+  <article>
+    <header>
+      <p class="mb-5 text-xs font-medium tracking-[0.14em] text-accent uppercase">{talk.conference}</p>
+      <h1 class="font-display text-4xl leading-[1.12] font-medium text-balance sm:text-5xl">{talk.title}</h1>
+      <p class="mt-6 text-sm leading-relaxed text-muted">
+        <time datetime={talk.date}>{talk.dateLabel}</time> · {talk.location}<br />
+        Maxim Topciu · Browser Extensions Team Lead at AdGuard
+      </p>
+      <p class="mt-8 text-lg leading-relaxed text-secondary">
+        In October 2025, I gave my first conference talk at the Ad-Filtering Dev Summit in Limassol.
+        I spoke about experiments with LLMs for ad blocking: using the meaning of text and images
+        to decide what to hide on a page.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={talk.recordingUrl} class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]">
+          Watch the talk <span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+        <a href={talk.articleUrl} class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium hover:border-accent hover:text-accent">Read the AdGuard article</a>
+      </div>
+    </header>
+
+    <div class="talk-body mt-12 border-t border-line pt-10">
+      <h2>Finding a use for AI in ad blocking</h2>
+      <p>
+        With AI developing so quickly, I wanted to find a useful application for it in ad blockers.
+        My first idea was to go through every element on a page and let a model decide what should
+        be blocked. That turned out to be too slow and gave the model far too much work.
+      </p>
+      <p>
+        I moved to predefined selectors, much like the ones used in filter lists. They narrowed down
+        the elements to check, and the model could then assess their content. This felt closer to
+        something we could use in a product, although the speed was still not good enough.
+      </p>
+
+      <h2>What surprised me in the prototype</h2>
+      <p>
+        One unexpectedly difficult part was taking screenshots of elements outside the visible area
+        of the page. Chrome's{' '}<a href="https://developer.chrome.com/docs/extensions/reference/api/tabs/#method-captureVisibleTab"><code>captureVisibleTab</code></a>{' '}
+        captures the visible area. In my prototype, I ended up using the Debugger API to capture
+        elements beyond it, which required the extension's{' '}
+        <a href="https://developer.chrome.com/docs/extensions/reference/api/debugger"><code>debugger</code>{' '}permission</a>.{' '}
+        Getting an image to send to the model was a problem of its own.
+      </p>
+      <p>
+        I also enjoyed learning about embeddings, which were new to me. They represent text as
+        vectors that can be compared for similarity. In the experiment, I used that to compare
+        an element's text with a description of the content I wanted to hide. I liked being able
+        to try matching by meaning alongside prompts and image analysis.
+      </p>
+
+      <h2>Giving my first talk</h2>
+      <p>
+        I prepared in a rush. It was my first time giving a talk, and I was nervous at the beginning.
+        Afterwards, I felt it had gone well.
+      </p>
+      <p>
+        The experiments gave me something concrete to present, including the parts that were still
+        awkward or too slow. I had started by wanting to find a use for AI in ad blocking; by the
+        time of the talk, I had a prototype and a much clearer view of its practical limitations.
+      </p>
+      <p>
+        The{' '}<a href={talk.articleUrl}>AdGuard article</a>{' '}covers the experiments in more detail.
+        The{' '}<a href={talk.githubUrl}>source code is on GitHub</a>, and the{' '}
+        <a href={talk.recordingUrl}>talk recording is on YouTube</a>.
+      </p>
+    </div>
+  </article>
+</TalksShell>
+
+<style>
+  .talk-body { color: var(--secondary); font-size: 1rem; line-height: 1.8; }
+  .talk-body h2 { margin: 2.75rem 0 1rem; color: var(--ink); font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 1.875rem); font-weight: 500; line-height: 1.3; }
+  .talk-body h2:first-child { margin-top: 0; }
+  .talk-body p { margin: 1rem 0; }
+  .talk-body a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
+  .talk-body a:hover { text-decoration-color: var(--accent); }
+  .talk-body code { color: var(--ink); font-size: 0.875em; overflow-wrap: anywhere; }
+</style>
