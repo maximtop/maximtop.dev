@@ -71,6 +71,39 @@ const splitForHackerNewsOg = `<svg width="1200" height="630" xmlns="http://www.w
   <text x="1152" y="598" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ff761b">ADD TO CHROME</text>
 </svg>`;
 
+const minisnapPreview = await fs.readFile(
+  'src/assets/apps/minisnap/editor-preview.png',
+);
+const minisnapPreviewUrl =
+  `data:image/png;base64,${minisnapPreview.toString('base64')}`;
+
+const minisnapIcon = await fs.readFile('public/apps/minisnap/icon.svg');
+const minisnapIconUrl =
+  `data:image/svg+xml;base64,${minisnapIcon.toString('base64')}`;
+
+const minisnapOg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="minisnap-preview-clip">
+      <rect x="532" y="130" width="612" height="370" rx="16"/>
+    </clipPath>
+    <filter id="minisnap-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1c1b18" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="#faf8f4"/>
+  <text x="60" y="66" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#6f6a5d">MAXIMTOP.DEV</text>
+  <image href="${minisnapIconUrl}" x="60" y="104" width="80" height="80"/>
+  <text x="60" y="260" font-family="Georgia, serif" font-size="74" font-weight="500" fill="#1c1b18">Minisnap</text>
+  <text x="62" y="318" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">Lightweight macOS</text>
+  <text x="62" y="360" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">screenshot &amp; recording app</text>
+  <text x="62" y="432" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#5c594f">Pure Rust · Menu bar · Annotations</text>
+  <text x="62" y="466" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#5c594f">Silent screen recording · SFTP upload</text>
+  <text x="62" y="564" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2" fill="#6f6a5d">FREE · MIT LICENSE · APPLE SILICON</text>
+  <rect x="532" y="130" width="612" height="370" rx="16" fill="#ffffff" filter="url(#minisnap-shadow)"/>
+  <image href="${minisnapPreviewUrl}" x="532" y="130" width="612" height="370" preserveAspectRatio="xMidYMid meet" clip-path="url(#minisnap-preview-clip)"/>
+  <rect x="532" y="130" width="612" height="370" rx="16" fill="none" stroke="#e0dcd2" stroke-width="2"/>
+</svg>`;
+
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#0d7a5f"/>
   <rect x="10" y="22" width="44" height="20" rx="10" fill="#ffffff" opacity="0.3"/>
@@ -96,6 +129,12 @@ await sharp(Buffer.from(splitForHackerNewsOg), { density: 144 })
   .resize(1200, 630)
   .png()
   .toFile('public/extensions/split-for-hacker-news/og.png');
+
+await fs.mkdir('public/apps/minisnap', { recursive: true });
+await sharp(Buffer.from(minisnapOg), { density: 144 })
+  .resize(1200, 630)
+  .png()
+  .toFile('public/apps/minisnap/og.png');
 
 await sharp(Buffer.from(favicon), { density: 300 })
   .resize(180, 180)
