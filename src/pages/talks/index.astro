@@ -1,0 +1,23 @@
+---
+import TalksShell from '../../components/TalksShell.astro';
+import TalkCard from '../../components/TalkCard.astro';
+import { talks } from '../../data/talks';
+
+const description = 'Conference talks by Maxim Topciu about ad blocking, browser extensions, and AI-assisted filter maintenance.';
+---
+
+<TalksShell title="Talks by Maxim Topciu" description={description}>
+  <nav aria-label="Breadcrumb" class="mb-10 text-sm text-muted">
+    <a href="/" class="hover:text-accent hover:underline">Home</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <span aria-current="page">Talks</span>
+  </nav>
+  <h1 class="font-display text-5xl leading-tight font-medium sm:text-6xl">Talks</h1>
+  <p class="mt-5 max-w-[58ch] leading-relaxed text-secondary">Notes and experiments from my conference talks on ad blocking and browser tools.</p>
+  <section aria-labelledby="latest-talks" class="mt-12">
+    <h2 id="latest-talks" class="sr-only">Conference talks</h2>
+    <div class="space-y-5">
+      {talks.map((talk) => <TalkCard talk={talk} />)}
+    </div>
+  </section>
+</TalksShell>
