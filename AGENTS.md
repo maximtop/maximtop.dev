@@ -8,6 +8,15 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Deployment
+
+Production is https://maximtop.dev: the Cloudflare Worker `maximtop-dev` serves `dist/` (see `wrangler.jsonc`). Cloudflare Workers Builds builds and deploys every commit on `master`. There is no GitHub Action and no manual deploy step.
+
+- To publish a change, you MUST commit it on a branch, open a pull request, and merge it into `master`. A change that exists only in the working tree is not deployed, even when it looks right on the dev server.
+- You MUST NOT run `wrangler deploy` from a local checkout: it publishes files that are not in git, and the next merge replaces them.
+- After the merge, you MUST check that the `Workers Builds: maximtop-dev` check on the merge commit passed and that the changed pages return 200 on https://maximtop.dev. The deploy takes about a minute.
+- Before you finish, you MUST run `git status` and tell the user about every change left uncommitted in the working tree.
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
