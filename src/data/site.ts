@@ -1,3 +1,4 @@
+import { hideUpgradeButton } from './hide-upgrade-button';
 import { extensionStoreLinks } from './store-links';
 
 export const site = {
@@ -38,10 +39,10 @@ export const site = {
       storeLinks: Object.values(extensionStoreLinks.splitForHackerNews),
     },
     {
-      name: 'Hide Upgrade Button',
+      name: hideUpgradeButton.name,
       badge: 'New',
-      description: 'Hide the Upgrade and Ask Gemini buttons in Gmail, Drive, and Docs.',
-      url: '/extensions/hide-upgrade-button/',
+      description: hideUpgradeButton.summary,
+      url: hideUpgradeButton.baseUrl,
       icon: 'hide',
       meta: 'Product page',
       storeLinks: Object.values(extensionStoreLinks.hideUpgradeButton),

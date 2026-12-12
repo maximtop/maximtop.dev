@@ -3,7 +3,7 @@ import HideUpgradeButtonShell from '../../../../components/HideUpgradeButtonShel
 import { hideUpgradeButton } from '../../../../data/hide-upgrade-button';
 
 const description =
-  'Hide Upgrade Button privacy policy: no data collection or network requests, two local preferences, in-memory header processing, permissions, deletion, and contact details.';
+  'Read how Hide Upgrade Button stores settings on your device, uses optional access to YouTube and Google Calendar, and runs without data collection or network requests.';
 ---
 
 <HideUpgradeButtonShell
@@ -20,12 +20,12 @@ const description =
         Hide Upgrade Button Privacy Policy
       </h1>
       <p class="mt-6 text-sm text-muted">
-        Effective date: <time datetime="2026-08-21">August 21, 2026</time>
+        Effective date <time datetime="2026-12-12">December 12, 2026</time>
       </p>
       <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
-        Hide Upgrade Button for Gmail, Drive & Docs does not collect, transmit,
-        sell, or share any data. It makes no network requests. The only thing it
-        stores is your two on/off preferences, locally in your own browser.
+        {hideUpgradeButton.fullName} does not collect, transmit, sell, or share
+        any data. It makes no network requests. Your button preferences, announcement
+        and recovery state stay on your device.
       </p>
     </header>
 
@@ -34,8 +34,8 @@ const description =
       <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-secondary sm:grid-cols-2">
         <li class="rounded-lg bg-card/70 px-4 py-3">No accounts, analytics, telemetry, crash reporting, advertising, or identifiers</li>
         <li class="rounded-lg bg-card/70 px-4 py-3">No browsing history, email, document, file, or form contents are collected</li>
-        <li class="rounded-lg bg-card/70 px-4 py-3">Two on/off settings stay in local extension storage and cache</li>
-        <li class="rounded-lg bg-card/70 px-4 py-3">Header controls are inspected in memory; nothing is sent to a server</li>
+        <li class="rounded-lg bg-card/70 px-4 py-3">Button choices, announcement status, and recovery markers stay on your device</li>
+        <li class="rounded-lg bg-card/70 px-4 py-3">Supported controls are inspected in memory, including YouTube controls when enabled</li>
       </ul>
     </aside>
 
@@ -44,20 +44,32 @@ const description =
         <h2 id="processing-title" class="font-display text-3xl font-medium">What the extension processes</h2>
         <div class="mt-7 divide-y divide-line overflow-hidden rounded-xl border border-line">
           <div class="grid gap-2 bg-card p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">Your two settings</h3>
+            <h3 class="font-medium">Button choices</h3>
             <p class="text-sm leading-relaxed text-secondary">
-              “Hide the Upgrade button” and “Hide the Ask Gemini button” are each a single on/off value. They are stored in <code>chrome.storage.local</code>, private to this extension inside your browser profile, plus a copy in the extension’s own local cache so the popup can open instantly. Neither ever leaves your device.
+              Your on/off choices for Upgrade, Ask Gemini, Suggest file moves, and Ask YouTube are saved in <code>chrome.storage.local</code> in your browser profile. A local cache lets the popup show them promptly.
             </p>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">Header markup</h3>
+            <h3 class="font-medium">YouTube announcement</h3>
             <p class="text-sm leading-relaxed text-secondary">
-              To find the buttons, the content script inspects the header area of Gmail, Google Drive, Google Docs and, when you grant optional access, Google Calendar pages while they are open. This happens in memory only. Nothing it sees is recorded, persisted, or transmitted: it never reads your email, files, or documents, only the toolbar controls it exists to hide.
+              The extension stores whether the announcement is pending or finished, or when it first appeared in the popup.
+            </p>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Recovery</h3>
+            <p class="text-sm leading-relaxed text-secondary">
+              Local markers help the extension recover from optional access failures and restore hidden controls. If saving a YouTube choice fails, the extension keeps that choice locally so it can retry.
+            </p>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Page markup in memory</h3>
+            <p class="text-sm leading-relaxed text-secondary">
+              The extension inspects header controls in Gmail, Drive, Docs, and, with optional access, Calendar. It also checks My Drive toolbars. With optional YouTube access and hiding enabled, it inspects markup around search and the actions below videos to find both Ask controls. It never stores page HTML, viewed URLs, search queries, video titles or account details.
             </p>
           </div>
         </div>
         <p class="mt-5 leading-relaxed text-secondary">
-          The extension does not use <code>chrome.storage.sync</code> and does not send data to any server. There is no server.
+          Extension storage stays on your device. The extension leaves email, file, document, and calendar contents alone and sends no data to any server.
         </p>
       </section>
 
@@ -68,7 +80,7 @@ const description =
           <li>No analytics, telemetry, or crash reporting.</li>
           <li>No browsing history, email contents, document contents, or form input.</li>
           <li>No advertising, and no sharing or sale of data to third parties.</li>
-          <li>No remote code: every script the extension runs ships inside the Manifest V3 package, and nothing is loaded from the network.</li>
+          <li>No remote code. All scripts ship in the Manifest V3 package.</li>
         </ul>
       </section>
 
@@ -77,7 +89,7 @@ const description =
         <dl class="mt-7 divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
           <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">storage</code></dt>
-            <dd class="text-sm leading-relaxed text-secondary">Keeps your two toggle values on your device.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Keeps button preferences, announcement state, and recovery markers on your device.</dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">scripting</code></dt>
@@ -89,7 +101,11 @@ const description =
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">calendar.google.com</code> <span class="text-xs text-muted">(optional)</span></dt>
-            <dd class="text-sm leading-relaxed text-secondary">Works automatically after you enable Calendar once in the popup.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Lets the extension hide Upgrade after you grant access. Turning off Calendar support removes this permission.</dd>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+            <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">www.youtube.com</code> <span class="text-xs text-muted">(optional)</span></dt>
+            <dd class="text-sm leading-relaxed text-secondary">Lets the extension hide Ask YouTube next to search and Ask below videos after you grant access. Unchecking Ask YouTube restores both controls and keeps the permission. Revoke access in your browser’s extension settings.</dd>
           </div>
         </dl>
       </section>
@@ -97,7 +113,7 @@ const description =
       <section aria-labelledby="removing-title">
         <h2 id="removing-title" class="font-display text-3xl font-medium">Removing your data</h2>
         <p class="mt-5 leading-relaxed text-secondary">
-          Uninstall the extension from <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>about:addons</code> in Firefox. The browser deletes the extension’s storage together with it—that is all the data there is. Hidden buttons reappear when the pages are next reloaded or re-rendered.
+          Uninstall the extension from <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>about:addons</code> in Firefox. The browser deletes the extension’s local storage. Reload supported pages to restore any hidden buttons.
         </p>
       </section>
 
@@ -118,7 +134,7 @@ const description =
       <section aria-labelledby="affiliation-title">
         <h2 id="affiliation-title" class="font-display text-3xl font-medium">Affiliation</h2>
         <p class="mt-5 leading-relaxed text-secondary">
-          This project is independent. It is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, and Gemini are trademarks of Google LLC and are referenced only to describe compatibility.
+          This project is independent. It is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini, and YouTube are trademarks of Google LLC and are referenced only to describe compatibility.
         </p>
       </section>
     </div>
