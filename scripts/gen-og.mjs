@@ -19,7 +19,7 @@ const hideUpgradeButtonOg = `<svg width="1200" height="630" xmlns="http://www.w3
   <line x1="108" y1="232" x2="168" y2="164" stroke="#12837a" stroke-width="16" stroke-linecap="round"/>
   <line x1="108" y1="232" x2="168" y2="164" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
   <text x="250" y="185" font-family="Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="#ffffff">Hide Upgrade Button</text>
-  <text x="252" y="238" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#ccfbf1">for Gmail, Drive &amp; Docs</text>
+  <text x="252" y="238" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#ccfbf1">for Gmail, Drive &amp; More</text>
   <rect x="250" y="316" width="870" height="112" rx="24" fill="#ffffff"/>
   <rect x="286" y="350" width="42" height="42" rx="10" fill="#e5e7eb"/>
   <rect x="354" y="350" width="330" height="42" rx="21" fill="#eef1f5"/>

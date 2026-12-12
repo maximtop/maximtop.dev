@@ -13,8 +13,6 @@ const githubUrl = hideUpgradeButton.githubUrl;
 const privacyUrl = `${hideUpgradeButton.baseUrl}privacy/`;
 const supportUrl = `${hideUpgradeButton.baseUrl}support/`;
 const issuesUrl = hideUpgradeButton.issuesUrl;
-const description =
-  'Hide the Upgrade and Ask Gemini buttons in Gmail, Drive, and Docs, plus the Upgrade button in Calendar. Free, open-source browser extension with no tracking.';
 
 const products = [
   {
@@ -23,7 +21,8 @@ const products = [
   },
   {
     name: 'Google Drive',
-    description: 'Remove the upsell while browsing and organizing your files.',
+    description:
+      'In My Drive, hide the Ask Gemini and Suggest file moves chips above the file list and the Ask Gemini action for selected files.',
   },
   {
     name: 'Google Docs',
@@ -31,14 +30,18 @@ const products = [
   },
   {
     name: 'Google Calendar',
-    description: 'Optionally hide the Upgrade button after granting access once.',
+    description: 'Hide the Upgrade button after you grant optional Calendar access.',
+  },
+  {
+    name: 'YouTube',
+    description: 'On desktop YouTube, hide Ask YouTube next to search and Ask below videos.',
   },
 ];
 
 const permissions = [
   {
     name: 'storage',
-    description: 'Keeps your two on/off preferences locally in your browser.',
+    description: 'Keeps button preferences, announcement state, and recovery markers on your device.',
   },
   {
     name: 'scripting',
@@ -51,7 +54,7 @@ const permissions = [
   },
   {
     name: 'drive.google.com',
-    description: 'Lets the extension hide the selected header buttons in Google Drive only.',
+    description: 'Lets the extension hide selected controls in Google Drive headers and My Drive toolbars.',
   },
   {
     name: 'docs.google.com',
@@ -59,7 +62,11 @@ const permissions = [
   },
   {
     name: 'calendar.google.com',
-    description: 'Optional access, enabled once in the popup, for Google Calendar only.',
+    description: 'Optional access to hide Upgrade in Google Calendar.',
+  },
+  {
+    name: 'www.youtube.com',
+    description: 'Optional access to hide Ask YouTube next to search and Ask below videos.',
   },
 ];
 
@@ -67,9 +74,9 @@ const softwareApplicationSchema = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
   '@id': `${pageUrl}#software`,
-  name: 'Hide Upgrade Button for Gmail, Drive & Docs',
-  alternateName: 'Hide Upgrade Button',
-  description,
+  name: hideUpgradeButton.fullName,
+  alternateName: hideUpgradeButton.name,
+  description: hideUpgradeButton.summary,
   url: pageUrl,
   image: `${pageUrl}og.png`,
   applicationCategory: 'BrowserApplication',
@@ -96,8 +103,8 @@ const softwareApplicationSchema = {
 ---
 
 <HideUpgradeButtonShell
-  title="Hide Upgrade Button for Gmail, Drive & Docs"
-  description={description}
+  title={hideUpgradeButton.fullName}
+  description={hideUpgradeButton.summary}
   current="overview"
   structuredData={softwareApplicationSchema}
 >
@@ -112,12 +119,10 @@ const softwareApplicationSchema = {
               id="page-title"
               class="font-display max-w-4xl text-5xl leading-[1.04] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
             >
-              Hide Upgrade Button for Gmail, Drive & Docs
+              {hideUpgradeButton.fullName}
             </h1>
             <p class="mt-7 max-w-2xl text-lg leading-relaxed text-secondary sm:text-xl">
-              Remove the <strong class="font-medium text-ink">Upgrade</strong>{' '}and{' '}
-              <strong class="font-medium text-ink">Ask Gemini</strong>{' '}buttons from
-              Google’s headers — without tracking, data collection, or network requests.
+              {hideUpgradeButton.summary}
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-4">
               <a
@@ -192,9 +197,9 @@ const softwareApplicationSchema = {
       <section class="py-20 sm:py-28" aria-labelledby="products-title">
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Supported products</p>
         <h2 id="products-title" class="font-display text-3xl font-medium sm:text-4xl">
-          One clean header across Google’s workspace.
+          Where you can hide buttons
         </h2>
-        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {
             products.map((product) => (
               <article class="rounded-xl border border-line bg-card p-5">
@@ -213,30 +218,24 @@ const softwareApplicationSchema = {
           <div>
             <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Your choice</p>
             <h2 id="controls-title" class="font-display text-3xl font-medium sm:text-4xl">
-              Hide either button — or both.
+              Choose what to hide
             </h2>
             <p class="mt-5 leading-relaxed text-secondary">
-              Two simple toggles in the extension popup let you control each button independently. Both are on by default, and changes apply live to open tabs.
+              Open <strong>Buttons to hide</strong> in the extension popup and select the buttons you want to hide. Changes apply to open tabs without reloading.
             </p>
           </div>
           <div class="space-y-4">
-            <div class="flex items-center justify-between gap-5 rounded-xl border border-line bg-card p-5">
-              <div>
-                <h3 class="font-medium">Hide the Upgrade button</h3>
-                <p class="mt-1 text-sm text-secondary">Removes the persistent subscription upsell.</p>
-              </div>
-              <span aria-hidden="true" class="relative h-5 w-9 shrink-0 rounded-full bg-accent">
-                <span class="absolute top-0.5 left-4 h-4 w-4 rounded-full bg-white shadow-sm"></span>
-              </span>
+            <div class="rounded-xl border border-line bg-card p-5">
+              <h3 class="font-medium">YouTube access</h3>
+              <p class="mt-1 text-sm leading-relaxed text-secondary">
+                Select <strong>Ask YouTube</strong> in the popup or choose <strong>Enable on YouTube</strong> during setup. The first time, allow optional access to <code>https://www.youtube.com/*</code>. One checkbox hides both controls.
+              </p>
             </div>
-            <div class="flex items-center justify-between gap-5 rounded-xl border border-line bg-card p-5">
-              <div>
-                <h3 class="font-medium">Hide the Ask Gemini button</h3>
-                <p class="mt-1 text-sm text-secondary">Removes the neighboring AI promotion.</p>
-              </div>
-              <span aria-hidden="true" class="relative h-5 w-9 shrink-0 rounded-full bg-accent">
-                <span class="absolute top-0.5 left-4 h-4 w-4 rounded-full bg-white shadow-sm"></span>
-              </span>
+            <div class="rounded-xl border border-line bg-card p-5">
+              <h3 class="font-medium">Google Calendar access</h3>
+              <p class="mt-1 text-sm leading-relaxed text-secondary">
+                Use the separate <strong>Enable in Google Calendar</strong> switch to grant access for hiding Upgrade. Switching it off also removes Calendar access.
+              </p>
             </div>
           </div>
         </div>
@@ -249,7 +248,7 @@ const softwareApplicationSchema = {
             Your browsing stays in your browser.
           </h2>
           <p class="mt-5 max-w-3xl leading-relaxed text-secondary">
-            The extension has no server and makes no network requests. It inspects only the header controls it needs to hide, in memory, and never reads your email, files, or document contents.
+            The extension makes no network requests. It inspects supported controls only in memory, including the action below YouTube videos when hiding is enabled. It leaves email, files, and documents alone.
           </p>
           <div class="mt-8 grid gap-3 text-sm sm:grid-cols-2">
             <p class="rounded-lg bg-card/70 px-4 py-3">No analytics or telemetry</p>
@@ -273,7 +272,7 @@ const softwareApplicationSchema = {
             Why each permission is needed
           </h2>
           <p class="mt-5 leading-relaxed text-secondary">
-            The extension requests only the browser capabilities and Google sites required for its single purpose.
+            Calendar and YouTube access are optional and granted separately.
           </p>
         </div>
         <dl class="mt-8 divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
@@ -305,7 +304,7 @@ const softwareApplicationSchema = {
               What exactly does Hide Upgrade Button remove?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              It hides the Upgrade subscription button and the Ask Gemini button in Gmail, Google Drive, and Google Docs. It also hides the Upgrade button in Google Calendar after you grant optional access. The Upgrade and Ask Gemini settings can be enabled or disabled separately.
+              It hides Upgrade and Ask Gemini in Gmail, Google Drive, and Google Docs, plus Suggest file moves in My Drive. With the relevant access, it can also hide Upgrade in Google Calendar and both Ask controls on desktop YouTube.
             </p>
           </details>
           <details class="group py-5">
@@ -313,15 +312,15 @@ const softwareApplicationSchema = {
               Does the extension read my email, files, or documents?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              No. It looks only at toolbar controls in supported page headers. Nothing is recorded or transmitted, and there is no server to receive data.
+              No. It inspects only the markup needed to find supported controls, including toolbars in My Drive and the search and action areas on YouTube. It processes that markup in memory without storing or sending it.
             </p>
           </details>
           <details class="group py-5">
             <summary class="cursor-pointer list-none pr-8 font-medium marker:hidden">
-              Why does it need access to Google sites?
+              How do I restore the YouTube buttons?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              Required access lets its content script run on Gmail, Drive, and Docs, where it finds and hides the selected buttons. Calendar access is optional and starts only after you enable it once in the popup.
+              Unchecking <strong>Ask YouTube</strong> restores both controls immediately. Your browser keeps YouTube access so you can enable hiding again without another prompt. To remove the permission, revoke access in your browser’s extension settings.
             </p>
           </details>
           <details class="group py-5">
@@ -329,7 +328,7 @@ const softwareApplicationSchema = {
               What happens if Google changes its interface?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              The extension fails safely: if a match is ambiguous, it leaves the page unchanged. If a button comes back, report it in{' '}
+              The extension leaves ambiguous matches alone. If a button comes back, report it in{' '}
               <a class="text-accent underline underline-offset-4" href={issuesUrl} target="_blank" rel="noopener">GitHub Issues</a>{' '}
               and an extension update can restore hiding.
             </p>
@@ -339,10 +338,10 @@ const softwareApplicationSchema = {
 
       <section class="rounded-2xl bg-[#0f766e] px-6 py-12 text-center text-white sm:px-12 sm:py-16" aria-labelledby="install-title">
         <h2 id="install-title" class="font-display text-3xl font-medium sm:text-4xl">
-          A quieter Google header is one click away.
+          Install Hide Upgrade Button
         </h2>
         <p class="mx-auto mt-4 max-w-xl leading-relaxed text-[#ccfbf1]">
-          Install the free extension, keep both toggles on, and get back the space used by Upgrade and Ask Gemini.
+          Choose which buttons to hide in the popup. You can also enable hiding on desktop YouTube during setup.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
           <a
