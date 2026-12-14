@@ -2,7 +2,9 @@ import { extensionStoreLinks } from './store-links';
 
 export const hideUpgradeButton = {
   name: 'Hide Upgrade Button',
-  fullName: 'Hide Upgrade Button for Gmail, Drive & Docs',
+  fullName: 'Hide Upgrade Button for Gmail, Drive & More',
+  summary:
+    'Hide the Ask YouTube button next to search and Ask below videos. Hide Upgrade and Ask Gemini in Gmail, Drive and Docs.',
   baseUrl: '/extensions/hide-upgrade-button/',
   pageUrl: 'https://maximtop.dev/extensions/hide-upgrade-button/',
   storeUrl: extensionStoreLinks.hideUpgradeButton.chrome.url,

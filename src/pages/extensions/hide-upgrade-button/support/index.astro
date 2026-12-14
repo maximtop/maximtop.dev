@@ -3,15 +3,15 @@ import HideUpgradeButtonShell from '../../../../components/HideUpgradeButtonShel
 import { hideUpgradeButton } from '../../../../data/hide-upgrade-button';
 
 const description =
-  'Get Hide Upgrade Button support: check settings and site access, understand safe fallback behavior, and report a reproducible problem through GitHub Issues.';
+  'Get Hide Upgrade Button support. Check optional access for YouTube and Google Calendar, restore hidden buttons, or report a problem on GitHub.';
 
 const checks = [
   'Confirm the extension is enabled in your browser’s extensions page.',
-  'Open the extension popup and confirm the toggle for the visible button is on.',
-  'Confirm the page is Gmail, Google Drive, Google Docs, Sheets, Slides, or one of their home screens.',
-  'For Google Calendar, enable its optional access once in the extension popup.',
-  'Confirm whether the problem affects Upgrade, Ask Gemini, or both.',
-  'Note the extension version, browser, Google product, and exact steps before reporting the problem.',
+  'Open Buttons to hide in the extension popup and check the setting for the visible button.',
+  'Check that the page is Gmail, Google Drive, Docs, Sheets, Slides, one of their home screens, Google Calendar, or desktop YouTube.',
+  'For Calendar, use the separate Enable in Google Calendar switch in the popup to grant access.',
+  'For YouTube, open Buttons to hide → Ask YouTube in the popup or choose Enable on YouTube during setup. Allow access to www.youtube.com when your browser asks.',
+  'If you declined or dismissed the YouTube prompt, choose Ask YouTube again when you’re ready to grant access.',
 ];
 ---
 
@@ -36,7 +36,7 @@ const checks = [
     <section class="py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Quick diagnosis</p>
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">
-        Check these six things first
+        Check your settings and site access
       </h2>
       <ol class="mt-8 grid gap-4 sm:grid-cols-2">
         {
@@ -55,13 +55,13 @@ const checks = [
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="behavior-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Expected behavior</p>
       <h2 id="behavior-title" class="font-display text-3xl font-medium sm:text-4xl">
-        What happens when Google changes a header
+        How hiding and restoring buttons works
       </h2>
       <p class="mt-5 max-w-3xl leading-relaxed text-secondary">
-        The extension identifies buttons through accessible labels, roles, header scope, and locale-independent structural signals. It does not depend on Google’s obfuscated CSS class names.
+        On desktop YouTube, one setting hides Ask YouTube next to search and Ask below videos. Uncheck <strong>Ask YouTube</strong> to restore both controls immediately. The browser keeps YouTube access for next time. To remove the permission, revoke access in your browser’s extension settings.
       </p>
       <p class="mt-4 max-w-3xl leading-relaxed text-secondary">
-        When a match is ambiguous, the extension leaves the page unchanged rather than hide the wrong control. If Google changes its markup beyond recognition, the button may return until an extension update restores hiding.
+        The extension uses labels, roles, and page structure to identify supported controls. It leaves ambiguous matches alone. A change to the page can bring a button back until the extension is updated.
       </p>
     </section>
 
@@ -79,11 +79,11 @@ const checks = [
         <dl class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <dt class="font-medium">Environment</dt>
-            <dd class="text-sm leading-relaxed text-secondary">Browser and extension version, plus Gmail, Drive, Docs, Sheets, Slides, or Calendar.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Browser and extension version, and which Google service or desktop YouTube page you were using.</dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <dt class="font-medium">Button</dt>
-            <dd class="text-sm leading-relaxed text-secondary">Whether Upgrade, Ask Gemini, or both remain visible, and the current toggle state.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Include the button location and name, the current setting, and the permission state for YouTube or Calendar. For YouTube, say whether you saw it next to search, below a video, or in both places.</dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <dt class="font-medium">Reproduction</dt>
