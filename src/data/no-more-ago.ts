@@ -5,6 +5,7 @@ export const noMoreAgo = {
   baseUrl: '/extensions/no-more-ago/',
   pageUrl: 'https://maximtop.dev/extensions/no-more-ago/',
   storeUrl: extensionStoreLinks.noMoreAgo.chrome.url,
+  edgeStoreUrl: extensionStoreLinks.noMoreAgo.edge.url,
   firefoxStoreUrl: extensionStoreLinks.noMoreAgo.firefox.url,
   githubUrl: 'https://github.com/maximtop/no-more-ago',
   issuesUrl: 'https://github.com/maximtop/no-more-ago/issues/new',

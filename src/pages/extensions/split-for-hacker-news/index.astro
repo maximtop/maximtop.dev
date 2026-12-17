@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import SplitForHackerNewsShell from '../../../components/SplitForHackerNewsShell.astro';
+import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { splitForHackerNews } from '../../../data/split-for-hacker-news';
 import discussionResults from '../../../assets/extensions/split-for-hacker-news/discussion-results.png';
 import privateDefaults from '../../../assets/extensions/split-for-hacker-news/private-defaults.png';
@@ -113,33 +114,27 @@ const breadcrumbSchema = {
           News comments next to the article instead of switching back and forth.
         </p>
         <div class="mt-9 flex flex-wrap items-center gap-4">
-          <a
+          <StoreLinkButton
+            store="chrome"
             href={splitForHackerNews.storeUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#c2410c] px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#9a3412]"
-          >
-            Add to Chrome
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Add to Chrome"
+            badgeVariant="solid"
+            class="min-h-12 rounded-lg bg-[#c2410c] px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#9a3412]"
+          />
+          <StoreLinkButton
+            store="edge"
             href={splitForHackerNews.edgeStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Add to Edge
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Add to Edge"
+            badgeVariant="outline"
+            class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+          />
+          <StoreLinkButton
+            store="firefox"
             href={splitForHackerNews.firefoxStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Add to Firefox
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
+            label="Add to Firefox"
+            badgeVariant="outline"
+            class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+          />
           <a
             href={`${splitForHackerNews.baseUrl}find-hacker-news-discussion/`}
             class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
@@ -423,30 +418,27 @@ const breadcrumbSchema = {
         Install Split for Hacker News, open a public article, and choose where its exact discussion should appear.
       </p>
       <div class="mt-7 flex flex-wrap gap-4">
-        <a
+        <StoreLinkButton
+          store="chrome"
           href={splitForHackerNews.storeUrl}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#c2410c] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412]"
-        >
-          Add to Chrome ↗
-        </a>
-        <a
+          label="Add to Chrome"
+          badgeVariant="solid"
+          class="min-h-12 rounded-lg bg-[#c2410c] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#9a3412]"
+        />
+        <StoreLinkButton
+          store="edge"
           href={splitForHackerNews.edgeStoreUrl}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-        >
-          Add to Edge ↗
-        </a>
-        <a
+          label="Add to Edge"
+          badgeVariant="outline"
+          class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+        />
+        <StoreLinkButton
+          store="firefox"
           href={splitForHackerNews.firefoxStoreUrl}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-        >
-          Add to Firefox ↗
-        </a>
+          label="Add to Firefox"
+          badgeVariant="outline"
+          class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+        />
       </div>
     </div>
   </section>

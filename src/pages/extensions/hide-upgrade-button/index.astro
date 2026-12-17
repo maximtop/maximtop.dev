@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import beforeAfter from '../../../assets/extensions/hide-upgrade-button/before-after.png';
 import HideUpgradeButtonShell from '../../../components/HideUpgradeButtonShell.astro';
+import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { hideUpgradeButton } from '../../../data/hide-upgrade-button';
 import { extensionStoreLinks } from '../../../data/store-links';
 
@@ -125,33 +126,27 @@ const softwareApplicationSchema = {
               {hideUpgradeButton.summary}
             </p>
             <div class="mt-9 flex flex-wrap items-center gap-4">
-              <a
+              <StoreLinkButton
+                store="chrome"
                 href={storeUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] focus-visible:rounded-lg dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
-              >
-                Install from Chrome Web Store
-                <span aria-hidden="true" class="ml-2">↗</span>
-              </a>
-              <a
+                label="Install from Chrome Web Store"
+                badgeVariant="solid"
+                class="min-h-12 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] focus-visible:rounded-lg dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
+              />
+              <StoreLinkButton
+                store="firefox"
                 href={firefoxStoreUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-              >
-                Install from Firefox Add-ons
-                <span aria-hidden="true" class="ml-2">↗</span>
-              </a>
-              <a
+                label="Install from Firefox Add-ons"
+                badgeVariant="outline"
+                class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+              />
+              <StoreLinkButton
+                store="edge"
                 href={edgeStoreUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-              >
-                Install from Microsoft Edge Add-ons
-                <span aria-hidden="true" class="ml-2">↗</span>
-              </a>
+                label="Install from Microsoft Edge Add-ons"
+                badgeVariant="outline"
+                class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+              />
               <a
                 href={githubUrl}
                 target="_blank"
@@ -344,33 +339,27 @@ const softwareApplicationSchema = {
           Choose which buttons to hide in the popup. You can also enable hiding on desktop YouTube during setup.
         </p>
         <div class="mt-8 flex flex-wrap justify-center gap-4">
-          <a
+          <StoreLinkButton
+            store="chrome"
             href={storeUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#0f5f58] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
-          >
-            Install from Chrome Web Store
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Install from Chrome Web Store"
+            badgeVariant="inverted"
+            class="min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#0f5f58] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
+          />
+          <StoreLinkButton
+            store="firefox"
             href={firefoxStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
-          >
-            Install from Firefox Add-ons
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Install from Firefox Add-ons"
+            badgeVariant="inverted-outline"
+            class="min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+          />
+          <StoreLinkButton
+            store="edge"
             href={edgeStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
-          >
-            Install from Microsoft Edge Add-ons
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
+            label="Install from Microsoft Edge Add-ons"
+            badgeVariant="inverted-outline"
+            class="min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+          />
         </div>
       </section>
       <p class="mt-8 text-center text-sm text-secondary">

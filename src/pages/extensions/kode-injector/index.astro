@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import KodeInjectorShell from '../../../components/KodeInjectorShell.astro';
+import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { kodeInjector } from '../../../data/kode-injector';
 import promo from '../../../assets/extensions/kode-injector/promo.png';
 import screenshot from '../../../assets/extensions/kode-injector/screenshot.png';
@@ -126,33 +127,27 @@ const softwareApplicationSchema = {
           pasting the same snippet into DevTools after each reload.
         </p>
         <div class="mt-9 flex flex-wrap items-center gap-4">
-          <a
+          <StoreLinkButton
+            store="chrome"
             href={kodeInjector.storeUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
-          >
-            Add to Chrome
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Add to Chrome"
+            badgeVariant="solid"
+            class="min-h-12 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
+          />
+          <StoreLinkButton
+            store="edge"
             href={kodeInjector.edgeStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Add to Edge
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Add to Edge"
+            badgeVariant="outline"
+            class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+          />
+          <StoreLinkButton
+            store="firefox"
             href={kodeInjector.firefoxStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Add to Firefox
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
+            label="Add to Firefox"
+            badgeVariant="outline"
+            class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+          />
           <a
             href={`${kodeInjector.baseUrl}how-it-works/`}
             class="inline-flex min-h-12 items-center justify-center px-2 py-3 text-sm font-medium text-secondary transition-colors hover:text-accent"
@@ -325,33 +320,27 @@ const softwareApplicationSchema = {
       Add Kode Injector to Chrome or Microsoft Edge, connect a local JavaScript or CSS file, and keep your testing loop moving.
     </p>
     <div class="mt-8 flex flex-wrap justify-center gap-4">
-      <a
+      <StoreLinkButton
+        store="chrome"
         href={kodeInjector.storeUrl}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#0f5f58] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
-      >
-        Add to Chrome
-        <span aria-hidden="true" class="ml-2">↗</span>
-      </a>
-      <a
+        label="Add to Chrome"
+        badgeVariant="inverted"
+        class="min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#0f5f58] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
+      />
+      <StoreLinkButton
+        store="edge"
         href={kodeInjector.edgeStoreUrl}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
-      >
-        Add to Edge
-        <span aria-hidden="true" class="ml-2">↗</span>
-      </a>
-      <a
+        label="Add to Edge"
+        badgeVariant="inverted-outline"
+        class="min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+      />
+      <StoreLinkButton
+        store="firefox"
         href={kodeInjector.firefoxStoreUrl}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
-      >
-        Add to Firefox
-        <span aria-hidden="true" class="ml-2">↗</span>
-      </a>
+        label="Add to Firefox"
+        badgeVariant="inverted-outline"
+        class="min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+      />
       <a
         href={kodeInjector.githubUrl}
         target="_blank"

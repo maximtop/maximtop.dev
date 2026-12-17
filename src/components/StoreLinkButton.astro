@@ -1,0 +1,47 @@
+---
+interface Props {
+  store: 'chrome' | 'edge' | 'firefox';
+  href: string;
+  label: string;
+  class?: string;
+  badgeVariant?: 'solid' | 'outline' | 'inverted' | 'inverted-outline';
+}
+
+const {
+  store,
+  href,
+  label,
+  class: buttonClass,
+  badgeVariant = 'outline',
+} = Astro.props;
+
+const badgeClasses: Record<NonNullable<Props['badgeVariant']>, string> = {
+  solid: 'bg-black/20 dark:bg-black/10 text-current',
+  outline: 'bg-accent-soft text-accent',
+  inverted: 'bg-black/10 text-current',
+  'inverted-outline': 'bg-black/20 text-white',
+};
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  data-extradar-store={store}
+  data-extradar-label={label}
+  class:list={[
+    'inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1',
+    buttonClass,
+  ]}
+>
+  <span>{label}</span>
+  <span
+    data-extradar-badge={store}
+    hidden
+    class:list={[
+      'rounded px-1.5 py-0.5 font-mono text-xs leading-none tabular-nums whitespace-nowrap',
+      badgeClasses[badgeVariant],
+    ]}
+  ></span>
+  <span aria-hidden="true">↗</span>
+</a>
