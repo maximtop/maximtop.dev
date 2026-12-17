@@ -1,13 +1,13 @@
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
+
+const baseUrl = extensionStoreCatalog.splitForHackerNews.pagePath;
 
 export const splitForHackerNews = {
   name: 'Split for Hacker News',
-  baseUrl: '/extensions/split-for-hacker-news/',
-  pageUrl: 'https://maximtop.dev/extensions/split-for-hacker-news/',
-  findDiscussionUrl:
-    '/extensions/split-for-hacker-news/find-hacker-news-discussion/',
-  readSideBySideUrl:
-    '/extensions/split-for-hacker-news/read-comments-side-by-side/',
+  baseUrl,
+  pageUrl: `https://maximtop.dev${baseUrl}`,
+  findDiscussionUrl: `${baseUrl}find-hacker-news-discussion/`,
+  readSideBySideUrl: `${baseUrl}read-comments-side-by-side/`,
   storeUrl: extensionStoreLinks.splitForHackerNews.chrome.url,
   edgeStoreUrl: extensionStoreLinks.splitForHackerNews.edge.url,
   firefoxStoreUrl: extensionStoreLinks.splitForHackerNews.firefox.url,

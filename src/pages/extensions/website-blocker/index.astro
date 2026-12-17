@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import WebsiteBlockerShell from '../../../components/WebsiteBlockerShell.astro';
+import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { websiteBlocker } from '../../../data/website-blocker';
 import blockedList from '../../../assets/extensions/website-blocker/blocked-list.png';
 
@@ -110,33 +111,24 @@ const breadcrumbSchema = {
           reminder page instead of the site.
         </p>
         <div class="mt-9 flex flex-wrap items-center gap-4">
-          <a
+          <StoreLinkButton
+            store="chrome"
             href={websiteBlocker.storeUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
-          >
-            Add to Chrome
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Add to Chrome"
+            variant="primary"
+          />
+          <StoreLinkButton
+            store="firefox"
             href={websiteBlocker.firefoxStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Add to Firefox
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
-          <a
+            label="Add to Firefox"
+            variant="secondary"
+          />
+          <StoreLinkButton
+            store="edge"
             href={websiteBlocker.edgeStoreUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-          >
-            Add to Edge
-            <span aria-hidden="true" class="ml-2">↗</span>
-          </a>
+            label="Add to Edge"
+            variant="secondary"
+          />
           <a
             href={`${websiteBlocker.baseUrl}support/`}
             class="inline-flex min-h-12 items-center justify-center px-2 py-3 text-sm font-medium text-secondary transition-colors hover:text-accent"

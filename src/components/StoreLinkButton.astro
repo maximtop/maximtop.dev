@@ -1,0 +1,86 @@
+---
+import type { Store } from '../types/extradar';
+import {
+  EXTRADAR_BADGE_ATTR,
+  EXTRADAR_LABEL_ATTR,
+  EXTRADAR_STORE_ATTR,
+} from '../lib/extradar.mjs';
+
+interface Props {
+  store: Store;
+  href: string;
+  label: string;
+  class?: string;
+  variant?: 'primary' | 'solid' | 'secondary' | 'inverted' | 'inverted-outline';
+}
+
+const {
+  store,
+  href,
+  label,
+  class: extraClass,
+  variant = 'secondary',
+} = Astro.props;
+
+const variants: Record<
+  NonNullable<Props['variant']>,
+  { button: string; badge: string }
+> = {
+  primary: {
+    button:
+      'min-h-12 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]',
+    badge: 'bg-black/20 dark:bg-black/10 text-current',
+  },
+  solid: {
+    button: 'min-h-12 rounded-lg px-5 py-3 text-sm font-semibold text-white',
+    badge: 'bg-black/20 dark:bg-black/10 text-current',
+  },
+  secondary: {
+    button:
+      'min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent',
+    badge: 'bg-accent-soft text-accent',
+  },
+  inverted: {
+    button:
+      'min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5',
+    badge: 'bg-black/10 text-current',
+  },
+  'inverted-outline': {
+    button:
+      'min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white',
+    badge: 'bg-black/20 text-white',
+  },
+};
+
+const { button: buttonClass, badge: badgeClass } = variants[variant];
+const linkAttrs = {
+  [EXTRADAR_STORE_ATTR]: store,
+  [EXTRADAR_LABEL_ATTR]: label,
+};
+const badgeAttrs = {
+  [EXTRADAR_BADGE_ATTR]: store,
+};
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener"
+  {...linkAttrs}
+  class:list={[
+    'inline-flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1',
+    buttonClass,
+    extraClass,
+  ]}
+>
+  <span>{label}</span>
+  <span
+    {...badgeAttrs}
+    hidden
+    class:list={[
+      'rounded px-1.5 py-0.5 font-mono text-xs leading-none tabular-nums whitespace-nowrap',
+      badgeClass,
+    ]}
+  ></span>
+  <span aria-hidden="true">↗</span>
+</a>

@@ -1,9 +1,11 @@
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
+
+const baseUrl = extensionStoreCatalog.websiteBlocker.pagePath;
 
 export const websiteBlocker = {
   name: 'Website Blocker: MT',
-  baseUrl: '/extensions/website-blocker/',
-  pageUrl: 'https://maximtop.dev/extensions/website-blocker/',
+  baseUrl,
+  pageUrl: `https://maximtop.dev${baseUrl}`,
   storeUrl: extensionStoreLinks.websiteBlocker.chrome.url,
   edgeStoreUrl: extensionStoreLinks.websiteBlocker.edge.url,
   firefoxStoreUrl: extensionStoreLinks.websiteBlocker.firefox.url,

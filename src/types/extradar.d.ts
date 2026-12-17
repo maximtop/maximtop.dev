@@ -44,4 +44,19 @@ export interface StoreStatus {
     stale: boolean;
 }
 
+/**
+ * Published observations keyed by store and extension ID.
+ *
+ * This interface was referenced by `Extension`'s JSON-Schema
+ * via the `definition` "Versions".
+ */
+export interface Versions {
+    chrome?: VersionsById;
+    edge?: VersionsById;
+    firefox?: VersionsById;
+}
+export interface VersionsById {
+    [k: string]: StoreStatus;
+}
+
 export type Store = keyof Extension['stores'];

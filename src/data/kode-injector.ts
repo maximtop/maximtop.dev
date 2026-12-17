@@ -1,9 +1,11 @@
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
+
+const baseUrl = extensionStoreCatalog.kodeInjector.pagePath;
 
 export const kodeInjector = {
   name: 'Kode Injector',
-  baseUrl: '/extensions/kode-injector/',
-  pageUrl: 'https://maximtop.dev/extensions/kode-injector/',
+  baseUrl,
+  pageUrl: `https://maximtop.dev${baseUrl}`,
   storeUrl: extensionStoreLinks.kodeInjector.chrome.url,
   edgeStoreUrl: extensionStoreLinks.kodeInjector.edge.url,
   firefoxStoreUrl: extensionStoreLinks.kodeInjector.firefox.url,

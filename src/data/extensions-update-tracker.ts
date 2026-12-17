@@ -1,9 +1,11 @@
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
+
+const baseUrl = extensionStoreCatalog.extensionsUpdateTracker.pagePath;
 
 export const extensionsUpdateTracker = {
   name: 'Extensions Update Tracker',
-  baseUrl: '/extensions/update-tracker/',
-  pageUrl: 'https://maximtop.dev/extensions/update-tracker/',
+  baseUrl,
+  pageUrl: `https://maximtop.dev${baseUrl}`,
   chromeStoreUrl: extensionStoreLinks.extensionsUpdateTracker.chrome.url,
   edgeStoreUrl: extensionStoreLinks.extensionsUpdateTracker.edge.url,
   firefoxStoreUrl: extensionStoreLinks.extensionsUpdateTracker.firefox.url,
