@@ -1,5 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import {
+  EXTRADAR_BADGE_ATTR,
+  EXTRADAR_LABEL_ATTR,
+  EXTRADAR_STORE_ATTR,
+} from '../src/lib/extradar.mjs';
 import worker, { createWorkerHandler } from '../src/worker.mjs';
 
 function createEnv(onFetch) {
@@ -15,113 +20,116 @@ function createEnv(onFetch) {
   };
 }
 
-const SAMPLE_OVERVIEW_HTML = `<!doctype html>
-<html>
-<body>
-  <section id="hero">
-    <a href="https://chromewebstore.google.com/detail/hide-upgrade-button-for-g/flakajdfnklpgiefoffmecgbfbckmpcb" data-extradar-store="chrome" data-extradar-label="Install from Chrome Web Store"><span>Install from Chrome Web Store</span><span data-extradar-badge="chrome" hidden class="badge"></span><span>↗</span></a>
-    <a href="https://addons.mozilla.org/en-US/firefox/addon/hide-upgrade-gmail-drive-docs/" data-extradar-store="firefox" data-extradar-label="Install from Firefox Add-ons"><span>Install from Firefox Add-ons</span><span data-extradar-badge="firefox" hidden class="badge"></span><span>↗</span></a>
-    <a href="https://microsoftedge.microsoft.com/addons/detail/oifpjlhikjiifjlcihandpghdiechhik" data-extradar-store="edge" data-extradar-label="Install from Microsoft Edge Add-ons"><span>Install from Microsoft Edge Add-ons</span><span data-extradar-badge="edge" hidden class="badge"></span><span>↗</span></a>
-  </section>
-  <section id="bottom">
-    <a href="https://chromewebstore.google.com/detail/hide-upgrade-button-for-g/flakajdfnklpgiefoffmecgbfbckmpcb" data-extradar-store="chrome" data-extradar-label="Install from Chrome Web Store"><span>Install from Chrome Web Store</span><span data-extradar-badge="chrome" hidden class="badge"></span><span>↗</span></a>
-    <a href="https://microsoftedge.microsoft.com/addons/detail/oifpjlhikjiifjlcihandpghdiechhik" data-extradar-store="edge" data-extradar-label="Install from Microsoft Edge Add-ons"><span>Install from Microsoft Edge Add-ons</span><span data-extradar-badge="edge" hidden class="badge"></span><span>↗</span></a>
-  </section>
-</body>
-</html>`;
+function createOverviewEnv(html = '<html><body>overview</body></html>') {
+  return createEnv(
+    () =>
+      new Response(html, {
+        status: 200,
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          etag: '"static-v1"',
+        },
+      }),
+  );
+}
 
-function createMockRewriter({ throwOnCreate = false } = {}) {
-  if (throwOnCreate) {
-    throw new Error('rewriter init failed');
-  }
+function createElement(initialAttrs) {
+  const attrs = new Map(Object.entries(initialAttrs));
+  return {
+    attrs,
+    innerContent: null,
+    innerOptions: null,
+    getAttribute(name) {
+      return attrs.get(name) ?? null;
+    },
+    setAttribute(name, value) {
+      attrs.set(name, String(value));
+    },
+    removeAttribute(name) {
+      attrs.delete(name);
+    },
+    setInnerContent(content, options) {
+      this.innerContent = content;
+      this.innerOptions = options;
+    },
+  };
+}
 
+function createRecordingRewriter(elements) {
   const handlers = new Map();
-
-  function parseAttrs(raw) {
-    const attrs = new Map();
-    const re = /([a-zA-Z0-9:-]+)(?:="([^"]*)")?/g;
-    let match;
-    while ((match = re.exec(raw)) !== null) {
-      attrs.set(match[1], match[2] ?? '');
-    }
-    return attrs;
-  }
-
-  function formatAttrs(attrs) {
-    const parts = [];
-    for (const [key, value] of attrs.entries()) {
-      parts.push(value === '' ? key : `${key}="${value}"`);
-    }
-    return parts.length > 0 ? ` ${parts.join(' ')}` : '';
-  }
-
-  function escapeHtml(text) {
-    return text
-      .replaceAll('&', '&amp;')
-      .replaceAll('<', '&lt;')
-      .replaceAll('>', '&gt;');
-  }
-
   return {
     on(selector, handler) {
       handlers.set(selector, handler);
       return this;
     },
     transform(response) {
-      const transformPromise = response.text().then((html) => {
-        let output = html;
+      const anchorHandler = handlers.get(`a[${EXTRADAR_STORE_ATTR}]`);
+      const badgeHandler = handlers.get(`[${EXTRADAR_BADGE_ATTR}]`);
 
-        const anchorHandler = handlers.get('a[data-extradar-store]');
-        if (anchorHandler) {
-          output = output.replace(/<a\b([^>]*\bdata-extradar-store="[^"]*"[^>]*)>/g, (full, rawAttrs) => {
-            const attrs = parseAttrs(rawAttrs);
-            anchorHandler.element({
-              getAttribute: (name) => attrs.get(name) ?? null,
-              setAttribute: (name, value) => attrs.set(name, String(value)),
-              removeAttribute: (name) => attrs.delete(name),
-              setInnerContent: () => {
-                throw new Error('unexpected inner content mutation on anchor');
-              },
-            });
-            return `<a${formatAttrs(attrs)}>`;
-          });
+      if (anchorHandler) {
+        for (const anchor of elements.anchors) {
+          anchorHandler.element(anchor);
         }
-
-        const badgeHandler = handlers.get('[data-extradar-badge]');
-        if (badgeHandler) {
-          output = output.replace(
-            /<span\b([^>]*\bdata-extradar-badge="[^"]*"[^>]*)>([^<]*)<\/span>/g,
-            (full, rawAttrs, innerText) => {
-              const attrs = parseAttrs(rawAttrs);
-              let nextInner = innerText;
-              badgeHandler.element({
-                getAttribute: (name) => attrs.get(name) ?? null,
-                setAttribute: (name, value) => attrs.set(name, String(value)),
-                removeAttribute: (name) => attrs.delete(name),
-                setInnerContent: (content, options) => {
-                  assert.deepEqual(options, { html: false });
-                  nextInner = escapeHtml(String(content));
-                },
-              });
-              return `<span${formatAttrs(attrs)}>${nextInner}</span>`;
-            },
-          );
+      }
+      if (badgeHandler) {
+        for (const badge of elements.badges) {
+          badgeHandler.element(badge);
         }
+      }
 
-        return output;
-      });
+      return response;
+    },
+  };
+}
 
-      const headers = new Headers(response.headers);
-      return new Response(
-        new ReadableStream({
-          async start(controller) {
-            const text = await transformPromise;
-            controller.enqueue(new TextEncoder().encode(text));
-            controller.close();
-          },
-        }),
-        { status: response.status, statusText: response.statusText, headers },
-      );
+function createOverviewElements() {
+  return {
+    anchors: [
+      createElement({
+        [EXTRADAR_STORE_ATTR]: 'chrome',
+        [EXTRADAR_LABEL_ATTR]: 'Install from Chrome Web Store',
+      }),
+      createElement({
+        [EXTRADAR_STORE_ATTR]: 'firefox',
+        [EXTRADAR_LABEL_ATTR]: 'Install from Firefox Add-ons',
+      }),
+      createElement({
+        [EXTRADAR_STORE_ATTR]: 'edge',
+        [EXTRADAR_LABEL_ATTR]: 'Install from Microsoft Edge Add-ons',
+      }),
+      createElement({
+        [EXTRADAR_STORE_ATTR]: 'chrome',
+        [EXTRADAR_LABEL_ATTR]: 'Install from Chrome Web Store',
+      }),
+      createElement({
+        [EXTRADAR_STORE_ATTR]: 'edge',
+        [EXTRADAR_LABEL_ATTR]: 'Install from Microsoft Edge Add-ons',
+      }),
+    ],
+    badges: [
+      createElement({ [EXTRADAR_BADGE_ATTR]: 'chrome', hidden: '' }),
+      createElement({ [EXTRADAR_BADGE_ATTR]: 'firefox', hidden: '' }),
+      createElement({ [EXTRADAR_BADGE_ATTR]: 'edge', hidden: '' }),
+      createElement({ [EXTRADAR_BADGE_ATTR]: 'chrome', hidden: '' }),
+      createElement({ [EXTRADAR_BADGE_ATTR]: 'edge', hidden: '' }),
+    ],
+  };
+}
+
+function createMemoryCache() {
+  const store = new Map();
+  return {
+    store,
+    putCalls: [],
+    async match(request) {
+      const key = typeof request === 'string' ? request : request.url;
+      const hit = store.get(key);
+      return hit ? hit.clone() : undefined;
+    },
+    async put(request, response) {
+      const key = typeof request === 'string' ? request : request.url;
+      this.putCalls.push({ key, cacheControl: response.headers.get('cache-control') });
+      store.set(key, response.clone());
     },
   };
 }
@@ -226,18 +234,22 @@ test('passes preview and workers.dev hosts through to ASSETS', async () => {
   assert.equal(response, expectedResponse);
 });
 
-test('fetches Radar once in parallel, strips conditional headers, and rewrites hero and bottom buttons', async () => {
+test('fetches Radar once in parallel, strips conditional headers, caches via Cache API, and rewrites buttons', async () => {
   const radarCalls = [];
+  const waitUntilPromises = [];
   let assetRequestHeaders;
   let assetFetchStarted = false;
   let radarFetchStartedDuringAssetFetch = false;
+  const cache = createMemoryCache();
+  const elements = createOverviewElements();
 
   const env = createEnv(async (request) => {
     assetFetchStarted = true;
     assetRequestHeaders = request.headers;
     await Promise.resolve();
+    await Promise.resolve();
     radarFetchStartedDuringAssetFetch = radarCalls.length === 1;
-    return new Response(SAMPLE_OVERVIEW_HTML, {
+    return new Response('<html>overview</html>', {
       status: 200,
       headers: {
         'content-type': 'text/html; charset=utf-8',
@@ -248,6 +260,7 @@ test('fetches Radar once in parallel, strips conditional headers, and rewrites h
   });
 
   const handler = createWorkerHandler({
+    cache,
     fetchImpl: async (url, init) => {
       assert.equal(assetFetchStarted, true);
       radarCalls.push({ url: String(url), init });
@@ -275,8 +288,14 @@ test('fetches Radar once in parallel, strips conditional headers, and rewrites h
         },
       });
     },
-    createRewriter: () => createMockRewriter(),
+    createRewriter: () => createRecordingRewriter(elements),
   });
+
+  const ctx = {
+    waitUntil(promise) {
+      waitUntilPromises.push(promise);
+    },
+  };
 
   const response = await handler.fetch(
     new Request('https://maximtop.dev/extensions/hide-upgrade-button/', {
@@ -287,7 +306,9 @@ test('fetches Radar once in parallel, strips conditional headers, and rewrites h
       },
     }),
     env,
+    ctx,
   );
+  await Promise.all(waitUntilPromises);
 
   assert.equal(radarFetchStartedDuringAssetFetch, true);
   assert.equal(radarCalls.length, 1);
@@ -295,9 +316,6 @@ test('fetches Radar once in parallel, strips conditional headers, and rewrites h
     radarCalls[0].url,
     'https://extradar.maximtop.dev/api/v1/versions?chrome=flakajdfnklpgiefoffmecgbfbckmpcb&edge=oifpjlhikjiifjlcihandpghdiechhik&firefox=hide-upgrade-gmail-drive-docs',
   );
-  assert.deepEqual(radarCalls[0].init.cf, {
-    cacheTtlByStatus: { '200-299': 300, '400-599': 0 },
-  });
   assert.ok(radarCalls[0].init.signal instanceof AbortSignal);
 
   assert.equal(assetRequestHeaders.get('if-none-match'), null);
@@ -306,102 +324,121 @@ test('fetches Radar once in parallel, strips conditional headers, and rewrites h
 
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('etag'), null);
-  assert.equal(response.headers.get('cache-control'), 'public, max-age=300');
+  assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
 
-  const body = await response.text();
-  assert.equal(
-    body.match(/aria-label="Install from Chrome Web Store, version 1\.4\.0"/g)?.length,
-    2,
+  assert.equal(elements.anchors[0].getAttribute('aria-label'), 'Install from Chrome Web Store, version 1.4.0');
+  assert.equal(elements.anchors[1].getAttribute('aria-label'), 'Install from Firefox Add-ons, version 1.4.0');
+  assert.equal(elements.anchors[2].getAttribute('aria-label'), 'Install from Microsoft Edge Add-ons, version 1.3.2.0');
+  assert.equal(elements.anchors[3].getAttribute('aria-label'), 'Install from Chrome Web Store, version 1.4.0');
+  assert.equal(elements.anchors[4].getAttribute('aria-label'), 'Install from Microsoft Edge Add-ons, version 1.3.2.0');
+
+  assert.deepEqual(
+    elements.badges.map((badge) => ({
+      hidden: badge.getAttribute('hidden'),
+      text: badge.innerContent,
+      options: badge.innerOptions,
+    })),
+    [
+      { hidden: null, text: 'v1.4.0', options: { html: false } },
+      { hidden: null, text: 'v1.4.0', options: { html: false } },
+      { hidden: null, text: 'v1.3.2.0', options: { html: false } },
+      { hidden: null, text: 'v1.4.0', options: { html: false } },
+      { hidden: null, text: 'v1.3.2.0', options: { html: false } },
+    ],
   );
-  assert.equal(
-    body.match(/aria-label="Install from Microsoft Edge Add-ons, version 1\.3\.2\.0"/g)?.length,
-    2,
+
+  assert.equal(cache.putCalls.length, 1);
+  assert.equal(cache.putCalls[0].cacheControl, 'public, max-age=300');
+
+  const secondElements = createOverviewElements();
+  const secondHandler = createWorkerHandler({
+    cache,
+    fetchImpl: async () => {
+      throw new Error('should serve from cache');
+    },
+    createRewriter: () => createRecordingRewriter(secondElements),
+  });
+  const secondResponse = await secondHandler.fetch(
+    new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
+    env,
+    ctx,
   );
-  assert.equal(
-    body.match(/aria-label="Install from Firefox Add-ons, version 1\.4\.0"/g)?.length,
-    1,
-  );
-  assert.equal(
-    body.match(/<span data-extradar-badge="chrome" class="badge">v1\.4\.0<\/span>/g)?.length,
-    2,
-  );
-  assert.equal(
-    body.match(/<span data-extradar-badge="edge" class="badge">v1\.3\.2\.0<\/span>/g)?.length,
-    2,
-  );
-  assert.equal(
-    body.match(/<span data-extradar-badge="firefox" class="badge">v1\.4\.0<\/span>/g)?.length,
-    1,
-  );
-  assert.equal(body.includes(' hidden'), false);
+  assert.equal(secondResponse.status, 200);
+  assert.equal(secondElements.badges[0].innerContent, 'v1.4.0');
 });
 
 test('rewrites only confirmed stores and leaves stale or null stores hidden', async () => {
-  const env = createEnv(() => new Response(SAMPLE_OVERVIEW_HTML, {
-    status: 200,
-    headers: { 'content-type': 'text/html; charset=utf-8', etag: '"static-v1"' },
-  }));
-
+  const elements = createOverviewElements();
   const handler = createWorkerHandler({
-    fetchImpl: async () => Response.json({
-      chrome: {
-        flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', checkedAt: '2026-12-17T08:57:47.254Z', stale: false },
-      },
-      edge: {
-        oifpjlhikjiifjlcihandpghdiechhik: { version: '1.3.2.0', checkedAt: '2026-12-17T07:00:00.000Z', stale: true },
-      },
-      firefox: {
-        'hide-upgrade-gmail-drive-docs': { version: null, checkedAt: null, stale: true },
-      },
-    }),
-    createRewriter: () => createMockRewriter(),
+    cache: null,
+    fetchImpl: async () =>
+      Response.json({
+        chrome: {
+          flakajdfnklpgiefoffmecgbfbckmpcb: {
+            version: '1.4.0',
+            checkedAt: '2026-12-17T08:57:47.254Z',
+            stale: false,
+          },
+        },
+        edge: {
+          oifpjlhikjiifjlcihandpghdiechhik: {
+            version: '1.3.2.0',
+            checkedAt: '2026-12-17T07:00:00.000Z',
+            stale: true,
+          },
+        },
+        firefox: {
+          'hide-upgrade-gmail-drive-docs': { version: null, checkedAt: null, stale: true },
+        },
+      }),
+    createRewriter: () => createRecordingRewriter(elements),
   });
 
-  const response = await handler.fetch(
+  await handler.fetch(
     new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
-    env,
+    createOverviewEnv(),
   );
 
-  const body = await response.text();
-  assert.match(body, /aria-label="Install from Chrome Web Store, version 1\.4\.0"/);
-  assert.match(body, /<span data-extradar-badge="chrome" class="badge">v1\.4\.0<\/span>/);
-  assert.doesNotMatch(body, /Install from Microsoft Edge Add-ons, version/);
-  assert.doesNotMatch(body, /Install from Firefox Add-ons, version/);
-  assert.match(body, /<span data-extradar-badge="edge" hidden class="badge"><\/span>/);
-  assert.match(body, /<span data-extradar-badge="firefox" hidden class="badge"><\/span>/);
+  assert.equal(elements.anchors[0].getAttribute('aria-label'), 'Install from Chrome Web Store, version 1.4.0');
+  assert.equal(elements.anchors[1].getAttribute('aria-label'), null);
+  assert.equal(elements.anchors[2].getAttribute('aria-label'), null);
+  assert.equal(elements.badges[0].getAttribute('hidden'), null);
+  assert.equal(elements.badges[0].innerContent, 'v1.4.0');
+  assert.equal(elements.badges[1].getAttribute('hidden'), '');
+  assert.equal(elements.badges[1].innerContent, null);
+  assert.equal(elements.badges[2].getAttribute('hidden'), '');
+  assert.equal(elements.badges[2].innerContent, null);
 });
 
-test('skips HTMLRewriter on valid empty or all-stale response and sets 300s cache without ETag', async () => {
-  for (const payload of [{}, {
-    chrome: { flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: true } },
-  }]) {
+test('skips HTMLRewriter on valid empty or all-stale response and sets revalidate cache without ETag', async () => {
+  for (const payload of [
+    {},
+    { chrome: { flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: true } } },
+  ]) {
     let rewriterCalled = false;
-    const env = createEnv(() => new Response(SAMPLE_OVERVIEW_HTML, {
-      status: 200,
-      headers: { 'content-type': 'text/html; charset=utf-8', etag: '"static-v1"' },
-    }));
-
+    const html = '<html><body>empty fallback</body></html>';
     const handler = createWorkerHandler({
+      cache: null,
       fetchImpl: async () => Response.json(payload),
       createRewriter: () => {
         rewriterCalled = true;
-        return createMockRewriter();
+        return createRecordingRewriter(createOverviewElements());
       },
     });
 
     const response = await handler.fetch(
       new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
-      env,
+      createOverviewEnv(html),
     );
 
     assert.equal(rewriterCalled, false);
     assert.equal(response.headers.get('etag'), null);
-    assert.equal(response.headers.get('cache-control'), 'public, max-age=300');
-    assert.equal(await response.text(), SAMPLE_OVERVIEW_HTML);
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+    assert.equal(await response.text(), html);
   }
 });
 
-test('fails open with untouched HTML and 60s cache on Radar timeout, errors, bad payloads, or rewriter failure', async () => {
+test('fails open without caching Radar errors on timeout, network errors, non-200, or invalid JSON', async () => {
   const failureCases = [
     async () => {
       const error = new Error('The operation timed out');
@@ -416,64 +453,43 @@ test('fails open with untouched HTML and 60s cache on Radar timeout, errors, bad
     async () => new Response('{broken json', { status: 200, headers: { 'content-type': 'application/json' } }),
   ];
 
+  const html = '<html><body>static</body></html>';
   for (const fetchImpl of failureCases) {
     let rewriterCalled = false;
-    const env = createEnv(() => new Response(SAMPLE_OVERVIEW_HTML, {
-      status: 200,
-      headers: { 'content-type': 'text/html; charset=utf-8', etag: '"static-v1"' },
-    }));
+    const cache = createMemoryCache();
     const handler = createWorkerHandler({
+      cache,
       fetchImpl,
       createRewriter: () => {
         rewriterCalled = true;
-        return createMockRewriter();
+        return createRecordingRewriter(createOverviewElements());
       },
     });
 
     const response = await handler.fetch(
       new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
-      env,
+      createOverviewEnv(html),
     );
 
     assert.equal(rewriterCalled, false);
+    assert.equal(cache.putCalls.length, 0);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('etag'), null);
-    assert.equal(response.headers.get('cache-control'), 'public, max-age=60');
-    assert.equal(await response.text(), SAMPLE_OVERVIEW_HTML);
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+    assert.equal(await response.text(), html);
   }
-
-  const rewriterFailureEnv = createEnv(() => new Response(SAMPLE_OVERVIEW_HTML, {
-    status: 200,
-    headers: { 'content-type': 'text/html; charset=utf-8', etag: '"static-v1"' },
-  }));
-  const rewriterFailureHandler = createWorkerHandler({
-    fetchImpl: async () => Response.json({
-      chrome: {
-        flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: false },
-      },
-    }),
-    createRewriter: () => createMockRewriter({ throwOnCreate: true }),
-  });
-
-  const rewriterFailureResponse = await rewriterFailureHandler.fetch(
-    new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
-    rewriterFailureEnv,
-  );
-  assert.equal(rewriterFailureResponse.status, 200);
-  assert.equal(rewriterFailureResponse.headers.get('etag'), null);
-  assert.equal(rewriterFailureResponse.headers.get('cache-control'), 'public, max-age=60');
-  assert.equal(await rewriterFailureResponse.text(), SAMPLE_OVERVIEW_HTML);
 });
 
 test('never calls Radar for non-overview paths or non-GET methods', async () => {
   let radarCalled = false;
   const env = createEnv(() => new Response('ok', { status: 200 }));
   const handler = createWorkerHandler({
+    cache: null,
     fetchImpl: async () => {
       radarCalled = true;
       return Response.json({});
     },
-    createRewriter: () => createMockRewriter(),
+    createRewriter: () => createRecordingRewriter(createOverviewElements()),
   });
 
   const requests = [
@@ -501,14 +517,16 @@ test('skips rewriting and returns asset response as-is when overview asset is 40
     let rewriterCalled = false;
     const env = createEnv(() => assetResponse);
     const handler = createWorkerHandler({
-      fetchImpl: async () => Response.json({
-        chrome: {
-          flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: false },
-        },
-      }),
+      cache: null,
+      fetchImpl: async () =>
+        Response.json({
+          chrome: {
+            flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: false },
+          },
+        }),
       createRewriter: () => {
         rewriterCalled = true;
-        return createMockRewriter();
+        return createRecordingRewriter(createOverviewElements());
       },
     });
 

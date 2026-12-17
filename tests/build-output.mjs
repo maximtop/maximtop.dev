@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { extensionStoreCatalog } from '../src/data/store-links.mjs';
+import {
+  EXTRADAR_BADGE_ATTR,
+  EXTRADAR_LABEL_ATTR,
+  EXTRADAR_STORE_ATTR,
+} from '../src/lib/extradar.mjs';
 
 const DIST_DIR = new URL('../dist/', import.meta.url);
 
@@ -22,25 +27,25 @@ test('all 7 overview pages render store button and hidden badge hooks matching c
     for (const [store, link] of expectedStores) {
       assert.match(
         html,
-        new RegExp(`href="${escapeRegExp(link.url)}"[^>]*data-extradar-store="${store}"`),
-        `${key} is missing data-extradar-store="${store}" for ${link.url}`,
+        new RegExp(`href="${escapeRegExp(link.url)}"[^>]*${EXTRADAR_STORE_ATTR}="${store}"`),
+        `${key} is missing ${EXTRADAR_STORE_ATTR}="${store}" for ${link.url}`,
       );
       assert.match(
         html,
-        new RegExp(`data-extradar-store="${store}"[^>]*data-extradar-label="[^"]+"`),
-        `${key} is missing data-extradar-label on ${store}`,
+        new RegExp(`${EXTRADAR_STORE_ATTR}="${store}"[^>]*${EXTRADAR_LABEL_ATTR}="[^"]+"`),
+        `${key} is missing ${EXTRADAR_LABEL_ATTR} on ${store}`,
       );
       assert.match(
         html,
-        new RegExp(`<span[^>]*data-extradar-badge="${store}"[^>]*hidden[^>]*></span>`),
-        `${key} is missing hidden data-extradar-badge="${store}"`,
+        new RegExp(`<span[^>]*${EXTRADAR_BADGE_ATTR}="${store}"[^>]*hidden[^>]*></span>`),
+        `${key} is missing hidden ${EXTRADAR_BADGE_ATTR}="${store}"`,
       );
     }
 
     for (const store of ['chrome', 'edge', 'firefox']) {
       if (!Object.hasOwn(entry.stores, store)) {
         assert.equal(
-          html.includes(`data-extradar-store="${store}"`),
+          html.includes(`${EXTRADAR_STORE_ATTR}="${store}"`),
           false,
           `${key} unexpectedly includes ${store} button hook`,
         );
@@ -49,21 +54,28 @@ test('all 7 overview pages render store button and hidden badge hooks matching c
   }
 });
 
-test('no-more-ago overview page includes live Edge listing and omits review placeholder', async () => {
-  const html = await readDistHtml('/extensions/no-more-ago/');
+test('no-more-ago overview and support pages include live Edge listing and omit review placeholder', async () => {
+  const edgeUrl = extensionStoreCatalog.noMoreAgo.stores.edge.url;
+  const overviewHtml = await readDistHtml('/extensions/no-more-ago/');
   assert.ok(
-    html.includes(extensionStoreCatalog.noMoreAgo.stores.edge.url),
+    overviewHtml.includes(edgeUrl),
     'no-more-ago overview should link to the Microsoft Edge listing',
   );
   assert.equal(
-    html.includes('Edge listing in review'),
+    overviewHtml.includes('Edge listing in review'),
     false,
     'no-more-ago overview should no longer say Edge listing in review',
   );
   assert.equal(
-    html.includes('Microsoft Edge listing is still in review'),
+    overviewHtml.includes('Microsoft Edge listing is still in review'),
     false,
-    'no-more-ago bottom CTA should no longer say Edge listing is in review',
+    'no-more-ago bottom CTA should no longer say Edge listing in review',
+  );
+
+  const supportHtml = await readDistHtml('/extensions/no-more-ago/support/');
+  assert.ok(
+    supportHtml.includes(edgeUrl),
+    'no-more-ago support page should link to the Microsoft Edge listing',
   );
 });
 
@@ -71,14 +83,14 @@ test('homepage and extension subpages do not include extradar button hooks', asy
   for (const pagePath of ['/', '/extensions/hide-upgrade-button/privacy/']) {
     const html = await readDistHtml(pagePath);
     assert.equal(
-      html.includes('data-extradar-store'),
+      html.includes(EXTRADAR_STORE_ATTR),
       false,
-      `${pagePath} should not contain data-extradar-store`,
+      `${pagePath} should not contain ${EXTRADAR_STORE_ATTR}`,
     );
     assert.equal(
-      html.includes('data-extradar-badge'),
+      html.includes(EXTRADAR_BADGE_ATTR),
       false,
-      `${pagePath} should not contain data-extradar-badge`,
+      `${pagePath} should not contain ${EXTRADAR_BADGE_ATTR}`,
     );
   }
 });

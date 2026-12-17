@@ -90,22 +90,19 @@ const softwareApplicationSchema = {
             store="chrome"
             href={noMoreAgo.storeUrl}
             label="Add to Chrome"
-            badgeVariant="solid"
-            class="min-h-12 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
+            variant="primary"
           />
           <StoreLinkButton
             store="firefox"
             href={noMoreAgo.firefoxStoreUrl}
             label="Add to Firefox"
-            badgeVariant="outline"
-            class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+            variant="secondary"
           />
           <StoreLinkButton
             store="edge"
             href={noMoreAgo.edgeStoreUrl}
             label="Add to Edge"
-            badgeVariant="outline"
-            class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+            variant="secondary"
           />
         </div>
         <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted" aria-label="Extension highlights">
@@ -229,22 +226,22 @@ const softwareApplicationSchema = {
         store="chrome"
         href={noMoreAgo.storeUrl}
         label="Chrome Web Store"
-        badgeVariant="inverted"
-        class="min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#166534] transition-transform hover:-translate-y-0.5"
+        variant="inverted"
+        class="text-[#166534]"
       />
       <StoreLinkButton
         store="firefox"
         href={noMoreAgo.firefoxStoreUrl}
         label="Firefox Add-ons"
-        badgeVariant="inverted-outline"
-        class="min-h-12 rounded-lg border border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        variant="inverted-outline"
+        class="border-white/50 font-semibold hover:bg-white/10"
       />
       <StoreLinkButton
         store="edge"
         href={noMoreAgo.edgeStoreUrl}
         label="Microsoft Edge Add-ons"
-        badgeVariant="inverted-outline"
-        class="min-h-12 rounded-lg border border-white/50 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+        variant="inverted-outline"
+        class="border-white/50 font-semibold hover:bg-white/10"
       />
     </div>
   </section>

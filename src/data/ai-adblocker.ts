@@ -1,11 +1,13 @@
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 import icon from '../assets/extensions/ai-adblocker/icon.png';
 import ogImage from '../assets/extensions/ai-adblocker/og.png';
 
+const baseUrl = extensionStoreCatalog.aiAdBlocker.pagePath;
+
 export const aiAdBlocker = {
   name: 'AI AdBlocker',
-  baseUrl: '/extensions/ai-adblocker/',
-  pageUrl: 'https://maximtop.dev/extensions/ai-adblocker/',
+  baseUrl,
+  pageUrl: `https://maximtop.dev${baseUrl}`,
   storeUrl: extensionStoreLinks.aiAdBlocker.chrome.url,
   githubUrl: 'https://github.com/maximtop/ai-blocker-experiment',
   issuesUrl: 'https://github.com/maximtop/ai-blocker-experiment/issues/new',

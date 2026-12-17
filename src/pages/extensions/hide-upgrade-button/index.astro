@@ -130,22 +130,20 @@ const softwareApplicationSchema = {
                 store="chrome"
                 href={storeUrl}
                 label="Install from Chrome Web Store"
-                badgeVariant="solid"
-                class="min-h-12 rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] focus-visible:rounded-lg dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
+                variant="primary"
+                class="focus-visible:rounded-lg"
               />
               <StoreLinkButton
                 store="firefox"
                 href={firefoxStoreUrl}
                 label="Install from Firefox Add-ons"
-                badgeVariant="outline"
-                class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+                variant="secondary"
               />
               <StoreLinkButton
                 store="edge"
                 href={edgeStoreUrl}
                 label="Install from Microsoft Edge Add-ons"
-                badgeVariant="outline"
-                class="min-h-12 rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+                variant="secondary"
               />
               <a
                 href={githubUrl}
@@ -343,22 +341,20 @@ const softwareApplicationSchema = {
             store="chrome"
             href={storeUrl}
             label="Install from Chrome Web Store"
-            badgeVariant="inverted"
-            class="min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#0f5f58] transition-transform hover:-translate-y-0.5 focus-visible:outline-white"
+            variant="inverted"
+            class="text-[#0f5f58] focus-visible:outline-white"
           />
           <StoreLinkButton
             store="firefox"
             href={firefoxStoreUrl}
             label="Install from Firefox Add-ons"
-            badgeVariant="inverted-outline"
-            class="min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+            variant="inverted-outline"
           />
           <StoreLinkButton
             store="edge"
             href={edgeStoreUrl}
             label="Install from Microsoft Edge Add-ons"
-            badgeVariant="inverted-outline"
-            class="min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+            variant="inverted-outline"
           />
         </div>
       </section>

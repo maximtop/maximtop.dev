@@ -1,26 +1,24 @@
 import {
-  EXTRADAR_ORIGIN,
+  EXTRADAR_BADGE_ATTR,
+  EXTRADAR_LABEL_ATTR,
+  EXTRADAR_STORE_ATTR,
   buildVersionsUrl,
   getExtensionForPath,
+  getStoreButtonUpdate,
   resolveConfirmedVersions,
 } from './lib/extradar.mjs';
 
 const CANONICAL_HOST = 'maximtop.dev';
 const WWW_HOST = `www.${CANONICAL_HOST}`;
 const DEFAULT_TIMEOUT_MS = 1500;
-const OVERVIEW_CACHE_CONTROL = 'public, max-age=300';
-const FALLBACK_CACHE_CONTROL = 'public, max-age=60';
-const RADAR_FETCH_CACHE = {
-  cacheTtlByStatus: {
-    '200-299': 300,
-    '400-599': 0,
-  },
-};
+const OVERVIEW_CACHE_CONTROL = 'public, max-age=0, must-revalidate';
+const RADAR_CACHE_CONTROL = 'public, max-age=300';
 
-function createOverviewResponse(assetResponse, cacheControl) {
+function createOverviewResponse(assetResponse) {
   const headers = new Headers(assetResponse.headers);
+  // Drop static ETag so browsers do not revalidate against the unrewritten asset.
   headers.delete('etag');
-  headers.set('cache-control', cacheControl);
+  headers.set('cache-control', OVERVIEW_CACHE_CONTROL);
   return new Response(assetResponse.body, {
     status: assetResponse.status,
     statusText: assetResponse.statusText,
@@ -32,45 +30,72 @@ function getMediaType(response) {
   return response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() ?? '';
 }
 
-async function fetchConfirmedVersions(extension, { fetchImpl, timeoutMs, extradarOrigin }) {
-  const versionsUrl = buildVersionsUrl(extension, extradarOrigin);
+async function fetchConfirmedVersions(extension, { fetchImpl, cache, timeoutMs, ctx }) {
+  const versionsUrl = buildVersionsUrl(extension);
+  const cacheKey = new Request(versionsUrl, { method: 'GET' });
+
+  if (cache) {
+    try {
+      const cached = await cache.match(cacheKey);
+      if (cached) {
+        const payload = await cached.json();
+        return resolveConfirmedVersions(extension, payload);
+      }
+    } catch (error) {
+      console.warn(`Extension Radar cache read failed for ${extension.key}:`, error);
+    }
+  }
 
   try {
-    const init = { cf: RADAR_FETCH_CACHE };
-    if (timeoutMs > 0) {
-      init.signal = AbortSignal.timeout(timeoutMs);
-    }
-
-    const response = await fetchImpl(versionsUrl, init);
+    const response = await fetchImpl(versionsUrl, {
+      signal: AbortSignal.timeout(timeoutMs),
+    });
     if (response.status !== 200) {
+      await response.body?.cancel();
       console.warn(`Extension Radar returned ${response.status} for ${extension.key}`);
-      return { confirmedVersions: {}, ok: false };
+      return {};
     }
 
     if (getMediaType(response) !== 'application/json') {
+      await response.body?.cancel();
       console.warn(`Extension Radar returned non-JSON response for ${extension.key}`);
-      return { confirmedVersions: {}, ok: false };
+      return {};
     }
 
     const payload = await response.json();
-    return {
-      confirmedVersions: resolveConfirmedVersions(extension, payload),
-      ok: true,
-    };
+    if (cache) {
+      const cacheResponse = new Response(JSON.stringify(payload), {
+        status: 200,
+        headers: {
+          'content-type': 'application/json',
+          'cache-control': RADAR_CACHE_CONTROL,
+        },
+      });
+      const putPromise = cache.put(cacheKey, cacheResponse).catch((error) => {
+        console.warn(`Extension Radar cache write failed for ${extension.key}:`, error);
+      });
+      if (ctx?.waitUntil) {
+        ctx.waitUntil(putPromise);
+      } else {
+        await putPromise;
+      }
+    }
+
+    return resolveConfirmedVersions(extension, payload);
   } catch (error) {
     console.warn(`Extension Radar lookup failed for ${extension.key}:`, error);
-    return { confirmedVersions: {}, ok: false };
+    return {};
   }
 }
 
 export function createWorkerHandler({
   fetchImpl = globalThis.fetch,
   createRewriter = () => new HTMLRewriter(),
+  cache = globalThis.caches?.default ?? null,
   timeoutMs = DEFAULT_TIMEOUT_MS,
-  extradarOrigin = EXTRADAR_ORIGIN,
 } = {}) {
   return {
-    async fetch(request, env) {
+    async fetch(request, env, ctx) {
       const url = new URL(request.url);
 
       if (url.hostname === WWW_HOST) {
@@ -89,60 +114,54 @@ export function createWorkerHandler({
         return env.ASSETS.fetch(request);
       }
 
+      // Strip conditional headers so ASSETS returns a 200 HTML body rather than a 304 to rewrite.
       const assetHeaders = new Headers(request.headers);
       assetHeaders.delete('if-none-match');
       assetHeaders.delete('if-modified-since');
       const assetRequest = new Request(request, { headers: assetHeaders });
 
-      const [assetResponse, radarResult] = await Promise.all([
+      const [assetResponse, confirmedVersions] = await Promise.all([
         env.ASSETS.fetch(assetRequest),
-        fetchConfirmedVersions(extension, { fetchImpl, timeoutMs, extradarOrigin }),
+        fetchConfirmedVersions(extension, { fetchImpl, cache, timeoutMs, ctx }),
       ]);
 
       if (assetResponse.status !== 200 || getMediaType(assetResponse) !== 'text/html') {
         return assetResponse;
       }
 
-      const { confirmedVersions, ok } = radarResult;
-      if (Object.keys(confirmedVersions).length === 0) {
-        return createOverviewResponse(
-          assetResponse,
-          ok ? OVERVIEW_CACHE_CONTROL : FALLBACK_CACHE_CONTROL,
-        );
+      const versions = new Map(Object.entries(confirmedVersions));
+      if (versions.size === 0) {
+        return createOverviewResponse(assetResponse);
       }
 
-      try {
-        const rewriter = createRewriter();
-        rewriter.on('a[data-extradar-store]', {
-          element(element) {
-            const store = element.getAttribute('data-extradar-store');
-            const label = element.getAttribute('data-extradar-label');
-            const version = store && Object.hasOwn(confirmedVersions, store)
-              ? confirmedVersions[store]
-              : undefined;
-            if (version && label) {
-              element.setAttribute('aria-label', `${label}, version ${version}`);
-            }
-          },
-        });
-        rewriter.on('[data-extradar-badge]', {
-          element(element) {
-            const store = element.getAttribute('data-extradar-badge');
-            const version = store && Object.hasOwn(confirmedVersions, store)
-              ? confirmedVersions[store]
-              : undefined;
-            if (version) {
-              element.removeAttribute('hidden');
-              element.setInnerContent(`v${version}`, { html: false });
-            }
-          },
-        });
+      const rewriter = createRewriter();
+      rewriter.on(`a[${EXTRADAR_STORE_ATTR}]`, {
+        element(element) {
+          const update = getStoreButtonUpdate(
+            element.getAttribute(EXTRADAR_STORE_ATTR),
+            element.getAttribute(EXTRADAR_LABEL_ATTR),
+            versions,
+          );
+          if (update?.ariaLabel) {
+            element.setAttribute('aria-label', update.ariaLabel);
+          }
+        },
+      });
+      rewriter.on(`[${EXTRADAR_BADGE_ATTR}]`, {
+        element(element) {
+          const update = getStoreButtonUpdate(
+            element.getAttribute(EXTRADAR_BADGE_ATTR),
+            null,
+            versions,
+          );
+          if (update) {
+            element.removeAttribute('hidden');
+            element.setInnerContent(update.badgeText, { html: false });
+          }
+        },
+      });
 
-        return rewriter.transform(createOverviewResponse(assetResponse, OVERVIEW_CACHE_CONTROL));
-      } catch (error) {
-        console.warn(`HTMLRewriter failed for ${extension.key}:`, error);
-        return createOverviewResponse(assetResponse, FALLBACK_CACHE_CONTROL);
-      }
+      return rewriter.transform(createOverviewResponse(assetResponse));
     },
   };
 }

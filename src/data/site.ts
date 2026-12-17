@@ -1,5 +1,5 @@
 import { hideUpgradeButton } from './hide-upgrade-button';
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 export const site = {
   name: 'Maxim Topciu',
@@ -25,7 +25,7 @@ export const site = {
       name: 'No More Ago',
       badge: 'New',
       description: 'Replace trusted relative timestamps with exact dates.',
-      url: '/extensions/no-more-ago/',
+      url: extensionStoreCatalog.noMoreAgo.pagePath,
       icon: 'clock',
       storeLinks: Object.values(extensionStoreLinks.noMoreAgo),
     },
@@ -33,7 +33,7 @@ export const site = {
       name: 'Split for Hacker News',
       badge: 'New',
       description: 'Find exact Hacker News discussions and read them beside the article.',
-      url: '/extensions/split-for-hacker-news/',
+      url: extensionStoreCatalog.splitForHackerNews.pagePath,
       icon: 'comments',
       meta: 'Product page',
       storeLinks: Object.values(extensionStoreLinks.splitForHackerNews),
@@ -50,7 +50,7 @@ export const site = {
     {
       name: 'Extensions Update Tracker',
       description: 'Track browser extension updates and review local version history.',
-      url: '/extensions/update-tracker/',
+      url: extensionStoreCatalog.extensionsUpdateTracker.pagePath,
       icon: 'refresh',
       meta: 'Product page',
       storeLinks: Object.values(extensionStoreLinks.extensionsUpdateTracker),
@@ -59,14 +59,14 @@ export const site = {
       name: 'AI AdBlocker',
       badge: 'Experimental',
       description: 'Experiment with AI rules that blur selected ads and unwanted content.',
-      url: '/extensions/ai-adblocker/',
+      url: extensionStoreCatalog.aiAdBlocker.pagePath,
       icon: 'bot',
       storeLinks: Object.values(extensionStoreLinks.aiAdBlocker),
     },
     {
       name: 'Kode Injector',
       description: 'Inject JavaScript and CSS from local files into websites.',
-      url: '/extensions/kode-injector/',
+      url: extensionStoreCatalog.kodeInjector.pagePath,
       icon: 'code',
       meta: 'Product page',
       storeLinks: Object.values(extensionStoreLinks.kodeInjector),
@@ -74,7 +74,7 @@ export const site = {
     {
       name: 'Website Blocker: MT',
       description: 'Stay focused by blocking distracting websites.',
-      url: '/extensions/website-blocker/',
+      url: extensionStoreCatalog.websiteBlocker.pagePath,
       icon: 'ban',
       storeLinks: Object.values(extensionStoreLinks.websiteBlocker),
     },

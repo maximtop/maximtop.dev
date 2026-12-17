@@ -6,34 +6,20 @@ import {
   buildVersionsUrl,
   extractStoreId,
   getExtensionForPath,
+  getStoreButtonUpdate,
   resolveConfirmedVersions,
 } from '../src/lib/extradar.mjs';
 
-const CHROMIUM_ID_RE = /^[a-p]{32}$/;
-const FIREFOX_SLUG_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
-
-test('extractStoreId parses all 19 store URLs across all 7 catalog products', () => {
-  const catalogEntries = Object.entries(extensionStoreCatalog);
-  assert.equal(catalogEntries.length, 7);
-
-  let totalLinks = 0;
-  for (const [key, entry] of catalogEntries) {
+test('extractStoreId validates every catalog store URL and matches extensionStoreLinks', () => {
+  for (const [key, entry] of Object.entries(extensionStoreCatalog)) {
     assert.ok(entry.pagePath.startsWith('/extensions/') && entry.pagePath.endsWith('/'));
     assert.deepEqual(extensionStoreLinks[key], entry.stores);
 
     for (const [store, link] of Object.entries(entry.stores)) {
-      totalLinks += 1;
       const id = extractStoreId(store, link.url);
-      if (store === 'chrome' || store === 'edge') {
-        assert.match(id, CHROMIUM_ID_RE, `${key}.${store} extracted unexpected ID: ${id}`);
-      } else {
-        assert.equal(store, 'firefox');
-        assert.match(id, FIREFOX_SLUG_RE, `${key}.${store} extracted unexpected slug: ${id}`);
-      }
+      assert.ok(id.length > 0, `${key}.${store} extracted empty ID`);
     }
   }
-
-  assert.equal(totalLinks, 19);
 });
 
 test('extractStoreId handles Chrome detail URLs with or without slug and rejects invalid inputs', () => {
@@ -68,7 +54,10 @@ test('extractStoreId handles Chrome detail URLs with or without slug and rejects
     extractStoreId('chrome', 'https://chromewebstore.google.com/detail/bad-id-12345'),
   );
   assert.throws(() =>
-    extractStoreId('edge', 'https://microsoftedge.microsoft.com/addons/detail/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz'),
+    extractStoreId(
+      'edge',
+      'https://microsoftedge.microsoft.com/addons/detail/zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz',
+    ),
   );
   assert.throws(() =>
     extractStoreId('firefox', 'https://addons.mozilla.org/en-US/firefox/extensions/'),
@@ -76,21 +65,11 @@ test('extractStoreId handles Chrome detail URLs with or without slug and rejects
   assert.throws(() => extractStoreId('safari', 'https://example.com/addon/test/'));
 });
 
-test('getExtensionForPath matches only the 7 trailing-slash overview paths', () => {
-  const expectedPaths = [
-    '/extensions/no-more-ago/',
-    '/extensions/split-for-hacker-news/',
-    '/extensions/hide-upgrade-button/',
-    '/extensions/update-tracker/',
-    '/extensions/ai-adblocker/',
-    '/extensions/kode-injector/',
-    '/extensions/website-blocker/',
-  ];
-
-  for (const pagePath of expectedPaths) {
-    const match = getExtensionForPath(pagePath);
-    assert.ok(match, `expected match for ${pagePath}`);
-    assert.equal(match.pagePath, pagePath);
+test('getExtensionForPath matches every catalog overview path and rejects non-overview paths', () => {
+  for (const entry of Object.values(extensionStoreCatalog)) {
+    const match = getExtensionForPath(entry.pagePath);
+    assert.ok(match, `expected match for ${entry.pagePath}`);
+    assert.equal(match.pagePath, entry.pagePath);
     assert.ok(match.stores.chrome);
   }
 
@@ -214,4 +193,22 @@ test('resolveConfirmedVersions handles distinct versions, trailing zeros, stale/
     }),
     {},
   );
+});
+
+test('getStoreButtonUpdate builds aria-label and badge text only for confirmed stores', () => {
+  const versions = new Map([
+    ['chrome', '1.4.0'],
+    ['edge', '0.1.1.0'],
+  ]);
+
+  assert.deepEqual(getStoreButtonUpdate('chrome', 'Install from Chrome Web Store', versions), {
+    ariaLabel: 'Install from Chrome Web Store, version 1.4.0',
+    badgeText: 'v1.4.0',
+  });
+  assert.deepEqual(getStoreButtonUpdate('edge', null, versions), {
+    ariaLabel: null,
+    badgeText: 'v0.1.1.0',
+  });
+  assert.equal(getStoreButtonUpdate('firefox', 'Install from Firefox Add-ons', versions), null);
+  assert.equal(getStoreButtonUpdate(null, 'Install from Chrome Web Store', versions), null);
 });

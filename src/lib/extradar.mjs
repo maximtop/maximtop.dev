@@ -1,6 +1,9 @@
 import { extensionStoreCatalog } from '../data/store-links.mjs';
 
 export const EXTRADAR_ORIGIN = 'https://extradar.maximtop.dev';
+export const EXTRADAR_STORE_ATTR = 'data-extradar-store';
+export const EXTRADAR_LABEL_ATTR = 'data-extradar-label';
+export const EXTRADAR_BADGE_ATTR = 'data-extradar-badge';
 
 const CHROMIUM_ID_RE = /^[a-p]{32}$/;
 const FIREFOX_SLUG_RE = /^[a-zA-Z0-9][a-zA-Z0-9._-]*$/;
@@ -46,11 +49,11 @@ const extensionsByPath = new Map(
     }
     return [
       entry.pagePath,
-      Object.freeze({
+      {
         key,
         pagePath: entry.pagePath,
-        stores: Object.freeze(stores),
-      }),
+        stores,
+      },
     ];
   }),
 );
@@ -68,9 +71,7 @@ export function getExtensionForPath(pathname) {
 export function buildVersionsUrl(extension, origin = EXTRADAR_ORIGIN) {
   const url = new URL('/api/v1/versions', origin);
   for (const [store, storeId] of Object.entries(extension.stores)) {
-    if (storeId) {
-      url.searchParams.set(store, storeId);
-    }
+    url.searchParams.set(store, storeId);
   }
   return url.toString();
 }
@@ -108,4 +109,21 @@ export function resolveConfirmedVersions(extension, payload) {
   }
 
   return confirmed;
+}
+
+/**
+ * Resolves the aria-label and badge text for a store button from confirmed versions.
+ */
+export function getStoreButtonUpdate(store, label, versions) {
+  if (!store) {
+    return null;
+  }
+  const version = versions.get(store);
+  if (!version) {
+    return null;
+  }
+  return {
+    ariaLabel: label ? `${label}, version ${version}` : null,
+    badgeText: `v${version}`,
+  };
 }

@@ -1,9 +1,11 @@
-import { extensionStoreLinks } from './store-links';
+import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
+
+const baseUrl = extensionStoreCatalog.noMoreAgo.pagePath;
 
 export const noMoreAgo = {
   name: 'No More Ago',
-  baseUrl: '/extensions/no-more-ago/',
-  pageUrl: 'https://maximtop.dev/extensions/no-more-ago/',
+  baseUrl,
+  pageUrl: `https://maximtop.dev${baseUrl}`,
   storeUrl: extensionStoreLinks.noMoreAgo.chrome.url,
   edgeStoreUrl: extensionStoreLinks.noMoreAgo.edge.url,
   firefoxStoreUrl: extensionStoreLinks.noMoreAgo.firefox.url,
