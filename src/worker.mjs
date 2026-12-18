@@ -12,13 +12,13 @@ const CANONICAL_HOST = 'maximtop.dev';
 const WWW_HOST = `www.${CANONICAL_HOST}`;
 const DEFAULT_TIMEOUT_MS = 1500;
 const OVERVIEW_CACHE_CONTROL = 'public, max-age=0, must-revalidate';
-const RADAR_CACHE_CONTROL = 'public, max-age=300';
+const PRIVATE_CACHE_CONTROL = 'private, no-store';
 
-function createOverviewResponse(assetResponse) {
+function createOverviewResponse(assetResponse, cacheControl = OVERVIEW_CACHE_CONTROL) {
   const headers = new Headers(assetResponse.headers);
   // Drop static ETag so browsers do not revalidate against the unrewritten asset.
   headers.delete('etag');
-  headers.set('cache-control', OVERVIEW_CACHE_CONTROL);
+  headers.set('cache-control', cacheControl);
   return new Response(assetResponse.body, {
     status: assetResponse.status,
     statusText: assetResponse.statusText,
@@ -30,60 +30,48 @@ function getMediaType(response) {
   return response.headers.get('content-type')?.split(';')[0]?.trim().toLowerCase() ?? '';
 }
 
-async function fetchConfirmedVersions(extension, { fetchImpl, cache, timeoutMs, ctx }) {
-  const versionsUrl = buildVersionsUrl(extension);
-  const cacheKey = new Request(versionsUrl, { method: 'GET' });
+function isOwnerResponse(response) {
+  // Anonymous lookups can also return 200 during the transition.
+  const cacheControl = response.headers.get('cache-control') ?? '';
+  const directives = cacheControl.toLowerCase().split(',').map((value) => value.trim());
+  return (
+    response.status === 200 &&
+    response.headers.get('x-extradar-auth') === 'owner' &&
+    directives.includes('private') &&
+    directives.includes('no-store') &&
+    !directives.includes('public') &&
+    getMediaType(response) === 'application/json'
+  );
+}
 
-  if (cache) {
-    try {
-      const cached = await cache.match(cacheKey);
-      if (cached) {
-        const payload = await cached.json();
-        return resolveConfirmedVersions(extension, payload);
-      }
-    } catch (error) {
-      console.warn(`Extension Radar cache read failed for ${extension.key}:`, error);
-    }
+async function fetchConfirmedVersions(extension, apiKey, { fetchImpl, timeoutMs }) {
+  const page = extension.key;
+  if (!apiKey) {
+    console.warn({ page, auth: 'missing-key' });
+    return {};
   }
 
   try {
-    const response = await fetchImpl(versionsUrl, {
+    const response = await fetchImpl(buildVersionsUrl(extension), {
+      headers: { Authorization: `Bearer ${apiKey}` },
+      cache: 'no-store',
+      redirect: 'manual',
       signal: AbortSignal.timeout(timeoutMs),
     });
-    if (response.status !== 200) {
+
+    const { status } = response;
+    if (!isOwnerResponse(response)) {
       await response.body?.cancel();
-      console.warn(`Extension Radar returned ${response.status} for ${extension.key}`);
+      console.warn({ page, status, auth: 'unconfirmed' });
       return {};
     }
 
-    if (getMediaType(response) !== 'application/json') {
-      await response.body?.cancel();
-      console.warn(`Extension Radar returned non-JSON response for ${extension.key}`);
-      return {};
-    }
-
-    const payload = await response.json();
-    if (cache) {
-      const cacheResponse = new Response(JSON.stringify(payload), {
-        status: 200,
-        headers: {
-          'content-type': 'application/json',
-          'cache-control': RADAR_CACHE_CONTROL,
-        },
-      });
-      const putPromise = cache.put(cacheKey, cacheResponse).catch((error) => {
-        console.warn(`Extension Radar cache write failed for ${extension.key}:`, error);
-      });
-      if (ctx?.waitUntil) {
-        ctx.waitUntil(putPromise);
-      } else {
-        await putPromise;
-      }
-    }
-
-    return resolveConfirmedVersions(extension, payload);
-  } catch (error) {
-    console.warn(`Extension Radar lookup failed for ${extension.key}:`, error);
+    const versions = resolveConfirmedVersions(extension, await response.json());
+    console.info({ page, status, auth: 'owner' });
+    return versions;
+  } catch {
+    // Fetch and JSON errors can include request or response data.
+    console.warn({ page, auth: 'lookup-failed' });
     return {};
   }
 }
@@ -91,11 +79,10 @@ async function fetchConfirmedVersions(extension, { fetchImpl, cache, timeoutMs, 
 export function createWorkerHandler({
   fetchImpl = globalThis.fetch,
   createRewriter = () => new HTMLRewriter(),
-  cache = globalThis.caches?.default ?? null,
   timeoutMs = DEFAULT_TIMEOUT_MS,
 } = {}) {
   return {
-    async fetch(request, env, ctx) {
+    async fetch(request, env) {
       const url = new URL(request.url);
 
       if (url.hostname === WWW_HOST) {
@@ -122,7 +109,7 @@ export function createWorkerHandler({
 
       const [assetResponse, confirmedVersions] = await Promise.all([
         env.ASSETS.fetch(assetRequest),
-        fetchConfirmedVersions(extension, { fetchImpl, cache, timeoutMs, ctx }),
+        fetchConfirmedVersions(extension, env.EXTRADAR_API_KEY, { fetchImpl, timeoutMs }),
       ]);
 
       if (assetResponse.status !== 200 || getMediaType(assetResponse) !== 'text/html') {
@@ -161,7 +148,7 @@ export function createWorkerHandler({
         },
       });
 
-      return rewriter.transform(createOverviewResponse(assetResponse));
+      return rewriter.transform(createOverviewResponse(assetResponse, PRIVATE_CACHE_CONTROL));
     },
   };
 }
