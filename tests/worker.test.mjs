@@ -7,8 +7,19 @@ import {
 } from '../src/lib/extradar.mjs';
 import worker, { createWorkerHandler } from '../src/worker.mjs';
 
+const fakeKey = 'a1'.repeat(32);
+const ownerHeaders = {
+  'X-Extradar-Auth': 'owner',
+  'Cache-Control': 'private, no-store',
+};
+
+function ownerResponse(payload) {
+  return Response.json(payload, { headers: ownerHeaders });
+}
+
 function createEnv(onFetch) {
   return {
+    EXTRADAR_API_KEY: fakeKey,
     ASSETS: {
       async fetch(request) {
         if (onFetch) {
@@ -116,24 +127,6 @@ function createOverviewElements() {
   };
 }
 
-function createMemoryCache() {
-  const store = new Map();
-  return {
-    store,
-    putCalls: [],
-    async match(request) {
-      const key = typeof request === 'string' ? request : request.url;
-      const hit = store.get(key);
-      return hit ? hit.clone() : undefined;
-    },
-    async put(request, response) {
-      const key = typeof request === 'string' ? request : request.url;
-      this.putCalls.push({ key, cacheControl: response.headers.get('cache-control') });
-      store.set(key, response.clone());
-    },
-  };
-}
-
 test('redirects www path to apex with 301 without calling ASSETS', async () => {
   let called = false;
   const env = createEnv(() => {
@@ -234,13 +227,12 @@ test('passes preview and workers.dev hosts through to ASSETS', async () => {
   assert.equal(response, expectedResponse);
 });
 
-test('fetches Radar once in parallel, strips conditional headers, caches via Cache API, and rewrites buttons', async () => {
+test('authenticates one parallel lookup and rewrites only the requested store buttons', async (t) => {
+  const info = t.mock.method(console, 'info', () => {});
   const radarCalls = [];
-  const waitUntilPromises = [];
   let assetRequestHeaders;
   let assetFetchStarted = false;
   let radarFetchStartedDuringAssetFetch = false;
-  const cache = createMemoryCache();
   const elements = createOverviewElements();
 
   const env = createEnv(async (request) => {
@@ -260,12 +252,12 @@ test('fetches Radar once in parallel, strips conditional headers, caches via Cac
   });
 
   const handler = createWorkerHandler({
-    cache,
     fetchImpl: async (url, init) => {
       assert.equal(assetFetchStarted, true);
       radarCalls.push({ url: String(url), init });
-      return Response.json({
+      return ownerResponse({
         chrome: {
+          pcaimklimkjljhmbfkhidealekkiopbd: { version: '9.9', stale: false },
           flakajdfnklpgiefoffmecgbfbckmpcb: {
             version: '1.4.0',
             checkedAt: '2026-12-17T08:57:47.254Z',
@@ -291,24 +283,18 @@ test('fetches Radar once in parallel, strips conditional headers, caches via Cac
     createRewriter: () => createRecordingRewriter(elements),
   });
 
-  const ctx = {
-    waitUntil(promise) {
-      waitUntilPromises.push(promise);
-    },
-  };
-
   const response = await handler.fetch(
-    new Request('https://maximtop.dev/extensions/hide-upgrade-button/', {
+    new Request('https://maximtop.dev/extensions/hide-upgrade-button/?chrome=untrusted', {
       headers: {
+        authorization: 'Bearer visitor',
+        cookie: 'session=visitor',
         'if-none-match': '"static-v1"',
         'if-modified-since': 'Wed, 16 Dec 2026 00:00:00 GMT',
         accept: 'text/html',
       },
     }),
     env,
-    ctx,
   );
-  await Promise.all(waitUntilPromises);
 
   assert.equal(radarFetchStartedDuringAssetFetch, true);
   assert.equal(radarCalls.length, 1);
@@ -316,7 +302,15 @@ test('fetches Radar once in parallel, strips conditional headers, caches via Cac
     radarCalls[0].url,
     'https://extradar.maximtop.dev/api/v1/versions?chrome=flakajdfnklpgiefoffmecgbfbckmpcb&edge=oifpjlhikjiifjlcihandpghdiechhik&firefox=hide-upgrade-gmail-drive-docs',
   );
-  assert.ok(radarCalls[0].init.signal instanceof AbortSignal);
+  const { init } = radarCalls[0];
+  assert.ok(init.signal instanceof AbortSignal);
+  assert.deepEqual([...new Headers(init.headers)], [['authorization', `Bearer ${fakeKey}`]]);
+  assert.equal(init.redirect, 'manual');
+  assert.equal(init.cache, 'no-store');
+  assert.equal(assetRequestHeaders.get('authorization'), 'Bearer visitor');
+  assert.deepEqual(info.mock.calls.map((call) => call.arguments), [
+    [{ page: 'hideUpgradeButton', status: 200, auth: 'owner' }],
+  ]);
 
   assert.equal(assetRequestHeaders.get('if-none-match'), null);
   assert.equal(assetRequestHeaders.get('if-modified-since'), null);
@@ -324,7 +318,10 @@ test('fetches Radar once in parallel, strips conditional headers, caches via Cac
 
   assert.equal(response.status, 200);
   assert.equal(response.headers.get('etag'), null);
-  assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
+  assert.equal(response.headers.get('cache-control'), 'private, no-store');
+  assert.equal(response.headers.has('x-extradar-auth'), false);
+  assert.equal(JSON.stringify([...response.headers]).includes(fakeKey), false);
+  assert.equal(await response.text(), '<html>overview</html>');
 
   assert.equal(elements.anchors[0].getAttribute('aria-label'), 'Install from Chrome Web Store, version 1.4.0');
   assert.equal(elements.anchors[1].getAttribute('aria-label'), 'Install from Firefox Add-ons, version 1.4.0');
@@ -346,33 +343,38 @@ test('fetches Radar once in parallel, strips conditional headers, caches via Cac
       { hidden: null, text: 'v1.3.2.0', options: { html: false } },
     ],
   );
+});
 
-  assert.equal(cache.putCalls.length, 1);
-  assert.equal(cache.putCalls[0].cacheControl, 'public, max-age=300');
-
-  const secondElements = createOverviewElements();
-  const secondHandler = createWorkerHandler({
-    cache,
-    fetchImpl: async () => {
-      throw new Error('should serve from cache');
+test('rechecks the same page after key rotation and drops previously visible versions on denial', async () => {
+  const requests = [];
+  const env = createOverviewEnv();
+  const request = new Request('https://maximtop.dev/extensions/hide-upgrade-button/');
+  const handler = createWorkerHandler({
+    fetchImpl: async (url, init) => {
+      requests.push(new Headers(init.headers).get('authorization'));
+      if (requests.length === 1) {
+        return ownerResponse({
+          chrome: { flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: false } },
+        });
+      }
+      return new Response(null, { status: 403 });
     },
-    createRewriter: () => createRecordingRewriter(secondElements),
+    createRewriter: () => createRecordingRewriter(createOverviewElements()),
   });
-  const secondResponse = await secondHandler.fetch(
-    new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
-    env,
-    ctx,
-  );
-  assert.equal(secondResponse.status, 200);
-  assert.equal(secondElements.badges[0].innerContent, 'v1.4.0');
+
+  const first = await handler.fetch(request, env);
+  assert.equal(first.headers.get('cache-control'), 'private, no-store');
+  env.EXTRADAR_API_KEY = 'b2'.repeat(32);
+  const second = await handler.fetch(request, env);
+  assert.deepEqual(requests, [`Bearer ${fakeKey}`, `Bearer ${env.EXTRADAR_API_KEY}`]);
+  assert.equal(second.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
 });
 
 test('rewrites only confirmed stores and leaves stale or null stores hidden', async () => {
   const elements = createOverviewElements();
   const handler = createWorkerHandler({
-    cache: null,
     fetchImpl: async () =>
-      Response.json({
+      ownerResponse({
         chrome: {
           flakajdfnklpgiefoffmecgbfbckmpcb: {
             version: '1.4.0',
@@ -418,8 +420,7 @@ test('skips HTMLRewriter on valid empty or all-stale response and sets revalidat
     let rewriterCalled = false;
     const html = '<html><body>empty fallback</body></html>';
     const handler = createWorkerHandler({
-      cache: null,
-      fetchImpl: async () => Response.json(payload),
+      fetchImpl: async () => ownerResponse(payload),
       createRewriter: () => {
         rewriterCalled = true;
         return createRecordingRewriter(createOverviewElements());
@@ -438,45 +439,57 @@ test('skips HTMLRewriter on valid empty or all-stale response and sets revalidat
   }
 });
 
-test('fails open without caching Radar errors on timeout, network errors, non-200, or invalid JSON', async () => {
+test('leaves links intact without contacting Radar when the secret is missing', async (t) => {
+  const html = '<a href="https://example.com/store">Install</a>';
+  const env = createOverviewEnv(html);
+  delete env.EXTRADAR_API_KEY;
+  const fetchImpl = t.mock.fn();
+  const handler = createWorkerHandler({ fetchImpl });
+  const response = await handler.fetch(new Request('https://maximtop.dev/extensions/no-more-ago/'), env);
+  assert.equal(fetchImpl.mock.callCount(), 0);
+  assert.equal(await response.text(), html);
+});
+
+test('keeps static links without retrying anonymously or leaking error details', async (t) => {
+  const warn = t.mock.method(console, 'warn', () => {});
+  const payload = {
+    chrome: { flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: false } },
+  };
   const failureCases = [
-    async () => {
-      const error = new Error('The operation timed out');
-      error.name = 'AbortError';
-      throw error;
-    },
-    async () => {
-      throw new TypeError('network down');
-    },
-    async () => new Response('upstream error', { status: 500 }),
-    async () => new Response('not json', { status: 200, headers: { 'content-type': 'text/plain' } }),
-    async () => new Response('{broken json', { status: 200, headers: { 'content-type': 'application/json' } }),
+    async () => { throw new DOMException('Timed out', 'TimeoutError'); },
+    async () => { throw new TypeError(`Failed request with Bearer ${fakeKey}`); },
+    async () => Response.redirect('https://example.com/', 302),
+    ...[401, 403, 500].map((status) => async () => Response.json(payload, { status, headers: ownerHeaders })),
+    async () => Response.json(payload, { headers: { 'Cache-Control': 'private, no-store' } }),
+    async () => Response.json(payload, { headers: { ...ownerHeaders, 'X-Extradar-Auth': fakeKey } }),
+    ...['public, max-age=300', 'private', 'no-store', 'public, private, no-store'].map(
+      (value) => async () => Response.json(payload, { headers: { ...ownerHeaders, 'Cache-Control': value } }),
+    ),
+    async () => new Response(JSON.stringify(payload), { headers: ownerHeaders }),
+    async () => new Response(fakeKey, { headers: { ...ownerHeaders, 'content-type': 'application/json' } }),
   ];
 
-  const html = '<html><body>static</body></html>';
-  for (const fetchImpl of failureCases) {
-    let rewriterCalled = false;
-    const cache = createMemoryCache();
-    const handler = createWorkerHandler({
-      cache,
-      fetchImpl,
-      createRewriter: () => {
-        rewriterCalled = true;
-        return createRecordingRewriter(createOverviewElements());
-      },
-    });
-
+  const html = '<a href="https://example.com/store" aria-label="Install">Install</a>';
+  for (const failure of failureCases) {
+    const fetchImpl = t.mock.fn(failure);
+    const createRewriter = t.mock.fn();
+    const handler = createWorkerHandler({ fetchImpl, createRewriter });
     const response = await handler.fetch(
       new Request('https://maximtop.dev/extensions/hide-upgrade-button/'),
       createOverviewEnv(html),
     );
 
-    assert.equal(rewriterCalled, false);
-    assert.equal(cache.putCalls.length, 0);
+    assert.equal(fetchImpl.mock.callCount(), 1);
+    assert.equal(createRewriter.mock.callCount(), 0);
     assert.equal(response.status, 200);
     assert.equal(response.headers.get('etag'), null);
     assert.equal(response.headers.get('cache-control'), 'public, max-age=0, must-revalidate');
     assert.equal(await response.text(), html);
+  }
+  assert.equal(warn.mock.callCount(), failureCases.length);
+  for (const { arguments: args } of warn.mock.calls) {
+    assert.equal(JSON.stringify(args).includes(fakeKey), false);
+    assert.equal(args.some((arg) => arg instanceof Error), false);
   }
 });
 
@@ -484,10 +497,9 @@ test('never calls Radar for non-overview paths or non-GET methods', async () => 
   let radarCalled = false;
   const env = createEnv(() => new Response('ok', { status: 200 }));
   const handler = createWorkerHandler({
-    cache: null,
     fetchImpl: async () => {
       radarCalled = true;
-      return Response.json({});
+      return ownerResponse({});
     },
     createRewriter: () => createRecordingRewriter(createOverviewElements()),
   });
@@ -517,9 +529,8 @@ test('skips rewriting and returns asset response as-is when overview asset is 40
     let rewriterCalled = false;
     const env = createEnv(() => assetResponse);
     const handler = createWorkerHandler({
-      cache: null,
       fetchImpl: async () =>
-        Response.json({
+        ownerResponse({
           chrome: {
             flakajdfnklpgiefoffmecgbfbckmpcb: { version: '1.4.0', stale: false },
           },
