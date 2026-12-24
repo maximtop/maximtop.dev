@@ -11,22 +11,40 @@ const og = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <circle cx="1052" cy="112" r="22" fill="#ffffff"/>
 </svg>`;
 
+const hideUpgradeButtonHeader = (y, buttons, searchWidth) => `
+  <rect x="190" y="${y}" width="938" height="104" rx="26" fill="#ffffff"/>
+  <path d="M222 ${y + 41}h28M222 ${y + 52}h28M222 ${y + 63}h28" stroke="#7f8a98" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="276" y="${y + 24}" width="${searchWidth}" height="56" rx="28" fill="#ebeff2"/>
+  <circle cx="307" cy="${y + 50}" r="9" fill="none" stroke="#7f8a98" stroke-width="3.5"/>
+  <path d="M314 ${y + 57}l7 7" stroke="#7f8a98" stroke-width="3.5" stroke-linecap="round"/>
+  ${buttons}
+  ${[0, 1, 2].map((row) => [0, 1, 2].map((column) => `<circle cx="${1003 + column * 11}" cy="${y + 41 + row * 11}" r="3.2" fill="#7f8a98"/>`).join('')).join('')}
+  <circle cx="1078" cy="${y + 52}" r="23" fill="#c3cad3"/>`;
+
 const hideUpgradeButtonOg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <rect width="1200" height="630" fill="#0f766e"/>
-  <text x="72" y="72" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="5" fill="#ccfbf1">MAXIMTOP.DEV</text>
-  <rect x="72" y="132" width="132" height="132" rx="30" fill="#12837a"/>
-  <rect x="100" y="186" width="76" height="24" rx="12" fill="#ffffff"/>
-  <line x1="108" y1="232" x2="168" y2="164" stroke="#12837a" stroke-width="16" stroke-linecap="round"/>
-  <line x1="108" y1="232" x2="168" y2="164" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
-  <text x="250" y="185" font-family="Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="#ffffff">Hide Upgrade Button</text>
-  <text x="252" y="238" font-family="Helvetica, Arial, sans-serif" font-size="31" fill="#ccfbf1">for Gmail, Drive &amp; More</text>
-  <rect x="250" y="316" width="870" height="112" rx="24" fill="#ffffff"/>
-  <rect x="286" y="350" width="42" height="42" rx="10" fill="#e5e7eb"/>
-  <rect x="354" y="350" width="330" height="42" rx="21" fill="#eef1f5"/>
-  <circle cx="1014" cy="372" r="20" fill="none" stroke="#6b7280" stroke-width="7"/>
-  <circle cx="1072" cy="372" r="20" fill="#cbd5e1"/>
-  <text x="250" y="514" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#ffffff">No upsell in your header.</text>
-  <text x="250" y="558" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#ccfbf1">Free · open source · no tracking</text>
+  <text x="72" y="76" font-family="Helvetica, Arial, sans-serif" font-size="20" letter-spacing="5" fill="#ccfbf1">MAXIMTOP.DEV</text>
+  <text x="70" y="186" font-family="Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="#ffffff">Hide the</text>
+  <rect x="350" y="124" width="340" height="84" rx="42" fill="#ffffff"/>
+  <text x="376" y="186" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#0f766e">Up</text>
+  <text x="496" y="186" font-family="Helvetica, Arial, sans-serif" font-size="62" font-weight="700" fill="#0f766e">grade</text>
+  <line x1="443" y1="222" x2="511" y2="110" stroke="#0f766e" stroke-width="22"/>
+  <line x1="443" y1="222" x2="511" y2="110" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+  <text x="712" y="186" font-family="Helvetica, Arial, sans-serif" font-size="66" font-weight="700" fill="#ffffff">button</text>
+  <text x="72" y="262" font-family="Helvetica, Arial, sans-serif" font-size="29" fill="#ccfbf1">And Ask Gemini, in Gmail, Google Drive, Docs, Sheets and Slides</text>
+  <text x="72" y="373" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#ccfbf1">Before</text>
+  ${hideUpgradeButtonHeader(
+    312,
+    `<rect x="560" y="336" width="232" height="56" rx="28" fill="#ece7ff"/>
+  <path transform="translate(582 350) scale(1.4)" d="M10 1.2c.75 5 3.8 8.05 8.8 8.8-5 .75-8.05 3.8-8.8 8.8-.75-5-3.8-8.05-8.8-8.8 5-.75 8.05-3.8 8.8-8.8z" fill="#5327b8"/>
+  <text x="624" y="373" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#5327b8">Ask Gemini</text>
+  <rect x="812" y="336" width="160" height="56" rx="28" fill="#dce8ff"/>
+  <text x="892" y="373" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#1d4ed8">Upgrade</text>`,
+    264,
+  )}
+  <text x="72" y="501" font-family="Helvetica, Arial, sans-serif" font-size="25" fill="#ffffff">After</text>
+  ${hideUpgradeButtonHeader(440, '', 696)}
+  <text x="72" y="592" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#ccfbf1">Free · open source · no tracking</text>
 </svg>`;
 
 const kodeInjectorOg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
