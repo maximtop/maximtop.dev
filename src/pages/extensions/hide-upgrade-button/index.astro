@@ -18,16 +18,17 @@ const issuesUrl = hideUpgradeButton.issuesUrl;
 const products = [
   {
     name: 'Gmail',
-    description: 'Keep the mail header focused on the tools you actually use.',
+    description: 'Hide the Upgrade and Ask Gemini buttons in the mail header.',
   },
   {
     name: 'Google Drive',
     description:
-      'In My Drive, hide the Ask Gemini and Suggest file moves chips above the file list and the Ask Gemini action for selected files.',
+      'Hide Upgrade and Ask Gemini in the header, Ask Gemini and Suggest file moves above the file list, and Ask Gemini, Catch me up, and Catch up for files.',
   },
   {
     name: 'Google Docs',
-    description: 'Works in Docs, Sheets, Slides, and their home screens.',
+    description:
+      'In Docs, Sheets, Slides, and their home screens, hide Upgrade and Ask Gemini in the header. Also hide the Gemini menu in Docs and Sheets, Analyze with Gemini in Sheets, and the subscription banner in Docs.',
   },
   {
     name: 'Google Calendar',
@@ -47,7 +48,7 @@ const permissions = [
   {
     name: 'scripting',
     description:
-      'Applies your settings to supported tabs that were already open when access was granted.',
+      'Applies your settings to supported tabs that were already open when access was granted. Registers the extension’s packaged scripts for Google Calendar and YouTube after you allow access.',
   },
   {
     name: 'mail.google.com',
@@ -55,7 +56,7 @@ const permissions = [
   },
   {
     name: 'drive.google.com',
-    description: 'Lets the extension hide selected controls in Google Drive headers and My Drive toolbars.',
+    description: 'Lets the extension hide selected controls in the Google Drive header, toolbars, and file rows.',
   },
   {
     name: 'docs.google.com',
@@ -83,7 +84,7 @@ const softwareApplicationSchema = {
   applicationCategory: 'BrowserApplication',
   applicationSubCategory: 'Productivity',
   operatingSystem: 'Google Chrome, Mozilla Firefox, Microsoft Edge',
-  browserRequirements: 'Requires a supported browser with WebExtensions support',
+  browserRequirements: 'Requires Google Chrome 105, Microsoft Edge 105, Mozilla Firefox 128, or later',
   isAccessibleForFree: true,
   downloadUrl: storeUrl,
   offers: Object.values(extensionStoreLinks.hideUpgradeButton).map((store) => ({
@@ -214,20 +215,20 @@ const softwareApplicationSchema = {
               Choose what to hide
             </h2>
             <p class="mt-5 leading-relaxed text-secondary">
-              Open <strong>Buttons to hide</strong> in the extension popup and select the buttons you want to hide. Changes apply to open tabs without reloading.
+              Upgrade, Ask Gemini, and Suggest file moves are hidden as soon as you install the extension. Use the popup to choose which buttons stay hidden, or to hide or show them all at once. Changes apply to open tabs without reloading.
             </p>
           </div>
           <div class="space-y-4">
             <div class="rounded-xl border border-line bg-card p-5">
               <h3 class="font-medium">YouTube access</h3>
               <p class="mt-1 text-sm leading-relaxed text-secondary">
-                Select <strong>Ask YouTube</strong> in the popup or choose <strong>Enable on YouTube</strong> during setup. The first time, allow optional access to <code>https://www.youtube.com/*</code>. One checkbox hides both controls.
+                Turn on hiding for Ask YouTube in the popup or during setup. The first time, allow optional access to <code>https://www.youtube.com/*</code>. One setting hides both controls.
               </p>
             </div>
             <div class="rounded-xl border border-line bg-card p-5">
               <h3 class="font-medium">Google Calendar access</h3>
               <p class="mt-1 text-sm leading-relaxed text-secondary">
-                Use the separate <strong>Enable in Google Calendar</strong> switch to grant access for hiding Upgrade. Switching it off also removes Calendar access.
+                Turn on Google Calendar support in the popup or during setup and allow access to hide Upgrade there. Turning it off also removes Calendar access.
               </p>
             </div>
           </div>
@@ -297,15 +298,31 @@ const softwareApplicationSchema = {
               What exactly does Hide Upgrade Button remove?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              It hides Upgrade and Ask Gemini in Gmail, Google Drive, and Google Docs, plus Suggest file moves in My Drive. With the relevant access, it can also hide Upgrade in Google Calendar and both Ask controls on desktop YouTube.
+              It hides Upgrade and Ask Gemini in the headers of Gmail, Google Drive, Docs, Sheets, and Slides. With the relevant access, it can also hide Upgrade in Google Calendar and both Ask controls on desktop YouTube.
             </p>
+            <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
+              In Google Drive, it also hides:
+            </p>
+            <ul class="mt-2 max-w-3xl list-disc space-y-1 pl-6 leading-relaxed text-secondary marker:text-accent">
+              <li>Ask Gemini and Suggest file moves above the file list in My Drive and folders</li>
+              <li>Ask Gemini and Catch me up for selected files in Drive Home, My Drive, and folders</li>
+              <li>Catch up in file rows</li>
+            </ul>
+            <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
+              In the editors, it also hides:
+            </p>
+            <ul class="mt-2 max-w-3xl list-disc space-y-1 pl-6 leading-relaxed text-secondary marker:text-accent">
+              <li>The Gemini menu in the Docs and Sheets menu bars</li>
+              <li>Analyze with Gemini in the Sheets menu for a selected range</li>
+              <li>The subscription banner in Docs</li>
+            </ul>
           </details>
           <details class="group py-5">
             <summary class="cursor-pointer list-none pr-8 font-medium marker:hidden">
               Does the extension read my email, files, or documents?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              No. It inspects only the markup needed to find supported controls, including toolbars in My Drive and the search and action areas on YouTube. It processes that markup in memory without storing or sending it.
+              No. It inspects only the markup needed to find supported controls, including toolbars and file rows in Google Drive, menus in Docs and Sheets, and the search and action areas on YouTube. It processes that markup in memory without storing or sending it. In Docs, Sheets, and Slides, it also listens for arrow keys so that menus skip hidden items. It ignores all other keys and never records key presses.
             </p>
           </details>
           <details class="group py-5">
@@ -313,7 +330,15 @@ const softwareApplicationSchema = {
               How do I restore the YouTube buttons?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              Unchecking <strong>Ask YouTube</strong> restores both controls immediately. Your browser keeps YouTube access so you can enable hiding again without another prompt. To remove the permission, revoke access in your browser’s extension settings.
+              Turn off hiding for Ask YouTube in the popup to restore both controls immediately. Your browser keeps YouTube access so you can enable hiding again without another prompt. To remove the permission, revoke access in your browser’s extension settings.
+            </p>
+          </details>
+          <details class="group py-5">
+            <summary class="cursor-pointer list-none pr-8 font-medium marker:hidden">
+              Which browsers does it support?
+            </summary>
+            <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
+              Google Chrome 105 or later, Microsoft Edge 105 or later, and Mozilla Firefox 128 or later, on desktop.
             </p>
           </details>
           <details class="group py-5">
@@ -321,7 +346,7 @@ const softwareApplicationSchema = {
               What happens if Google changes its interface?
             </summary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
-              The extension leaves ambiguous matches alone. If a button comes back, report it in{' '}
+              The extension leaves ambiguous matches alone. If a button comes back, select <strong>Report a problem</strong> in the popup or report it in{' '}
               <a class="text-accent underline underline-offset-4" href={issuesUrl} target="_blank" rel="noopener">GitHub Issues</a>{' '}
               and an extension update can restore hiding.
             </p>

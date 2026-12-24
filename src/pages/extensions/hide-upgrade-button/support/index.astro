@@ -6,12 +6,12 @@ const description =
   'Get Hide Upgrade Button support. Check optional access for YouTube and Google Calendar, restore hidden buttons, or report a problem on GitHub.';
 
 const checks = [
-  'Confirm the extension is enabled in your browser’s extensions page.',
-  'Open Buttons to hide in the extension popup and check the setting for the visible button.',
+  'Confirm the extension is enabled in your browser’s extensions page. It needs Chrome 105, Edge 105, Firefox 128, or later.',
+  'Open the extension popup and check that hiding is on for the button you still see.',
   'Check that the page is Gmail, Google Drive, Docs, Sheets, Slides, one of their home screens, Google Calendar, or desktop YouTube.',
-  'For Calendar, use the separate Enable in Google Calendar switch in the popup to grant access.',
-  'For YouTube, open Buttons to hide → Ask YouTube in the popup or choose Enable on YouTube during setup. Allow access to www.youtube.com when your browser asks.',
-  'If you declined or dismissed the YouTube prompt, choose Ask YouTube again when you’re ready to grant access.',
+  'For Calendar, turn on Google Calendar support in the popup and allow access to calendar.google.com.',
+  'For YouTube, turn on hiding for Ask YouTube in the popup or during setup. Allow access to www.youtube.com when your browser asks.',
+  'If you declined or dismissed an access prompt, turn on the same setting again when you’re ready to allow access.',
 ];
 ---
 
@@ -29,7 +29,7 @@ const checks = [
         Hide Upgrade Button Support
       </h1>
       <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
-        Check the relevant toggle and site access first. If a Google interface change has made a button reappear, report the page and button through GitHub Issues.
+        Check the relevant setting and site access first. If a Google interface change has made a button reappear, select <strong>Report a problem</strong> in the extension popup.
       </p>
     </header>
 
@@ -58,7 +58,13 @@ const checks = [
         How hiding and restoring buttons works
       </h2>
       <p class="mt-5 max-w-3xl leading-relaxed text-secondary">
-        On desktop YouTube, one setting hides Ask YouTube next to search and Ask below videos. Uncheck <strong>Ask YouTube</strong> to restore both controls immediately. The browser keeps YouTube access for next time. To remove the permission, revoke access in your browser’s extension settings.
+        Upgrade, Ask Gemini, and Suggest file moves are hidden as soon as you install the extension. Turn off hiding for a button in the popup to show it again. Changes apply to open tabs without reloading.
+      </p>
+      <p class="mt-4 max-w-3xl leading-relaxed text-secondary">
+        Hiding Upgrade in Google Calendar needs optional access. Turning off Calendar support shows the button again and removes that access.
+      </p>
+      <p class="mt-4 max-w-3xl leading-relaxed text-secondary">
+        On desktop YouTube, one setting hides Ask YouTube next to search and Ask below videos. Turn it off to restore both controls immediately. The browser keeps YouTube access for next time. To remove the permission, revoke access in your browser’s extension settings.
       </p>
       <p class="mt-4 max-w-3xl leading-relaxed text-secondary">
         The extension uses labels, roles, and page structure to identify supported controls. It leaves ambiguous matches alone. A change to the page can bring a button back until the extension is updated.
@@ -73,21 +79,21 @@ const checks = [
             Include the details that identify the change
           </h2>
           <p class="mt-5 leading-relaxed text-secondary">
-            If a button stopped being hidden, attach the button’s <code>outerHTML</code> when you can. Remove private information before posting anything publicly.
+            <strong>Report a problem</strong> in the popup opens a <a class="text-accent underline underline-offset-4" href={hideUpgradeButton.buttonReportUrl} target="_blank" rel="noopener">GitHub form for buttons that came back</a> with your extension version filled in. Remove private information before posting anything publicly.
           </p>
         </div>
         <dl class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <dt class="font-medium">Environment</dt>
-            <dd class="text-sm leading-relaxed text-secondary">Browser and extension version, and which Google service or desktop YouTube page you were using.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Browser and extension version, the language of your Google interface, and which Google service or desktop YouTube page you were using.</dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
             <dt class="font-medium">Button</dt>
             <dd class="text-sm leading-relaxed text-secondary">Include the button location and name, the current setting, and the permission state for YouTube or Calendar. For YouTube, say whether you saw it next to search, below a video, or in both places.</dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
-            <dt class="font-medium">Reproduction</dt>
-            <dd class="text-sm leading-relaxed text-secondary">Exact steps and, if possible, the affected button’s <code>outerHTML</code> with private information removed.</dd>
+            <dt class="font-medium">Screenshot</dt>
+            <dd class="text-sm leading-relaxed text-secondary">Show the button and its surroundings if you can. Crop to the toolbar or header, or cover file names, email subjects, and other private details.</dd>
           </div>
         </dl>
       </div>

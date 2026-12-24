@@ -15,6 +15,8 @@ export const hideUpgradeButton = {
   githubUrl: 'https://github.com/maximtop/hide-gmail-upgrade-button',
   issuesUrl: 'https://github.com/maximtop/hide-gmail-upgrade-button/issues',
   newIssueUrl: 'https://github.com/maximtop/hide-gmail-upgrade-button/issues/new',
+  buttonReportUrl:
+    'https://github.com/maximtop/hide-gmail-upgrade-button/issues/new?template=button-came-back.yml',
   privacySourceUrl:
     'https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md',
   iconUrl: '/extensions/hide-upgrade-button/icon.svg',
