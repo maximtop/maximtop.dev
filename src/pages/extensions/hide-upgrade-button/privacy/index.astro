@@ -20,7 +20,7 @@ const description =
         Hide Upgrade Button Privacy Policy
       </h1>
       <p class="mt-6 text-sm text-muted">
-        Effective date <time datetime="2026-12-12">December 12, 2026</time>
+        Effective date <time datetime="2026-12-22">December 22, 2026</time>
       </p>
       <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
         {hideUpgradeButton.fullName} does not collect, transmit, sell, or share
@@ -64,7 +64,13 @@ const description =
           <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <h3 class="font-medium">Page markup in memory</h3>
             <p class="text-sm leading-relaxed text-secondary">
-              The extension inspects header controls in Gmail, Drive, Docs, and, with optional access, Calendar. It also checks My Drive toolbars. With optional YouTube access and hiding enabled, it inspects markup around search and the actions below videos to find both Ask controls. It never stores page HTML, viewed URLs, search queries, video titles or account details.
+              The extension checks controls in the headers of Gmail, Google Drive, Docs, Sheets, Slides, and, with optional access, Google Calendar. On Drive Home, in My Drive, and in folders, it matches toolbar and file-row actions. It also matches the Docs subscription banner, the Gemini menu in Docs and Sheets, and the Analyze with Gemini command in the Sheets range menu. With optional YouTube access and hiding enabled, it inspects markup around search and the actions below videos to find both Ask controls. It never stores page HTML, viewed URLs, search queries, video titles or account details.
+            </p>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Arrow keys in menus</h3>
+            <p class="text-sm leading-relaxed text-secondary">
+              On <code>docs.google.com</code>, the extension listens for arrow keys so that menus skip hidden items. It ignores all other keys and never records or stores key presses.
             </p>
           </div>
         </div>
@@ -93,7 +99,7 @@ const description =
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">scripting</code></dt>
-            <dd class="text-sm leading-relaxed text-secondary">Applies the extension to supported tabs that were already open when access was granted.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Applies the extension to supported tabs that were already open when access was granted. Registers its packaged scripts for Google Calendar and YouTube after you allow access.</dd>
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">mail.google.com</code>, <code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">drive.google.com</code>, <code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">docs.google.com</code></dt>
@@ -105,7 +111,7 @@ const description =
           </div>
           <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">www.youtube.com</code> <span class="text-xs text-muted">(optional)</span></dt>
-            <dd class="text-sm leading-relaxed text-secondary">Lets the extension hide Ask YouTube next to search and Ask below videos after you grant access. Unchecking Ask YouTube restores both controls and keeps the permission. Revoke access in your browser’s extension settings.</dd>
+            <dd class="text-sm leading-relaxed text-secondary">Lets the extension hide Ask YouTube next to search and Ask below videos after you grant access. Turning off hiding for Ask YouTube restores both controls and keeps the permission. Revoke access in your browser’s extension settings.</dd>
           </div>
         </dl>
       </section>
@@ -134,7 +140,7 @@ const description =
       <section aria-labelledby="affiliation-title">
         <h2 id="affiliation-title" class="font-display text-3xl font-medium">Affiliation</h2>
         <p class="mt-5 leading-relaxed text-secondary">
-          This project is independent. It is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Calendar, Gemini, and YouTube are trademarks of Google LLC and are referenced only to describe compatibility.
+          This project is independent. It is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Sheets, Google Slides, Google Calendar, Gemini, and YouTube are trademarks of Google LLC and are referenced only to describe compatibility.
         </p>
       </section>
     </div>
