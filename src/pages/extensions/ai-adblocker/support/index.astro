@@ -1,5 +1,6 @@
 ---
 import ExtensionShell from '../../../../components/ExtensionShell.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
 import { aiAdBlocker, aiAdBlockerNav } from '../../../../data/ai-adblocker';
 
 const description =
@@ -22,12 +23,10 @@ const checks = [
 
 <ExtensionShell title="AI AdBlocker Support" description={description} current="support" product={product} nav={aiAdBlockerNav}>
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">Setup, troubleshooting, and reports</p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">AI AdBlocker Support</h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">Start with a narrow selector and one clear condition. Test it on the target page before expanding the rule.</p>
+    <PageIntro eyebrow="Setup, troubleshooting, and reports" title="AI AdBlocker Support">
+      <p>Start with a narrow selector and one clear condition. Test it on the target page before expanding the rule.</p>
       <p class="mt-4 text-sm text-muted">Installation requires desktop Chrome 149 or later. Built-in AI availability can also vary by device and browser configuration.</p>
-    </header>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="start-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">First rule</p>
@@ -42,16 +41,16 @@ const checks = [
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Quick diagnosis</p>
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">Check these six things first</h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {checks.map((check, index) => (
           <li class="flex gap-4 rounded-xl border border-line bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">{index + 1}</span><p class="pt-1 text-sm leading-relaxed text-secondary">{check}</p></li>
         ))}
       </ol>
-      <p class="mt-6 text-sm leading-relaxed text-muted">If a local model fails, confirm LM Studio is running and its selected model is loaded. If a cloud model fails, check the key, provider balance or quota, and the selected model’s text or vision capability.</p>
+      <p class="mt-6 max-w-xl text-sm leading-relaxed text-muted">If a local model fails, confirm LM Studio is running and its selected model is loaded. If a cloud model fails, check the key, provider balance or quota, and the selected model’s text or vision capability.</p>
     </section>
 
     <section class="py-16 sm:py-20" aria-labelledby="report-title">
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="split grid gap-y-10">
         <div><p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Reproducible reports</p><h2 id="report-title" class="font-display text-3xl font-medium sm:text-4xl">Share a minimal safe example</h2><p class="mt-5 leading-relaxed text-secondary">Never post API keys, private page text, personal information, or unredacted screenshots. A public test page and reduced rule are easier to diagnose.</p></div>
         <dl class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
           <div class="grid gap-2 p-5 sm:grid-cols-[9rem_1fr] sm:gap-6"><dt class="font-medium">Environment</dt><dd class="text-sm leading-relaxed text-secondary">Chrome version, extension version, operating system, provider, and model.</dd></div>
@@ -66,7 +65,7 @@ const checks = [
       <p class="mx-auto mt-4 max-w-xl leading-relaxed text-[#ccfbf1]">Use GitHub for public bugs and feature requests. Email the developer for privacy questions or sensitive contact.</p>
       <div class="mt-8 flex flex-wrap justify-center gap-4">
         <a href={aiAdBlocker.issuesUrl} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-[#0f5f58] transition-transform hover:-translate-y-0.5 focus-visible:outline-white">Open a GitHub issue ↗</a>
-        <a href={`mailto:${aiAdBlocker.contactEmail}`} class="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#99f6e4] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#115e59]">Email {aiAdBlocker.contactEmail}</a>
+        <a href={`mailto:${aiAdBlocker.contactEmail}`} class="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#99f6e4] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#115e59] focus-visible:outline-white">Email {aiAdBlocker.contactEmail}</a>
       </div>
     </section>
   </article>

@@ -12,6 +12,9 @@
   --accent: #0a6650;
   --accent-soft: #dff0e2;
   --switch-off: #cfc9ba;
+  --field: #0a6650;
+  --on-field: #ffffff;
+  --on-field-soft: #cfe8df;
 }
 
 [data-theme='dark'] {
@@ -23,7 +26,10 @@
   --line: #32363d;
   --accent: #34d399;
   --accent-soft: #0d3d31;
-  --switch-off: #3e434c;
+  --switch-off: #4a505b;
+  --field: #0d3d31;
+  --on-field: #f1fff9;
+  --on-field-soft: #a9d9c7;
 }
 
 @theme inline {
@@ -35,7 +41,89 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-soft: var(--accent-soft);
+  --color-field: var(--field);
+  --color-on-field: var(--on-field);
+  --color-on-field-soft: var(--on-field-soft);
   --font-display: 'Fraunces Variable', Georgia, serif;
+  --text-md: 0.9375rem;
+  --text-md--line-height: 1.5;
+}
+
+/* The one place that sets how wide the site is: 1200px of content plus the
+   side padding. Every page and shell uses it. */
+@utility page-frame {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3.4vw, 2.5rem);
+}
+
+/* A heading on the left and what it introduces on the right, on the same two
+   columns on every page. The first child and the h2 take the left column, so a
+   section can hold an eyebrow, a heading and plain text, or just two blocks. */
+@utility split {
+  grid-template-columns: minmax(0, 1fr);
+
+  /* Before the columns appear, running text stops at a readable width. */
+  :where(& > p, & > div > p) {
+    max-width: 48rem;
+  }
+
+  @media (width >= 64rem) {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    column-gap: 4rem;
+
+    > * {
+      grid-column: 2;
+    }
+
+    > :first-child,
+    > h2 {
+      grid-column: 1;
+    }
+
+    /* Lets a few short paragraphs run beside a tall heading. A card or a
+       table goes in a pair of blocks instead, or it would stretch over the
+       spare rows. */
+    > h2 {
+      grid-row: span 3;
+    }
+
+    /* The first line of text stands on the heading's baseline. */
+    > h2,
+    > h2 + * {
+      align-self: baseline;
+    }
+
+    > h2 + * {
+      margin-top: 0;
+    }
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  summary,
+  figcaption {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
 }
 
 html {
@@ -47,20 +135,13 @@ body {
   color: var(--ink);
 }
 
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
 /* Extension-style switch: knob is a pseudo-element so the checked state
    only needs the adjacent-sibling selector from the hidden input. */
 .switch {
   position: relative;
   display: inline-block;
-  width: 2.25rem;
-  height: 1.25rem;
+  width: 2.75rem;
+  height: 1.5rem;
   border-radius: 9999px;
   background: var(--switch-off);
   transition: background-color 0.2s ease;
@@ -69,10 +150,10 @@ button:focus-visible {
 .switch::after {
   content: '';
   position: absolute;
-  top: 0.125rem;
-  left: 0.125rem;
-  width: 1rem;
-  height: 1rem;
+  top: 0.1875rem;
+  left: 0.1875rem;
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: 9999px;
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
@@ -84,10 +165,12 @@ input:checked + .switch {
 }
 
 input:checked + .switch::after {
-  translate: 1rem 0;
+  translate: 1.25rem 0;
 }
 
+/* The only one that cannot be flipped sits on the green day-job card. */
 input:disabled + .switch {
+  background: rgb(255 255 255 / 0.33);
   cursor: not-allowed;
 }
 

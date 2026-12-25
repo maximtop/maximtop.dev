@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import WebsiteBlockerShell from '../../../components/WebsiteBlockerShell.astro';
+import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { websiteBlocker } from '../../../data/website-blocker';
 import blockedList from '../../../assets/extensions/website-blocker/blocked-list.png';
@@ -101,7 +101,7 @@ const breadcrumbSchema = {
         </p>
         <h1
           id="page-title"
-          class="font-display max-w-4xl text-5xl leading-[1.04] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
+          class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
         >
           Put distracting websites out of the way
         </h1>
@@ -148,23 +148,16 @@ const breadcrumbSchema = {
         width="128"
         height="128"
         alt=""
-        class="order-first h-24 w-24 rounded-[1.35rem] shadow-lg lg:order-none lg:h-36 lg:w-36 lg:rounded-[2rem]"
+        class="order-first h-24 w-24 drop-shadow-lg lg:order-none lg:h-36 lg:w-36"
       />
     </div>
-    <figure class="mt-14 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:mt-20 sm:p-5">
-      <Image
-        src={blockedList}
-        alt="Website Blocker: MT settings showing example.com and example.org in the blocked list"
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-        loading="eager"
-        fetchpriority="high"
-        class="h-auto w-full rounded-lg"
-      />
-      <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-        Chrome Web Store screenshot: add and remove the hostnames you want to block.
-      </figcaption>
-    </figure>
+    <Screenshot
+      src={blockedList}
+      alt="Website Blocker: MT settings showing example.com and example.org in the blocked list"
+      caption="Chrome Web Store screenshot: add and remove the hostnames you want to block."
+      priority
+      class="mt-14 sm:mt-20"
+    />
   </section>
 
   <section class="py-20 sm:py-28" aria-labelledby="how-title">
@@ -174,7 +167,7 @@ const breadcrumbSchema = {
     <h2 id="how-title" class="font-display max-w-3xl text-3xl font-medium sm:text-4xl">
       Choose a site, then give yourself a pause
     </h2>
-    <ol class="mt-8 grid gap-4 lg:grid-cols-3">
+    <ol class="mt-8 grid gap-4 sm:grid-cols-3">
       <li class="rounded-xl border border-line bg-card p-6">
         <span class="text-xs font-medium tracking-[0.18em] text-accent">01</span>
         <h3 class="mt-4 text-lg font-medium">Open settings</h3>
@@ -194,24 +187,22 @@ const breadcrumbSchema = {
   </section>
 
   <section class="border-y border-line py-20 sm:py-24" aria-labelledby="features-title">
-    <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
-      <div>
-        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Core behavior</p>
-        <h2 id="features-title" class="font-display text-3xl font-medium sm:text-4xl">Simple enough to keep using</h2>
-        <p class="mt-5 leading-relaxed text-secondary">Keep a list of the sites that interrupt your focus, then let the extension show a reminder when you navigate to an enabled match.</p>
-      </div>
-      <div class="grid gap-4 sm:grid-cols-3">
-        {features.map((feature) => (
-          <article class="rounded-xl border border-line bg-card p-6">
-            <h3 class="text-lg font-medium">{feature.title}</h3>
-            <p class="mt-3 text-sm leading-relaxed text-secondary">{feature.description}</p>
-          </article>
-        ))}
-      </div>
+    <div class="split">
+      <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Core behavior</p>
+      <h2 id="features-title" class="font-display text-3xl font-medium sm:text-4xl">Simple enough to keep using</h2>
+      <p class="mt-5 leading-relaxed text-secondary">Keep a list of the sites that interrupt your focus, then let the extension show a reminder when you navigate to an enabled match.</p>
+    </div>
+    <div class="mt-10 grid gap-4 sm:grid-cols-3">
+      {features.map((feature) => (
+        <article class="rounded-xl border border-line bg-card p-6">
+          <h3 class="text-lg font-medium">{feature.title}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-secondary">{feature.description}</p>
+        </article>
+      ))}
     </div>
   </section>
 
-  <section class="py-20 sm:py-28" aria-labelledby="compatibility-title">
+  <section class="split py-20 sm:py-28" aria-labelledby="compatibility-title">
     <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Browser compatibility</p>
     <h2 id="compatibility-title" class="font-display max-w-3xl text-3xl font-medium sm:text-4xl">Update to get the newest controls</h2>
     <p class="mt-5 max-w-3xl leading-relaxed text-secondary">Website Blocker works in Chrome, Firefox, and Microsoft Edge. Timed blocking and editing saved entries depend on the version installed from your browser’s store. Firefox currently offers version 1.2.9; Edge offers the older 1.2.1 build. Update the extension through your browser’s store when newer controls are available.</p>

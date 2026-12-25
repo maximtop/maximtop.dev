@@ -42,12 +42,12 @@ const variants: Record<
   },
   inverted: {
     button:
-      'min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5',
+      'min-h-12 rounded-lg bg-white px-5 py-3 text-sm font-semibold transition-transform hover:-translate-y-0.5 focus-visible:outline-white',
     badge: 'bg-black/10 text-current',
   },
   'inverted-outline': {
     button:
-      'min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white',
+      'min-h-12 rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline-white',
     badge: 'bg-black/20 text-white',
   },
 };
@@ -74,13 +74,15 @@ const badgeAttrs = {
   ]}
 >
   <span>{label}</span>
-  <span
-    {...badgeAttrs}
-    hidden
-    class:list={[
-      'rounded px-1.5 py-0.5 font-mono text-xs leading-none tabular-nums whitespace-nowrap',
-      badgeClass,
-    ]}
-  ></span>
-  <span aria-hidden="true">↗</span>
+  <span class="inline-flex items-center gap-x-2">
+    <span
+      {...badgeAttrs}
+      hidden
+      class:list={[
+        'rounded px-1.5 py-0.5 font-mono text-xs leading-none tabular-nums whitespace-nowrap',
+        badgeClass,
+      ]}
+    ></span>
+    <span aria-hidden="true">↗</span>
+  </span>
 </a>

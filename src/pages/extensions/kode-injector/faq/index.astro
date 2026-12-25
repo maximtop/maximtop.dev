@@ -1,5 +1,7 @@
 ---
+import FaqList from '../../../../components/FaqList.astro';
 import KodeInjectorShell from '../../../../components/KodeInjectorShell.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
 import { kodeInjector } from '../../../../data/kode-injector';
 
 const description =
@@ -80,35 +82,13 @@ const faqSchema = {
   structuredData={faqSchema}
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Answers and troubleshooting
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Kode Injector FAQ
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro eyebrow="Answers and troubleshooting" title="Kode Injector FAQ">
+      <p>
         Start with file access, the current hostname, and the three levels of toggles. Those checks resolve most setup problems.
       </p>
-    </header>
+    </PageIntro>
 
-    <section class="py-16 sm:py-20" aria-label="Frequently asked questions">
-      <div class="divide-y divide-line border-y border-line">
-        {
-          faqs.map((faq, index) => (
-            <details class="group py-6" open={index === 0 ? true : undefined}>
-              <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-                <span>{faq.question}</span>
-                <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-              </summary>
-              <p class="mt-4 max-w-3xl leading-relaxed text-secondary">
-                {faq.answer}
-              </p>
-            </details>
-          ))
-        }
-      </div>
-    </section>
+    <FaqList faqs={faqs} />
 
     <section class="grid gap-4 sm:grid-cols-2" aria-label="More help">
       <a

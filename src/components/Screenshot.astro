@@ -1,0 +1,38 @@
+---
+/* A framed product screenshot. On a wide page the caption stands beside the
+   frame: most sources are 1280px wide and would look soft across the page. */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  /** For the picture that opens a page: loads it ahead of the others. */
+  priority?: boolean;
+  class?: string;
+}
+
+const { src, alt, caption, priority = false, class: className } = Astro.props;
+---
+
+<figure
+  class:list={['lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-end lg:gap-8', className]}
+>
+  <div class="overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-5">
+    <Image
+      src={src}
+      alt={alt}
+      widths={[640, 960, 1280, 1800]}
+      sizes="(min-width: 80rem) 902px, (min-width: 64rem) calc(93vw - 18.5rem), calc(93vw - 2.5rem)"
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : undefined}
+      class="h-auto w-full rounded-lg"
+    />
+  </div>
+  <figcaption
+    class="px-2 pt-4 text-center text-xs leading-relaxed text-muted sm:text-sm lg:p-0 lg:pb-1 lg:text-left"
+  >
+    {caption}
+  </figcaption>
+</figure>

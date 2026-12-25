@@ -1,5 +1,6 @@
 ---
 import HideUpgradeButtonShell from '../../../../components/HideUpgradeButtonShell.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
 import { hideUpgradeButton } from '../../../../data/hide-upgrade-button';
 
 const description =
@@ -12,22 +13,16 @@ const description =
   current="privacy"
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Privacy policy
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Hide Upgrade Button Privacy Policy
-      </h1>
-      <p class="mt-6 text-sm text-muted">
+    <PageIntro eyebrow="Privacy policy" title="Hide Upgrade Button Privacy Policy">
+      <p class="text-sm text-muted">
         Effective date <time datetime="2026-12-22">December 22, 2026</time>
       </p>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+      <p class="mt-4">
         {hideUpgradeButton.fullName} does not collect, transmit, sell, or share
         any data. It makes no network requests. Your button preferences, announcement
         and recovery state stay on your device.
       </p>
-    </header>
+    </PageIntro>
 
     <aside class="mt-12 rounded-2xl border border-accent/25 bg-accent-soft p-6 sm:p-8" aria-labelledby="summary-title">
       <h2 id="summary-title" class="font-display text-2xl font-medium">Plain-language summary</h2>
@@ -39,47 +34,51 @@ const description =
       </ul>
     </aside>
 
-    <div class="mt-16 max-w-4xl space-y-14 sm:mt-20">
-      <section aria-labelledby="processing-title">
-        <h2 id="processing-title" class="font-display text-3xl font-medium">What the extension processes</h2>
-        <div class="mt-7 divide-y divide-line overflow-hidden rounded-xl border border-line">
-          <div class="grid gap-2 bg-card p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">Button choices</h3>
-            <p class="text-sm leading-relaxed text-secondary">
-              Your on/off choices for Upgrade, Ask Gemini, Suggest file moves, and Ask YouTube are saved in <code>chrome.storage.local</code> in your browser profile. A local cache lets the popup show them promptly.
-            </p>
-          </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">YouTube announcement</h3>
-            <p class="text-sm leading-relaxed text-secondary">
-              The extension stores whether the announcement is pending or finished, or when it first appeared in the popup.
-            </p>
-          </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">Recovery</h3>
-            <p class="text-sm leading-relaxed text-secondary">
-              Local markers help the extension recover from optional access failures and restore hidden controls. If saving a YouTube choice fails, the extension keeps that choice locally so it can retry.
-            </p>
-          </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">Page markup in memory</h3>
-            <p class="text-sm leading-relaxed text-secondary">
-              The extension checks controls in the headers of Gmail, Google Drive, Docs, Sheets, Slides, and, with optional access, Google Calendar. On Drive Home, in My Drive, and in folders, it matches toolbar and file-row actions. It also matches the Docs subscription banner, the Gemini menu in Docs and Sheets, and the Analyze with Gemini command in the Sheets range menu. With optional YouTube access and hiding enabled, it inspects markup around search and the actions below videos to find both Ask controls. It never stores page HTML, viewed URLs, search queries, video titles or account details.
-            </p>
-          </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <h3 class="font-medium">Arrow keys in menus</h3>
-            <p class="text-sm leading-relaxed text-secondary">
-              On <code>docs.google.com</code>, the extension listens for arrow keys so that menus skip hidden items. It ignores all other keys and never records or stores key presses.
-            </p>
-          </div>
+    <div class="mt-16 space-y-14 sm:mt-20">
+      <section class="split grid gap-y-7" aria-labelledby="processing-title">
+        <div>
+          <h2 id="processing-title" class="font-display text-3xl font-medium">What the extension processes</h2>
         </div>
-        <p class="mt-5 leading-relaxed text-secondary">
-          Extension storage stays on your device. The extension leaves email, file, document, and calendar contents alone and sends no data to any server.
-        </p>
+        <div>
+          <div class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+            <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <h3 class="font-medium">Button choices</h3>
+              <p class="text-sm leading-relaxed text-secondary">
+                Your on/off choices for Upgrade, Ask Gemini, Suggest file moves, and Ask YouTube are saved in <code>chrome.storage.local</code> in your browser profile. A local cache lets the popup show them promptly.
+              </p>
+            </div>
+            <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <h3 class="font-medium">YouTube announcement</h3>
+              <p class="text-sm leading-relaxed text-secondary">
+                The extension stores whether the announcement is pending or finished, or when it first appeared in the popup.
+              </p>
+            </div>
+            <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <h3 class="font-medium">Recovery</h3>
+              <p class="text-sm leading-relaxed text-secondary">
+                Local markers help the extension recover from optional access failures and restore hidden controls. If saving a YouTube choice fails, the extension keeps that choice locally so it can retry.
+              </p>
+            </div>
+            <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <h3 class="font-medium">Page markup in memory</h3>
+              <p class="text-sm leading-relaxed text-secondary">
+                The extension checks controls in the headers of Gmail, Google Drive, Docs, Sheets, Slides, and, with optional access, Google Calendar. On Drive Home, in My Drive, and in folders, it matches toolbar and file-row actions. It also matches the Docs subscription banner, the Gemini menu in Docs and Sheets, and the Analyze with Gemini command in the Sheets range menu. With optional YouTube access and hiding enabled, it inspects markup around search and the actions below videos to find both Ask controls. It never stores page HTML, viewed URLs, search queries, video titles or account details.
+              </p>
+            </div>
+            <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+              <h3 class="font-medium">Arrow keys in menus</h3>
+              <p class="text-sm leading-relaxed text-secondary">
+                On <code>docs.google.com</code>, the extension listens for arrow keys so that menus skip hidden items. It ignores all other keys and never records or stores key presses.
+              </p>
+            </div>
+          </div>
+          <p class="mt-5 leading-relaxed text-secondary">
+            Extension storage stays on your device. The extension leaves email, file, document, and calendar contents alone and sends no data to any server.
+          </p>
+        </div>
       </section>
 
-      <section aria-labelledby="not-collected-title">
+      <section class="split" aria-labelledby="not-collected-title">
         <h2 id="not-collected-title" class="font-display text-3xl font-medium">What is not collected</h2>
         <ul class="mt-5 list-disc space-y-3 pl-6 leading-relaxed text-secondary marker:text-accent">
           <li>No accounts, sign-in, or identifiers of any kind.</li>
@@ -90,54 +89,56 @@ const description =
         </ul>
       </section>
 
-      <section aria-labelledby="permissions-title">
-        <h2 id="permissions-title" class="font-display text-3xl font-medium">Permissions and why they are needed</h2>
-        <dl class="mt-7 divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
-          <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+      <section class="split grid gap-y-7" aria-labelledby="permissions-title">
+        <div>
+          <h2 id="permissions-title" class="font-display text-3xl font-medium">Permissions and why they are needed</h2>
+        </div>
+        <dl class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">storage</code></dt>
             <dd class="text-sm leading-relaxed text-secondary">Keeps button preferences, announcement state, and recovery markers on your device.</dd>
           </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">scripting</code></dt>
             <dd class="text-sm leading-relaxed text-secondary">Applies the extension to supported tabs that were already open when access was granted. Registers its packaged scripts for Google Calendar and YouTube after you allow access.</dd>
           </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">mail.google.com</code>, <code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">drive.google.com</code>, <code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">docs.google.com</code></dt>
             <dd class="text-sm leading-relaxed text-secondary">Required access for the extension’s original supported sites.</dd>
           </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">calendar.google.com</code> <span class="text-xs text-muted">(optional)</span></dt>
             <dd class="text-sm leading-relaxed text-secondary">Lets the extension hide Upgrade after you grant access. Turning off Calendar support removes this permission.</dd>
           </div>
-          <div class="grid gap-2 p-5 sm:grid-cols-[14rem_1fr] sm:gap-6">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <dt><code class="rounded bg-accent-soft px-2 py-1 text-sm text-accent">www.youtube.com</code> <span class="text-xs text-muted">(optional)</span></dt>
             <dd class="text-sm leading-relaxed text-secondary">Lets the extension hide Ask YouTube next to search and Ask below videos after you grant access. Turning off hiding for Ask YouTube restores both controls and keeps the permission. Revoke access in your browser’s extension settings.</dd>
           </div>
         </dl>
       </section>
 
-      <section aria-labelledby="removing-title">
+      <section class="split" aria-labelledby="removing-title">
         <h2 id="removing-title" class="font-display text-3xl font-medium">Removing your data</h2>
         <p class="mt-5 leading-relaxed text-secondary">
           Uninstall the extension from <code>chrome://extensions</code>, <code>edge://extensions</code>, or <code>about:addons</code> in Firefox. The browser deletes the extension’s local storage. Reload supported pages to restore any hidden buttons.
         </p>
       </section>
 
-      <section aria-labelledby="changes-title">
+      <section class="split" aria-labelledby="changes-title">
         <h2 id="changes-title" class="font-display text-3xl font-medium">Changes to this policy</h2>
         <p class="mt-5 leading-relaxed text-secondary">
           Any change will be published in the <a class="text-accent underline underline-offset-4" href={hideUpgradeButton.privacySourceUrl} target="_blank" rel="noopener">policy file in the project repository</a>, with the effective date above updated accordingly.
         </p>
       </section>
 
-      <section aria-labelledby="contact-title">
+      <section class="split" aria-labelledby="contact-title">
         <h2 id="contact-title" class="font-display text-3xl font-medium">Contact</h2>
         <p class="mt-5 leading-relaxed text-secondary">
           Questions or concerns can be sent to <a class="text-accent underline underline-offset-4" href={`mailto:${hideUpgradeButton.contactEmail}`}>{hideUpgradeButton.contactEmail}</a> or filed through <a class="text-accent underline underline-offset-4" href={hideUpgradeButton.issuesUrl} target="_blank" rel="noopener">GitHub Issues</a>.
         </p>
       </section>
 
-      <section aria-labelledby="affiliation-title">
+      <section class="split" aria-labelledby="affiliation-title">
         <h2 id="affiliation-title" class="font-display text-3xl font-medium">Affiliation</h2>
         <p class="mt-5 leading-relaxed text-secondary">
           This project is independent. It is not affiliated with, endorsed by, or sponsored by Google. Gmail, Google Drive, Google Docs, Google Sheets, Google Slides, Google Calendar, Gemini, and YouTube are trademarks of Google LLC and are referenced only to describe compatibility.

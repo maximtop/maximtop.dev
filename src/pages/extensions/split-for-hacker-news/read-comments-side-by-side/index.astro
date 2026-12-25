@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import PageIntro from '../../../../components/PageIntro.astro';
 import SplitForHackerNewsShell from '../../../../components/SplitForHackerNewsShell.astro';
 import { splitForHackerNews } from '../../../../data/split-for-hacker-news';
 import discussionResults from '../../../../assets/extensions/split-for-hacker-news/discussion-results.png';
@@ -64,24 +65,21 @@ const breadcrumbSchema = {
   structuredData={[articleSchema, breadcrumbSchema]}
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        A calmer reading workflow
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Read the article and its Hacker News discussion side by side
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro
+      eyebrow="A calmer reading workflow"
+      title={'Read the article and its Hacker\u00a0News discussion side by side'}
+    >
+      <p>
         Keep the source visible while you follow the comments. Split for Hacker
         News supports two Chrome workflows: a discussion in the browser side
         panel, or an adjacent tab that you can place in native Split View.
       </p>
-      <p class="mt-5 text-sm text-muted">
+      <p class="mt-4 text-sm text-muted">
         By <a href="/" class="font-medium text-secondary underline underline-offset-4">Maxim Topciu</a>
         <span aria-hidden="true"> · </span>
         Published <time datetime={publishedDate}>August 10, 2026</time>
       </p>
-      <div class="mt-9 flex flex-wrap gap-4">
+      <div class="mt-7 flex flex-wrap gap-4">
         <a
           href={splitForHackerNews.storeUrl}
           target="_blank"
@@ -97,7 +95,7 @@ const breadcrumbSchema = {
           First, find the exact discussion
         </a>
       </div>
-    </header>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="short-answer-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Short answer</p>
@@ -185,16 +183,14 @@ const breadcrumbSchema = {
     </section>
 
     <section class="py-16 sm:py-20" aria-labelledby="why-side-panel-title">
-      <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
-        <div>
-          <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-            The extension’s reading modes
-          </p>
-          <h2 id="why-side-panel-title" class="font-display text-3xl font-medium sm:text-4xl">
-            Why Split for Hacker News uses the side panel
-          </h2>
-        </div>
-        <div class="space-y-5 leading-relaxed text-secondary">
+      <div class="split">
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
+          The extension’s reading modes
+        </p>
+        <h2 id="why-side-panel-title" class="font-display text-3xl font-medium sm:text-4xl">
+          Why Split for Hacker&nbsp;News uses the side panel
+        </h2>
+        <div class="mt-10 space-y-5 leading-relaxed text-secondary">
           <p>
             Split for Hacker News does not create or manage native Chrome Split View.
             Its adjacent-tab flow leaves the final pairing to you in the browser UI.
@@ -228,14 +224,12 @@ const breadcrumbSchema = {
     </section>
 
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="panel-title">
-      <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
-        <div>
-          <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Mode 1</p>
-          <h2 id="panel-title" class="font-display text-3xl font-medium">
-            Open comments in the side panel
-          </h2>
-        </div>
-        <div>
+      <div class="split">
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Mode 1</p>
+        <h2 id="panel-title" class="font-display text-3xl font-medium">
+          Open comments in the side panel
+        </h2>
+        <div class="mt-10">
           <ol class="space-y-5">
             <li class="flex gap-5">
               <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-medium text-accent">1</span>
@@ -274,15 +268,13 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <section class="border-y border-line py-16 sm:py-20" aria-labelledby="split-view-title">
-      <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
-        <div>
-          <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Mode 2</p>
-          <h2 id="split-view-title" class="font-display text-3xl font-medium">
-            Pair an adjacent tab with Chrome Split View
-          </h2>
-        </div>
-        <div class="space-y-5 leading-relaxed text-secondary">
+    <section class="border-b border-line py-16 sm:py-20" aria-labelledby="split-view-title">
+      <div class="split">
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Mode 2</p>
+        <h2 id="split-view-title" class="font-display text-3xl font-medium">
+          Pair an adjacent tab with Chrome Split View
+        </h2>
+        <div class="mt-10 space-y-5 leading-relaxed text-secondary">
           <p>
             Select the discussion itself instead of the side-panel button. Split
             opens a discussion tab next to the article and remembers the pairing
@@ -320,10 +312,10 @@ const breadcrumbSchema = {
           <h2 id="shortcut-title" class="font-display text-3xl font-medium sm:text-4xl">
             An opt-in shortcut for story clicks
           </h2>
-          <p class="mt-5 leading-relaxed text-secondary">
+          <p class="mt-5 max-w-3xl leading-relaxed text-secondary">
             Enable <strong>Discussions beside clicked articles</strong> in the options page. When you click a story link on Hacker News, the article opens normally in the same tab and its known item discussion opens in the side panel.
           </p>
-          <p class="mt-4 leading-relaxed text-secondary">
+          <p class="mt-4 max-w-3xl leading-relaxed text-secondary">
             The setting is off by default. It works only on <code>news.ycombinator.com</code>, reads the clicked story link and item id already present on that page, and performs no lookup request for that flow.
           </p>
         </div>
@@ -332,7 +324,7 @@ const breadcrumbSchema = {
             src={discussionResults}
             alt="Split for Hacker News popup with exact discussion choices and the Open in side panel action"
             widths={[640, 960, 1280]}
-            sizes="(max-width: 1024px) calc(100vw - 3rem), 560px"
+            sizes="(min-width: 80rem) 590px, (min-width: 64rem) calc(51vw - 4.5rem), calc(93vw - 2.5rem)"
             loading="lazy"
             class="h-auto w-full rounded-lg"
           />
@@ -343,7 +335,8 @@ const breadcrumbSchema = {
       </div>
     </section>
 
-    <section class="rounded-2xl border border-line bg-card p-8 sm:p-10" aria-labelledby="framing-title">
+    {/* The first column allows for the box’s padding, so that the text stands in line with the page’s right column. */}
+    <section class="split lg:grid-cols-[calc(40%-2rem)_minmax(0,1fr)] rounded-2xl border border-line bg-card p-8 sm:p-10" aria-labelledby="framing-title">
       <p class="text-xs font-medium tracking-[0.18em] text-accent uppercase">A transparent technical boundary</p>
       <h2 id="framing-title" class="font-display mt-3 max-w-3xl text-3xl font-medium sm:text-4xl">
         Why the real HN page can appear in a panel

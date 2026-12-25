@@ -1,0 +1,35 @@
+---
+/* The opening of a text page: the title on the left, the introduction from
+   the slot on the right, as in the home page's hero. */
+interface Props {
+  title: string;
+  eyebrow?: string;
+  /** A square picture beside the eyebrow. */
+  iconUrl?: string;
+}
+
+const { title, eyebrow, iconUrl } = Astro.props;
+---
+
+<header class="grid grid-cols-1 gap-x-18 gap-y-7 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-end">
+  <div class="lg:self-start">
+    {
+      eyebrow && (
+        <div class="mb-5 flex items-center gap-4">
+          {iconUrl && (
+            <img src={iconUrl} width="56" height="56" alt="" class="size-14 rounded-2xl shadow-sm" />
+          )}
+          <p class="text-xs font-medium tracking-[0.18em] text-accent uppercase">{eyebrow}</p>
+        </div>
+      )
+    }
+    <h1
+      class="font-display text-[2.5rem] leading-[1.06] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-[2.75rem] xl:text-6xl"
+    >
+      {title}
+    </h1>
+  </div>
+  <div class="max-w-[65ch] text-lg leading-relaxed text-secondary">
+    <slot />
+  </div>
+</header>

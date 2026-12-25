@@ -94,3 +94,15 @@ test('homepage and extension subpages do not include extradar button hooks', asy
     );
   }
 });
+
+test('links to homepage sections lead to ids that exist there', async () => {
+  const homeHtml = await readDistHtml('/');
+  for (const pagePath of ['/', '/talks/', '/apps/minisnap/']) {
+    const html = await readDistHtml(pagePath);
+    const ids = [...html.matchAll(/href="\/#([^"]+)"/g)].map(([, id]) => id);
+    assert.ok(ids.length > 0, `${pagePath} should link to homepage sections`);
+    for (const id of ids) {
+      assert.ok(homeHtml.includes(`id="${id}"`), `${pagePath} links to /#${id}, which the homepage lacks`);
+    }
+  }
+});

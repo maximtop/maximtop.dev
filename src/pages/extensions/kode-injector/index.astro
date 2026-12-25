@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import KodeInjectorShell from '../../../components/KodeInjectorShell.astro';
+import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { kodeInjector } from '../../../data/kode-injector';
 import promo from '../../../assets/extensions/kode-injector/promo.png';
@@ -117,7 +117,7 @@ const softwareApplicationSchema = {
         </p>
         <h1
           id="page-title"
-          class="font-display max-w-4xl text-5xl leading-[1.04] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
+          class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
         >
           Inject local JavaScript and CSS into any website
         </h1>
@@ -168,34 +168,27 @@ const softwareApplicationSchema = {
         width="128"
         height="128"
         alt=""
-        class="order-first h-24 w-24 rounded-[1.35rem] shadow-lg lg:order-none lg:h-36 lg:w-36 lg:rounded-[2rem]"
+        class="order-first -ml-3 h-24 w-24 drop-shadow-lg lg:order-none lg:ml-0 lg:h-36 lg:w-36"
       />
     </div>
 
-    <figure class="mt-14 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:mt-20 sm:p-5">
-      <Image
-        src={promo}
-        alt="Kode Injector rule for github.com with local JavaScript and CSS files enabled"
-        widths={[640, 960, 1280, 1400]}
-        sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-        loading="eager"
-        fetchpriority="high"
-        class="h-auto w-full rounded-lg"
-      />
-      <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-        Map local files to a hostname, then toggle each file, site, or all rules whenever you need.
-      </figcaption>
-    </figure>
+    <Screenshot
+      src={promo}
+      alt="Kode Injector rule for github.com with local JavaScript and CSS files enabled"
+      caption="Map local files to a hostname, then toggle each file, site, or all rules whenever you need."
+      priority
+      class="mt-14 sm:mt-20"
+    />
   </section>
 
   <section class="py-20 sm:py-28" aria-labelledby="features-title">
     <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
       A faster feedback loop
     </p>
-    <h2 id="features-title" class="font-display max-w-3xl text-3xl font-medium sm:text-4xl">
-      Your code stays local. The result appears on the page.
+    <h2 id="features-title" class="font-display text-3xl font-medium sm:text-4xl">
+      Your code stays local. <span class="inline-block">The result appears on the page.</span>
     </h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {
         features.map((feature) => (
           <article class="rounded-xl border border-line bg-card p-6">
@@ -210,7 +203,7 @@ const softwareApplicationSchema = {
   </section>
 
   <section class="border-y border-line py-20 sm:py-24" aria-labelledby="workflow-title">
-    <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+    <div class="split grid gap-y-10">
       <div>
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
           Three steps
@@ -268,19 +261,12 @@ const softwareApplicationSchema = {
       }
     </div>
 
-    <figure class="mt-12 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-5">
-      <Image
-        src={screenshot}
-        alt="Kode Injector options page showing rules for GitHub, a staging shop, and an internal app"
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-        loading="lazy"
-        class="h-auto w-full rounded-lg"
-      />
-      <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-        Keep rules organized, filter them by site, and pause any rule without deleting it.
-      </figcaption>
-    </figure>
+    <Screenshot
+      src={screenshot}
+      alt="Kode Injector options page showing rules for GitHub, a staging shop, and an internal app"
+      caption="Keep rules organized, filter them by site, and pause any rule without deleting it."
+      class="mt-12"
+    />
   </section>
 
   <section class="pb-20 sm:pb-28" aria-labelledby="privacy-title">
@@ -294,7 +280,7 @@ const softwareApplicationSchema = {
       <p class="mt-5 max-w-3xl leading-relaxed text-secondary">
         Rules, preferences, file paths, and local file contents stay on your device. Kode Injector reads only files you configure and applies them only to matching websites. Selected code becomes available to that page, so use trusted code on trusted sites.
       </p>
-      <div class="mt-8 grid gap-3 text-sm sm:grid-cols-2">
+      <div class="mt-8 grid gap-3 text-sm sm:grid-cols-2 xl:grid-cols-4">
         <p class="rounded-lg bg-card/70 px-4 py-3">No advertising or profiling</p>
         <p class="rounded-lg bg-card/70 px-4 py-3">No developer-operated server</p>
         <p class="rounded-lg bg-card/70 px-4 py-3">Rules remain in browser storage</p>
@@ -322,7 +308,7 @@ const softwareApplicationSchema = {
         href={kodeInjector.storeUrl}
         label="Add to Chrome"
         variant="inverted"
-        class="text-[#0f5f58] focus-visible:outline-white"
+        class="text-[#0f5f58]"
       />
       <StoreLinkButton
         store="edge"
@@ -340,7 +326,7 @@ const softwareApplicationSchema = {
         href={kodeInjector.githubUrl}
         target="_blank"
         rel="noopener"
-        class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+        class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline-white"
       >
         View source on GitHub
       </a>

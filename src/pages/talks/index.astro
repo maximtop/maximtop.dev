@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../../components/PageIntro.astro';
 import TalksShell from '../../components/TalksShell.astro';
 import TalkCard from '../../components/TalkCard.astro';
 import { talks } from '../../data/talks';
@@ -12,11 +13,12 @@ const description = 'Conference talks by Maxim Topciu about ad blocking, browser
     <span aria-hidden="true" class="px-2">/</span>
     <span aria-current="page">Talks</span>
   </nav>
-  <h1 class="font-display text-5xl leading-tight font-medium sm:text-6xl">Talks</h1>
-  <p class="mt-5 max-w-[58ch] leading-relaxed text-secondary">Notes and experiments from my conference talks on ad blocking and browser tools.</p>
+  <PageIntro title="Talks">
+    <p>Notes and experiments from my conference talks on ad blocking and browser tools.</p>
+  </PageIntro>
   <section aria-labelledby="latest-talks" class="mt-12">
     <h2 id="latest-talks" class="sr-only">Conference talks</h2>
-    <div class="space-y-5">
+    <div class="grid gap-5 sm:grid-cols-2">
       {talks.map((talk) => <TalkCard talk={talk} />)}
     </div>
   </section>

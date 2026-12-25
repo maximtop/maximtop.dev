@@ -1,7 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import Layout from '../../../layouts/Layout.astro';
-import ThemeToggle from '../../../components/ThemeToggle.astro';
+import ArticleBody from '../../../components/ArticleBody.astro';
+import PageIntro from '../../../components/PageIntro.astro';
+import Screenshot from '../../../components/Screenshot.astro';
+import SiteHeader from '../../../components/SiteHeader.astro';
 import { site } from '../../../data/site';
 import { minisnap } from '../../../data/minisnap';
 import editorPreview from '../../../assets/apps/minisnap/editor-preview.png';
@@ -107,25 +109,10 @@ const schema = [
   articleModifiedTime={minisnap.publishedDate}
   structuredData={schema}
 >
-  <a
-    href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-3"
-  >
-    Skip to content
-  </a>
+  <div class="page-frame">
+    <SiteHeader />
 
-  <div class="mx-auto max-w-3xl px-6 py-10 sm:py-16">
-    <header class="mb-12 flex items-center justify-between gap-4 sm:mb-16">
-      <a
-        href="/"
-        class="text-xs tracking-[0.2em] text-muted transition-colors hover:text-accent"
-      >
-        MAXIMTOP.DEV
-      </a>
-      <ThemeToggle />
-    </header>
-
-    <main id="main-content">
+    <main id="main-content" class="pt-6 sm:pt-10">
       <nav aria-label="Breadcrumb" class="mb-10 text-sm text-muted">
         <a href="/" class="hover:text-accent hover:underline">Home</a>
         <span aria-hidden="true" class="px-2">/</span>
@@ -135,27 +122,12 @@ const schema = [
       </nav>
 
       <article>
-        <header>
-          <div class="flex items-center gap-4">
-            <img
-              src={minisnap.iconUrl}
-              width="56"
-              height="56"
-              alt=""
-              class="h-14 w-14 rounded-2xl shadow-sm"
-            />
-            <p class="text-xs font-medium tracking-[0.14em] text-accent uppercase">
-              macOS menu bar app · open source
-            </p>
-          </div>
-
-          <h1
-            class="font-display mt-6 text-4xl leading-[1.12] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-5xl"
-          >
-            Minisnap: a lightweight macOS screenshot app written in Rust
-          </h1>
-
-          <p class="mt-6 text-sm leading-relaxed text-muted">
+        <PageIntro
+          iconUrl={minisnap.iconUrl}
+          eyebrow="macOS menu bar app · open source"
+          title={'Minisnap: a\u00a0lightweight macOS screenshot app written in Rust'}
+        >
+          <p class="text-sm leading-relaxed text-muted">
             <time datetime={minisnap.publishedDate}>{minisnap.publishedLabel}</time> · {site.name} ·{' '}
             <a
               href={minisnap.licenseUrl}
@@ -168,7 +140,7 @@ const schema = [
             · Apple silicon
           </p>
 
-          <p class="mt-8 text-lg leading-relaxed text-secondary">
+          <p class="mt-5">
             I built Minisnap for my own daily macOS workflow: fast screen capture, clear
             annotations, silent screen recording with trimming, and optional SFTP sharing.
             It has no accounts, no Electron, and no features I never asked for.
@@ -211,26 +183,17 @@ const schema = [
             <li>✓ Optional SFTP upload</li>
             <li>✓ MIT license</li>
           </ul>
-        </header>
+        </PageIntro>
 
-        <figure class="mt-10 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
-          <Image
-            src={editorPreview}
-            alt="Minisnap screenshot editor on macOS showing a trail map annotated with a red callout label and arrow"
-            widths={[640, 960, 1280]}
-            sizes="(max-width: 768px) calc(100vw - 3rem), 720px"
-            format="webp"
-            loading="eager"
-            fetchpriority="high"
-            class="h-auto w-full rounded-lg"
-          />
-          <figcaption class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-            The Minisnap annotation editor with vector markup tools, color swatches, zoom controls,
-            and SFTP upload.
-          </figcaption>
-        </figure>
+        <Screenshot
+          src={editorPreview}
+          alt="Minisnap screenshot editor on macOS showing a trail map annotated with a red callout label and arrow"
+          caption="The Minisnap annotation editor with vector markup tools, color swatches, zoom controls, and SFTP upload."
+          priority
+          class="mt-10 lg:mt-14"
+        />
 
-        <div class="article-body mt-12 border-t border-line pt-10">
+        <ArticleBody>
           <h2>Why I built a macOS screenshot app for myself</h2>
           <p>
             While building browser extensions and reviewing bug reports, I take dozens of
@@ -318,7 +281,7 @@ const schema = [
           <div class="my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {
               minisnap.annotationTools.map((tool) => (
-                <article class="rounded-xl border border-line bg-card p-4">
+                <article class="rounded-xl border border-line bg-card p-4 sm:max-lg:last:odd:col-span-2">
                   <div class="flex items-center justify-between gap-2">
                     <h3 class="text-sm font-medium text-ink">{tool.name}</h3>
                     <kbd class="rounded border border-line bg-paper px-2 py-0.5 font-mono text-xs text-ink">
@@ -485,11 +448,11 @@ const schema = [
               ))
             }
           </dl>
-        </div>
+        </ArticleBody>
       </article>
     </main>
 
-    <footer class="mt-16 border-t border-line pt-8 pb-4 sm:mt-20">
+    <footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
         <a href="/" class="hover:text-accent hover:underline">Home</a>
         <a
@@ -522,58 +485,3 @@ const schema = [
     </footer>
   </div>
 </Layout>
-
-<style>
-  .article-body {
-    color: var(--secondary);
-    font-size: 1rem;
-    line-height: 1.8;
-  }
-  .article-body h2 {
-    margin: 2.75rem 0 1rem;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.5rem, 4vw, 1.875rem);
-    font-weight: 500;
-    line-height: 1.3;
-  }
-  .article-body h2:first-child {
-    margin-top: 0;
-  }
-  .article-body p {
-    margin: 1rem 0;
-  }
-  .article-body ul,
-  .article-body ol {
-    margin: 1rem 0;
-    padding-left: 1.35rem;
-  }
-  .article-body ul {
-    list-style: disc;
-  }
-  .article-body ol {
-    list-style: decimal;
-  }
-  .article-body li {
-    margin: 0.5rem 0;
-  }
-  .article-body strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .article-body :is(p, li) a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
-    text-underline-offset: 0.2em;
-    overflow-wrap: anywhere;
-  }
-  .article-body :is(p, li) a:hover {
-    text-decoration-color: var(--accent);
-  }
-  .article-body code {
-    color: var(--ink);
-    font-size: 0.875em;
-    overflow-wrap: anywhere;
-  }
-</style>

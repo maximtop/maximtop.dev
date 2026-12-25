@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../../../../components/PageIntro.astro';
 import SplitForHackerNewsShell from '../../../../components/SplitForHackerNewsShell.astro';
 import { splitForHackerNews } from '../../../../data/split-for-hacker-news';
 
@@ -62,24 +63,21 @@ const breadcrumbSchema = {
   structuredData={[articleSchema, breadcrumbSchema]}
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Search Hacker News by URL
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Find the Hacker News discussion behind an article
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro
+      eyebrow="Search Hacker News by URL"
+      title={'Find the Hacker\u00a0News discussion behind an article'}
+    >
+      <p>
         A title search can miss a renamed story or mix in unrelated results.
         Searching for the article URL is usually the shortest path to its exact
         Hacker News thread—and to earlier discussions of the same link.
       </p>
-      <p class="mt-5 text-sm text-muted">
+      <p class="mt-4 text-sm text-muted">
         By <a href="/" class="font-medium text-secondary underline underline-offset-4">Maxim Topciu</a>
         <span aria-hidden="true"> · </span>
         Published <time datetime={publishedDate}>August 10, 2026</time>
       </p>
-      <div class="mt-9 flex flex-wrap gap-4">
+      <div class="mt-7 flex flex-wrap gap-4">
         <a
           href="https://hn.algolia.com/"
           target="_blank"
@@ -97,14 +95,14 @@ const breadcrumbSchema = {
           Find it automatically in Chrome ↗
         </a>
       </div>
-    </header>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="manual-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Manual method</p>
       <h2 id="manual-title" class="font-display text-3xl font-medium sm:text-4xl">
         Search the page address, not just its headline
       </h2>
-      <ol class="mt-8 grid gap-4 lg:grid-cols-4">
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <li class="rounded-xl border border-line bg-card p-6">
           <span class="text-xs font-medium tracking-[0.18em] text-accent">01</span>
           <h3 class="mt-4 font-medium">Copy the public URL</h3>
@@ -134,7 +132,7 @@ const breadcrumbSchema = {
           </p>
         </li>
       </ol>
-      <p class="mt-6 text-sm leading-relaxed text-muted">
+      <p class="mt-6 max-w-xl text-sm leading-relaxed text-muted">
         Hacker News Search is powered by Algolia. Its public{' '}
         <a
           href="https://hn.algolia.com/api"
@@ -149,14 +147,12 @@ const breadcrumbSchema = {
     </section>
 
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="variants-title">
-      <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
-        <div>
-          <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">URL variants</p>
-          <h2 id="variants-title" class="font-display text-3xl font-medium">
-            The same article can have more than one address
-          </h2>
-        </div>
-        <div class="space-y-5 leading-relaxed text-secondary">
+      <div class="split">
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">URL variants</p>
+        <h2 id="variants-title" class="font-display text-3xl font-medium">
+          The same article can have more than one address
+        </h2>
+        <div class="mt-10 space-y-5 leading-relaxed text-secondary">
           <p>
             Publishers redirect domains, add or remove <code>www</code>, change{' '}
             <code>http</code> to <code>https</code>, and attach campaign parameters.
@@ -182,14 +178,12 @@ const breadcrumbSchema = {
     </section>
 
     <section class="py-16 sm:py-20" aria-labelledby="duplicates-title">
-      <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-14">
-        <div>
-          <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Reposts and updates</p>
-          <h2 id="duplicates-title" class="font-display text-3xl font-medium">
-            One URL can have several HN discussions
-          </h2>
-        </div>
-        <div class="space-y-5 leading-relaxed text-secondary">
+      <div class="split">
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Reposts and updates</p>
+        <h2 id="duplicates-title" class="font-display text-3xl font-medium">
+          One URL can have several HN discussions
+        </h2>
+        <div class="mt-10 space-y-5 leading-relaxed text-secondary">
           <p>
             A useful article may be submitted again after the original thread has
             aged out, or a publisher may reuse the same canonical page for an update.

@@ -1,6 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import KodeInjectorShell from '../../../../components/KodeInjectorShell.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
+import Screenshot from '../../../../components/Screenshot.astro';
 import { kodeInjector } from '../../../../data/kode-injector';
 import chromeFileAccess from '../../../../assets/extensions/kode-injector/chrome-local-file-access.png';
 
@@ -37,30 +38,24 @@ const steps = [
   current="how-it-works"
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Setup guide
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        How to inject local JavaScript and CSS into a website
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro eyebrow="Setup guide" title="How to inject local JavaScript and CSS into a website">
+      <p>
         Kode Injector maps local <code>file:///</code> paths to a website hostname. Once a rule is enabled, the extension reapplies your files whenever you open or reload that site.
       </p>
-    </header>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="quick-start-title">
       <h2 id="quick-start-title" class="font-display text-3xl font-medium sm:text-4xl">
         Quick start
       </h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {
           steps.map((step, index) => (
             <li class="rounded-xl border border-line bg-card p-6">
               <span class="text-xs font-medium tracking-[0.18em] text-accent">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h3 class="mt-4 text-lg font-medium">{step.title}</h3>
+              <h3 class="mt-4 font-medium">{step.title}</h3>
               <p class="mt-2 text-sm leading-relaxed text-secondary">
                 {step.description}
               </p>
@@ -83,23 +78,16 @@ const steps = [
         </p>
       </div>
 
-      <figure class="mt-10 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-5">
-        <Image
-          src={chromeFileAccess}
-          alt="Chrome extension details with the Allow access to file URLs switch enabled"
-          widths={[640, 960, 1280, 1600]}
-          sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-          loading="lazy"
-          class="h-auto w-full rounded-lg"
-        />
-        <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-          The exact layout can vary by browser version, but the setting is named “Allow access to file URLs”.
-        </figcaption>
-      </figure>
+      <Screenshot
+        src={chromeFileAccess}
+        alt="Chrome extension details with the Allow access to file URLs switch enabled"
+        caption="The exact layout can vary by browser version, but the setting is named “Allow access to file URLs”."
+        class="mt-10"
+      />
     </section>
 
     <section class="py-16 sm:py-20" aria-labelledby="example-title">
-      <div class="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
+      <div class="split grid gap-y-10">
         <div>
           <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
             Example
@@ -124,10 +112,10 @@ console.info('Kode Injector rule loaded');`}</code></pre>
     outline-offset: -4px;
 }`}</code></pre>
           </div>
+          <p class="mt-4 max-w-none rounded-xl border border-amber-300/50 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
+            Injected JavaScript runs in the page’s main world, and selected CSS is inserted into that page. The website can inspect or process the injected code, so configure only code and websites you trust.
+          </p>
         </div>
-      </div>
-      <div class="mt-8 rounded-xl border border-amber-300/50 bg-amber-50 p-5 text-sm leading-relaxed text-amber-950 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-100">
-        Injected JavaScript runs in the page’s main world, and selected CSS is inserted into that page. The website can inspect or process the injected code, so configure only code and websites you trust.
       </div>
     </section>
 
@@ -151,35 +139,39 @@ console.info('Kode Injector rule loaded');`}</code></pre>
       </div>
     </section>
 
-    <section class="py-16 sm:py-20" aria-labelledby="browsers-title">
-      <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        File access by browser
-      </p>
-      <h2 id="browsers-title" class="font-display text-3xl font-medium sm:text-4xl">
-        The rule format stays the same
-      </h2>
-      <div class="mt-8 divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
-        <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-          <h3 class="font-medium">Chrome</h3>
-          <p class="text-sm leading-relaxed text-secondary">Publicly available. Uses browser-managed file access by default; the read-only Helper is an optional advanced method.</p>
-        </div>
-        <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-          <h3 class="font-medium">Microsoft Edge</h3>
-          <p class="text-sm leading-relaxed text-secondary">Publicly available in <a href={kodeInjector.edgeStoreUrl} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Microsoft Edge Add-ons</a>. Uses the same browser-managed file access flow as Chrome.</p>
-        </div>
-        <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-          <h3 class="font-medium">Firefox</h3>
-          <p class="text-sm leading-relaxed text-secondary">Publicly available in <a href={kodeInjector.firefoxStoreUrl} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Firefox Add-ons</a>. Reads configured files through the separately installed, read-only Kode Injector Helper.</p>
-        </div>
-        <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
-          <h3 class="font-medium">Safari</h3>
-          <p class="text-sm leading-relaxed text-secondary">Development builds use the read-only helper embedded in the macOS app and explicit folder authorization. Kode Injector is not yet listed in the Mac App Store.</p>
-        </div>
+    <section class="split grid gap-y-8 py-16 sm:py-20" aria-labelledby="browsers-title">
+      <div>
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
+          File access by browser
+        </p>
+        <h2 id="browsers-title" class="font-display text-3xl font-medium sm:text-4xl">
+          The rule format stays the same
+        </h2>
       </div>
-      <p class="mt-5 text-sm leading-relaxed text-secondary">
-        Need the Helper or an unpacked build? See the versioned packages on
-        <a class="text-accent underline underline-offset-4" href={kodeInjector.releasesUrl} target="_blank" rel="noopener">GitHub Releases</a>.
-      </p>
+      <div>
+        <div class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+          <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Chrome</h3>
+            <p class="text-sm leading-relaxed text-secondary">Publicly available. Uses browser-managed file access by default; the read-only Helper is an optional advanced method.</p>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Microsoft Edge</h3>
+            <p class="text-sm leading-relaxed text-secondary">Publicly available in <a href={kodeInjector.edgeStoreUrl} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Microsoft Edge Add-ons</a>. Uses the same browser-managed file access flow as Chrome.</p>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Firefox</h3>
+            <p class="text-sm leading-relaxed text-secondary">Publicly available in <a href={kodeInjector.firefoxStoreUrl} target="_blank" rel="noopener" class="underline decoration-line underline-offset-4 transition-colors hover:text-accent">Firefox Add-ons</a>. Reads configured files through the separately installed, read-only Kode Injector Helper.</p>
+          </div>
+          <div class="grid gap-2 p-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+            <h3 class="font-medium">Safari</h3>
+            <p class="text-sm leading-relaxed text-secondary">Development builds use the read-only helper embedded in the macOS app and explicit folder authorization. Kode Injector is not yet listed in the Mac App Store.</p>
+          </div>
+        </div>
+        <p class="mt-5 text-sm leading-relaxed text-secondary">
+          Need the Helper or an unpacked build? See the versioned packages on{' '}
+          <a class="text-accent underline underline-offset-4" href={kodeInjector.releasesUrl} target="_blank" rel="noopener">GitHub Releases</a>.
+        </p>
+      </div>
     </section>
 
     <section class="rounded-2xl bg-[#0f766e] px-6 py-12 text-center text-white sm:px-12 sm:py-14" aria-labelledby="next-title">
@@ -200,7 +192,7 @@ console.info('Kode Injector rule loaded');`}</code></pre>
         </a>
         <a
           href={`${kodeInjector.baseUrl}faq/`}
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline-white"
         >
           Troubleshoot setup
         </a>
