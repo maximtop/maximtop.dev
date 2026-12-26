@@ -119,7 +119,8 @@
 
   a:focus-visible,
   button:focus-visible,
-  summary:focus-visible {
+  summary:focus-visible,
+  [tabindex='0']:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
     border-radius: 4px;
@@ -177,6 +178,33 @@ input:disabled + .switch {
 input:focus-visible + .switch {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Forced colours drop the backgrounds, so the switch gets a border and system
+   colours: the track is filled when it is on and empty when it is off. */
+@media (forced-colors: active) {
+  .switch {
+    border: 1px solid;
+  }
+
+  .switch::after {
+    /* Takes back the shift from the border. */
+    margin: -1px;
+    background: CanvasText;
+  }
+
+  input:checked + .switch {
+    background: CanvasText;
+  }
+
+  input:checked + .switch::after {
+    background: Canvas;
+  }
+
+  input:disabled + .switch {
+    background: GrayText;
+    border-color: GrayText;
+  }
 }
 
 /* Theme switch: neutral track so it never reads as an extension toggle;

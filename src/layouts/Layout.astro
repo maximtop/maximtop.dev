@@ -106,6 +106,13 @@ const schema = structuredData ?? personSchema;
     </script>
   </head>
   <body class="min-h-screen font-sans antialiased">
+    {/* Every page gives this id to its <main>. */}
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-3"
+    >
+      Skip to content
+    </a>
     <slot />
   </body>
 </html>

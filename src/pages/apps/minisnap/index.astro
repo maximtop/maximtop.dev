@@ -319,6 +319,9 @@ const schema = [
           </p>
 
           <figure class="my-8 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
+            {/* Autoplay cannot depend on a media query, so there are two players.
+                When the visitor asks for less motion, the first one is hidden and
+                has no source to play, and the second one waits for a click. */}
             <video
               autoplay
               muted
@@ -329,12 +332,28 @@ const schema = [
               poster="/apps/minisnap/recording-trim-poster.webp"
               width="704"
               height="528"
-              class="h-auto w-full rounded-lg"
+              aria-labelledby="recording-caption"
+              class="h-auto w-full rounded-lg motion-reduce:hidden"
+            >
+              <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.webm" type="video/webm" />
+              <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
+            </video>
+            <video
+              muted
+              loop
+              playsinline
+              controls
+              preload="none"
+              poster="/apps/minisnap/recording-trim-poster.webp"
+              width="704"
+              height="528"
+              aria-labelledby="recording-caption"
+              class="hidden h-auto w-full rounded-lg motion-reduce:block"
             >
               <source src="/apps/minisnap/recording-trim.webm" type="video/webm" />
               <source src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
             </video>
-            <figcaption class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
+            <figcaption id="recording-caption" class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
               Trimming a screen recording with start and end timeline handles before exporting to
               MP4 or MOV.
             </figcaption>

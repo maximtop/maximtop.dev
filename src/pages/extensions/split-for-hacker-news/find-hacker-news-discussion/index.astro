@@ -160,12 +160,16 @@ const breadcrumbSchema = {
           </p>
           <div class="overflow-hidden rounded-xl border border-line bg-card">
             <div class="border-b border-line p-5">
-              <p class="text-xs font-medium tracking-[0.16em] text-muted uppercase">Shared address</p>
-              <code class="mt-2 block overflow-x-auto text-sm text-secondary">https://example.com/story?utm_source=newsletter#comments</code>
+              <p id="shared-address" class="text-xs font-medium tracking-[0.16em] text-muted uppercase">Shared address</p>
+              <div tabindex="0" role="group" aria-labelledby="shared-address" class="mt-2 overflow-x-auto text-sm text-secondary">
+                <code class="block">https://example.com/story?utm_source=newsletter#comments</code>
+              </div>
             </div>
             <div class="p-5">
-              <p class="text-xs font-medium tracking-[0.16em] text-muted uppercase">Stable candidate</p>
-              <code class="mt-2 block overflow-x-auto text-sm text-secondary">https://example.com/story</code>
+              <p id="stable-candidate" class="text-xs font-medium tracking-[0.16em] text-muted uppercase">Stable candidate</p>
+              <div tabindex="0" role="group" aria-labelledby="stable-candidate" class="mt-2 overflow-x-auto text-sm text-secondary">
+                <code class="block">https://example.com/story</code>
+              </div>
             </div>
           </div>
           <p>
