@@ -1,5 +1,6 @@
 ---
 import KodeInjectorShell from '../../../../components/KodeInjectorShell.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
 import { kodeInjector } from '../../../../data/kode-injector';
 
 const description =
@@ -21,17 +22,11 @@ const checks = [
   current="support"
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Help and bug reports
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Kode Injector Support
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro eyebrow="Help and bug reports" title="Kode Injector Support">
+      <p>
         Most problems come from a hostname mismatch, a disabled toggle, or missing local file access. Run the checks below before opening a report.
       </p>
-    </header>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
@@ -40,7 +35,7 @@ const checks = [
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">
         Check these six things first
       </h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           checks.map((check, index) => (
             <li class="flex gap-4 rounded-xl border border-line bg-card p-5">
@@ -61,7 +56,7 @@ const checks = [
     </section>
 
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="report-title">
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="split grid gap-y-10">
         <div>
           <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
             Reproducible reports

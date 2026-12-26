@@ -8,21 +8,38 @@ interface Props {
     dateLabel: string;
     location: string;
     description: string;
+    recordingUrl?: string;
   };
 }
 
 const { talk } = Astro.props;
 ---
 
-<article class="rounded-xl border border-line bg-card p-6 sm:p-7">
-  <p class="text-xs font-medium tracking-wide text-muted">
-    {talk.conference} · <time datetime={talk.date}>{talk.dateLabel}</time>
+<article class="relative flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-accent">
+  <p class="text-sm leading-relaxed text-muted">
+    {talk.conference}<br />
+    <time datetime={talk.date}>{talk.dateLabel}</time>
   </p>
-  <h3 class="font-display mt-3 text-2xl leading-snug font-medium">
-    <a href={talk.url} class="underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/40">
+  <h3 class="font-display mt-5 text-[1.75rem] leading-[1.18] font-medium">
+    <a href={talk.url} class="transition-colors after:absolute after:inset-0 hover:text-accent">
       {talk.title}
     </a>
   </h3>
-  <p class="mt-3 text-sm leading-relaxed text-secondary">{talk.description}</p>
-  <p class="mt-5 border-t border-line pt-4 text-xs text-muted">{talk.location} · English</p>
+  <p class="mt-3.5 mb-6 text-md text-secondary">{talk.description}</p>
+  <div class="mt-auto flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-line pt-3.5 text-sm text-muted">
+    <span>{talk.location}</span>
+    {
+      talk.recordingUrl && (
+        <a
+          href={talk.recordingUrl}
+          target="_blank"
+          rel="noopener"
+          class="relative z-10 text-accent hover:underline"
+          aria-label={`Watch recording: ${talk.title}`}
+        >
+          Watch recording
+        </a>
+      )
+    }
+  </div>
 </article>

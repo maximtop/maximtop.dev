@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../../../../components/PageIntro.astro';
 import SplitForHackerNewsShell from '../../../../components/SplitForHackerNewsShell.astro';
 import { splitForHackerNews } from '../../../../data/split-for-hacker-news';
 
@@ -12,20 +13,14 @@ const description =
   current="privacy"
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Privacy policy
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Split for Hacker News Privacy
-      </h1>
-      <p class="mt-6 text-sm text-muted">
+    <PageIntro eyebrow="Privacy policy" title={'Split for Hacker\u00a0News Privacy'}>
+      <p class="text-sm text-muted">
         Last updated: <time datetime="2026-09-20">September 20, 2026</time>
       </p>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+      <p class="mt-4">
         Split for Hacker News is free, open source (MIT), and unofficial. It has no analytics, telemetry, extension account, advertising, or developer-operated backend. Lookups send eligible public URLs to Algolia; opened discussions connect directly to Hacker News. Article text is never read.
       </p>
-    </header>
+    </PageIntro>
 
     <aside class="mt-12 rounded-2xl border border-accent/25 bg-accent-soft p-6 sm:p-8" aria-labelledby="summary-title">
       <h2 id="summary-title" class="font-display text-2xl font-medium">Plain-language summary</h2>
@@ -37,8 +32,8 @@ const description =
       </ul>
     </aside>
 
-    <div class="mt-16 max-w-4xl space-y-14 sm:mt-20">
-      <section aria-labelledby="lookup-title">
+    <div class="mt-16 space-y-14 sm:mt-20">
+      <section class="split" aria-labelledby="lookup-title">
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Manual by default</p>
         <h2 id="lookup-title" class="font-display text-3xl font-medium">What a discussion lookup processes</h2>
         <p class="mt-5 leading-relaxed text-secondary">
@@ -53,11 +48,13 @@ const description =
         </p>
       </section>
 
-      <section aria-labelledby="entrypoints-title">
-        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">User control</p>
-        <h2 id="entrypoints-title" class="font-display text-3xl font-medium">Optional and explicit entry points</h2>
-        <div class="mt-7 divide-y divide-line overflow-hidden rounded-xl border border-line">
-          <div class="grid gap-2 bg-card p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+      <section class="split grid gap-y-7" aria-labelledby="entrypoints-title">
+        <div>
+          <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">User control</p>
+          <h2 id="entrypoints-title" class="font-display text-3xl font-medium">Optional and explicit entry points</h2>
+        </div>
+        <div class="divide-y divide-line overflow-hidden rounded-xl border border-line bg-card">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <h3 class="font-medium">Automatic badge</h3>
             <p class="text-sm leading-relaxed text-secondary">Off by default. When enabled, eligible public tab URLs can be sent to Algolia as tabs navigate so the toolbar can show a comment count. Turning it off stops checks and clears badges and lookup cache entries.</p>
           </div>
@@ -69,14 +66,14 @@ const description =
             <h3 class="font-medium">Open in Split</h3>
             <p class="text-sm leading-relaxed text-secondary">The context-menu item receives a link URL only after you select it. The extension opens that link in the clicked tab and applies the same eligibility and sanitization boundary before any lookup.</p>
           </div>
-          <div class="grid gap-2 bg-card p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
+          <div class="grid gap-2 p-5 sm:grid-cols-[11rem_1fr] sm:gap-6">
             <h3 class="font-medium">HN story clicks</h3>
             <p class="text-sm leading-relaxed text-secondary">Off by default. When enabled, a content script limited to news.ycombinator.com observes a story-link click and reads that link and item ID. The click handler keeps the link and item ID on the device and performs no Algolia lookup. Opening the article and HN discussion still makes ordinary requests to those sites. This shortcut is not included in Firefox.</p>
           </div>
         </div>
       </section>
 
-      <section aria-labelledby="storage-title">
+      <section class="split" aria-labelledby="storage-title">
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Storage and retention</p>
         <h2 id="storage-title" class="font-display text-3xl font-medium">What stays in Chrome</h2>
         <p class="mt-5 leading-relaxed text-secondary">
@@ -84,7 +81,7 @@ const description =
         </p>
       </section>
 
-      <section aria-labelledby="panel-title">
+      <section class="split" aria-labelledby="panel-title">
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Real Hacker News, embedded</p>
         <h2 id="panel-title" class="font-display text-3xl font-medium">How the side panel works</h2>
         <p class="mt-5 leading-relaxed text-secondary">
@@ -98,7 +95,7 @@ const description =
         </p>
       </section>
 
-      <section aria-labelledby="permissions-title">
+      <section class="split" aria-labelledby="permissions-title">
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Documented capabilities</p>
         <h2 id="permissions-title" class="font-display text-3xl font-medium">Why the extension asks for permissions</h2>
         <p class="mt-5 leading-relaxed text-secondary">
@@ -106,7 +103,7 @@ const description =
         </p>
       </section>
 
-      <section aria-labelledby="control-title">
+      <section class="split" aria-labelledby="control-title">
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Your choices</p>
         <h2 id="control-title" class="font-display text-3xl font-medium">Control and contact</h2>
         <p class="mt-5 leading-relaxed text-secondary">

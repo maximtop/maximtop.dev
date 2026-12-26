@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Screenshot from '../../../components/Screenshot.astro';
 import SplitForHackerNewsShell from '../../../components/SplitForHackerNewsShell.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { splitForHackerNews } from '../../../data/split-for-hacker-news';
@@ -97,16 +98,16 @@ const breadcrumbSchema = {
   structuredData={[softwareApplicationSchema, breadcrumbSchema]}
 >
   <section class="pt-16 sm:pt-24" aria-labelledby="page-title">
-    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_9rem] lg:gap-16">
+    <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_9rem]">
       <div>
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
           Free, open-source browser extension
         </p>
         <h1
           id="page-title"
-          class="font-display max-w-4xl text-5xl leading-[1.04] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
+          class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
         >
-          Read articles with Hacker News comments beside them
+          Read articles with <span class="lg:whitespace-nowrap">Hacker News</span> comments beside them
         </h1>
         <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
           Split for Hacker News finds the exact discussion behind the public
@@ -161,24 +162,17 @@ const breadcrumbSchema = {
         width="128"
         height="128"
         alt=""
-        class="order-first h-24 w-24 rounded-[1.35rem] shadow-lg lg:order-none lg:h-36 lg:w-36 lg:rounded-[2rem]"
+        class="order-first -ml-3 h-24 w-24 drop-shadow-lg lg:order-none lg:ml-0 lg:h-36 lg:w-36"
       />
     </div>
 
-    <figure class="mt-14 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:mt-20 sm:p-5">
-      <Image
-        src={discussionResults}
-        alt="Split for Hacker News popup showing a primary Hacker News discussion, an alternative submission, comment counts, and the Open in side panel button"
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-        loading="eager"
-        fetchpriority="high"
-        class="h-auto w-full rounded-lg"
-      />
-      <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-        Pick the primary thread or an earlier submission only after you have seen the points and comment counts.
-      </figcaption>
-    </figure>
+    <Screenshot
+      src={discussionResults}
+      alt="Split for Hacker News popup showing a primary Hacker News discussion, an alternative submission, comment counts, and the Open in side panel button"
+      caption="Pick the primary thread or an earlier submission only after you have seen the points and comment counts."
+      priority
+      class="mt-14 sm:mt-20"
+    />
   </section>
 
   <section class="py-20 sm:py-28" aria-labelledby="workflow-title">
@@ -188,7 +182,7 @@ const breadcrumbSchema = {
     <h2 id="workflow-title" class="font-display max-w-3xl text-3xl font-medium sm:text-4xl">
       Exact matches, deliberate actions
     </h2>
-    <div class="mt-8 grid gap-4 lg:grid-cols-3">
+    <div class="mt-8 grid gap-4 sm:grid-cols-3">
       {
         features.map((feature, index) => (
           <article class="rounded-xl border border-line bg-card p-6">
@@ -216,7 +210,7 @@ const breadcrumbSchema = {
   </section>
 
   <section class="border-y border-line py-20 sm:py-24" aria-labelledby="reading-title">
-    <div class="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+    <div class="split grid gap-y-10">
       <div>
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">
           Two reading modes
@@ -257,17 +251,20 @@ const breadcrumbSchema = {
         </article>
       </div>
     </div>
+    {/* The first column allows for the box’s padding, so that the text stands in line with the page’s right column. */}
     <aside
-      class="mt-10 rounded-xl border border-[#c2410c]/25 bg-[#c2410c]/6 p-6 sm:p-8"
+      class="split mt-10 grid gap-y-4 lg:grid-cols-[calc(40%-2rem)_minmax(0,1fr)] rounded-xl border border-[#c2410c]/25 bg-[#c2410c]/6 p-6 sm:p-8"
       aria-labelledby="why-side-panel-title"
     >
-      <p class="text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Choose your reading layout
-      </p>
-      <h3 id="why-side-panel-title" class="mt-3 font-display text-2xl font-medium">
-        Why Side Panel instead of automatic Split View?
-      </h3>
-      <p class="mt-4 max-w-4xl leading-relaxed text-secondary">
+      <div>
+        <p class="text-xs font-medium tracking-[0.18em] text-accent uppercase">
+          Choose your reading layout
+        </p>
+        <h3 id="why-side-panel-title" class="mt-3 font-display text-2xl font-medium">
+          Why Side Panel instead of automatic Split View?
+        </h3>
+      </div>
+      <p class="max-w-3xl leading-relaxed text-secondary">
         Split for Hacker News opens Chrome’s side panel after your explicit action to keep an article and its discussion visible together. If you prefer native Chrome Split View, open an adjacent discussion tab and pair the two tabs yourself. The extension does not create or manage native Split View.
       </p>
     </aside>
@@ -312,9 +309,9 @@ const breadcrumbSchema = {
           Private by default
         </p>
         <h2 id="privacy-title" class="font-display text-3xl font-medium sm:text-4xl">
-          The URL is enough. The article text stays unread.
+          The URL is enough. <span class="inline-block">The article text stays unread.</span>
         </h2>
-        <div class="mt-5 space-y-4 leading-relaxed text-secondary">
+        <div class="mt-5 max-w-3xl space-y-4 leading-relaxed text-secondary">
           <p>
             In manual mode, the popup reads the current page URL and its optional canonical URL only after you open it. Eligible sanitized public URLs go directly to Algolia’s public Hacker News Search API.
           </p>
@@ -345,7 +342,7 @@ const breadcrumbSchema = {
           src={privateDefaults}
           alt="Split for Hacker News settings showing the automatic toolbar badge and discussion-beside-clicked-articles options switched off by default"
           widths={[640, 960, 1280]}
-          sizes="(max-width: 1024px) calc(100vw - 3rem), 560px"
+          sizes="(min-width: 80rem) 590px, (min-width: 64rem) calc(51vw - 4.5rem), calc(93vw - 2.5rem)"
           loading="lazy"
           class="h-auto w-full rounded-lg"
         />
@@ -363,7 +360,7 @@ const breadcrumbSchema = {
     <h2 id="limits-title" class="font-display text-3xl font-medium sm:text-4xl">
       Focused on one job
     </h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       <div class="rounded-xl border border-line bg-card p-5">
         <p class="font-medium">Chrome 140+</p>
         <p class="mt-2 text-sm leading-relaxed text-secondary">The public release currently targets desktop Google Chrome.</p>

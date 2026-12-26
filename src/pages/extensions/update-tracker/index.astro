@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import ExtensionsUpdateTrackerShell from '../../../components/ExtensionsUpdateTrackerShell.astro';
+import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { extensionsUpdateTracker as tracker } from '../../../data/extensions-update-tracker';
 import historyScreenshot from '../../../assets/extensions/update-tracker/history.webp';
@@ -32,7 +32,7 @@ const schema = {
     <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_9rem] lg:gap-16">
       <div>
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">Free, open-source browser extension</p>
-        <h1 id="page-title" class="font-display max-w-4xl text-5xl leading-[1.04] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl">Know when your extensions change</h1>
+        <h1 id="page-title" class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl">Know when your extensions change</h1>
         <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">Browser extensions update silently. Extensions Update Tracker records the old version, new version, and detection time so you have a history to review.</p>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           {([
@@ -51,20 +51,28 @@ const schema = {
         </div>
         <ul class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"><li>✓ No account</li><li>✓ No analytics</li><li>✓ No network requests</li><li>✓ Local history</li></ul>
       </div>
-      <img src={tracker.iconUrl} width="128" height="128" alt="" class="order-first h-24 w-24 rounded-[1.35rem] shadow-lg lg:order-none lg:h-36 lg:w-36 lg:rounded-[2rem]" />
+      <img src={tracker.iconUrl} width="128" height="128" alt="" class="order-first -ml-1 h-24 w-24 drop-shadow-lg lg:order-none lg:ml-0 lg:h-36 lg:w-36" />
     </div>
   </section>
-  <figure class="mt-14 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:mt-20 sm:p-5">
-    <Image src={historyScreenshot} alt="Extensions Update Tracker showing recent browser extension version changes and their detection times" widths={[640, 960, 1280]} sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px" loading="eager" fetchpriority="high" class="h-auto w-full rounded-lg" />
-    <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">Review recorded version changes, unread state, and detection times in one local history.</figcaption>
-  </figure>
+  <Screenshot
+    src={historyScreenshot}
+    alt="Extensions Update Tracker showing recent browser extension version changes and their detection times"
+    caption="Review recorded version changes, unread state, and detection times in one local history."
+    priority
+    class="mt-14 sm:mt-20"
+  />
   <section class="py-20 sm:py-28" aria-labelledby="features-title">
     <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">A record instead of a surprise</p>
     <h2 id="features-title" class="font-display max-w-3xl text-3xl font-medium sm:text-4xl">Review updates on your own terms</h2>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(([title, copy]) => <article class="rounded-xl border border-line bg-card p-6"><h3 class="font-medium">{title}</h3><p class="mt-2 text-sm leading-relaxed text-secondary">{copy}</p></article>)}</div>
   </section>
-  <section class="border-y border-line py-20 sm:py-24" aria-labelledby="privacy-title">
-    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16"><div><p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Private by design</p><h2 id="privacy-title" class="font-display text-3xl font-medium sm:text-4xl">History stays in your browser</h2></div><div><p class="leading-relaxed text-secondary">There is no account, backend, telemetry, or access to the pages you visit. The extension reads installed-extension metadata through the browser management API and saves history in extension-local storage.</p><a href={`${tracker.baseUrl}privacy/`} class="mt-6 inline-block text-sm font-medium text-accent underline underline-offset-4">Read the privacy policy →</a></div></div>
+  <section class="split border-y border-line py-20 sm:py-24" aria-labelledby="privacy-title">
+    <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Private by design</p>
+    <h2 id="privacy-title" class="font-display text-3xl font-medium sm:text-4xl">History stays in your browser</h2>
+    <p class="mt-5 leading-relaxed text-secondary">There is no account, backend, telemetry, or access to the pages you visit. The extension reads installed-extension metadata through the browser management API and saves history in extension-local storage.</p>
+    <p class="mt-6">
+      <a href={`${tracker.baseUrl}privacy/`} class="text-sm font-medium text-accent underline underline-offset-4">Read the privacy policy →</a>
+    </p>
   </section>
   <section class="py-20 text-center sm:py-28">
     <h2 class="font-display text-3xl font-medium sm:text-4xl">Ready to keep an update history?</h2>

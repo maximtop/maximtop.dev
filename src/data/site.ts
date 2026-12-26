@@ -1,3 +1,11 @@
+// The product icons, cut to the edges of the drawing so that they line up.
+import aiAdBlockerIcon from '../assets/extensions/ai-adblocker/icon-trimmed.png';
+import hideUpgradeButtonIcon from '../assets/extensions/hide-upgrade-button/icon.svg';
+import kodeInjectorIcon from '../assets/extensions/kode-injector/icon-trimmed.png';
+import noMoreAgoIcon from '../assets/extensions/no-more-ago/icon-trimmed.png';
+import splitForHackerNewsIcon from '../assets/extensions/split-for-hacker-news/icon-trimmed.png';
+import updateTrackerIcon from '../assets/extensions/update-tracker/icon-trimmed.png';
+import websiteBlockerIcon from '../assets/extensions/website-blocker/icon-trimmed.png';
 import { hideUpgradeButton } from './hide-upgrade-button';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
@@ -17,8 +25,7 @@ export const site = {
     description:
       'Open-source ad blocker for all major browsers. I lead the team behind it.',
     url: 'https://github.com/AdguardTeam/AdguardBrowserExtension',
-    icon: 'shield',
-    meta: '30M+ users',
+    users: '30M+',
   },
   projects: [
     {
@@ -26,7 +33,7 @@ export const site = {
       badge: 'New',
       description: 'Replace trusted relative timestamps with exact dates.',
       url: extensionStoreCatalog.noMoreAgo.pagePath,
-      icon: 'clock',
+      icon: noMoreAgoIcon,
       storeLinks: Object.values(extensionStoreLinks.noMoreAgo),
     },
     {
@@ -34,8 +41,7 @@ export const site = {
       badge: 'New',
       description: 'Find exact Hacker News discussions and read them beside the article.',
       url: extensionStoreCatalog.splitForHackerNews.pagePath,
-      icon: 'comments',
-      meta: 'Product page',
+      icon: splitForHackerNewsIcon,
       storeLinks: Object.values(extensionStoreLinks.splitForHackerNews),
     },
     {
@@ -43,16 +49,14 @@ export const site = {
       badge: 'New',
       description: hideUpgradeButton.summary,
       url: hideUpgradeButton.baseUrl,
-      icon: 'hide',
-      meta: 'Product page',
+      icon: hideUpgradeButtonIcon,
       storeLinks: Object.values(extensionStoreLinks.hideUpgradeButton),
     },
     {
       name: 'Extensions Update Tracker',
       description: 'Track browser extension updates and review local version history.',
       url: extensionStoreCatalog.extensionsUpdateTracker.pagePath,
-      icon: 'refresh',
-      meta: 'Product page',
+      icon: updateTrackerIcon,
       storeLinks: Object.values(extensionStoreLinks.extensionsUpdateTracker),
     },
     {
@@ -60,22 +64,21 @@ export const site = {
       badge: 'Experimental',
       description: 'Experiment with AI rules that blur selected ads and unwanted content.',
       url: extensionStoreCatalog.aiAdBlocker.pagePath,
-      icon: 'bot',
+      icon: aiAdBlockerIcon,
       storeLinks: Object.values(extensionStoreLinks.aiAdBlocker),
     },
     {
       name: 'Kode Injector',
       description: 'Inject JavaScript and CSS from local files into websites.',
       url: extensionStoreCatalog.kodeInjector.pagePath,
-      icon: 'code',
-      meta: 'Product page',
+      icon: kodeInjectorIcon,
       storeLinks: Object.values(extensionStoreLinks.kodeInjector),
     },
     {
       name: 'Website Blocker: MT',
       description: 'Stay focused by blocking distracting websites.',
       url: extensionStoreCatalog.websiteBlocker.pagePath,
-      icon: 'ban',
+      icon: websiteBlockerIcon,
       storeLinks: Object.values(extensionStoreLinks.websiteBlocker),
     },
   ],
@@ -83,6 +86,6 @@ export const site = {
     { name: 'GitHub', url: 'https://github.com/maximtop' },
     { name: 'X', url: 'https://x.com/maximtop' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/maximtop/' },
-    { name: 'Email', url: 'mailto:me@maximtop.dev' },
+    { name: 'me@maximtop.dev', url: 'mailto:me@maximtop.dev' },
   ],
 } as const;

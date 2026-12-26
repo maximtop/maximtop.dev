@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import { site } from '../data/site';
 ---
 
@@ -8,19 +9,21 @@ import { site } from '../data/site';
   description="This page does not exist."
   robots="noindex, follow"
 >
-  <div class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16">
-    <p class="text-xs tracking-[0.2em] text-muted">MAXIMTOP.DEV</p>
-    <h1 class="font-display mt-6 text-6xl font-medium [font-variation-settings:'WONK'_1,'SOFT'_40]">
-      404
-    </h1>
-    <p class="font-display mt-4 text-2xl italic">
-      This page got <span class="text-accent">blocked</span> a little too well.
-    </p>
-    <p class="mt-6 text-secondary">
-      Occupational hazard when you build ad blockers for a living.
-    </p>
-    <a href="/" class="mt-8 inline-block text-accent underline underline-offset-4">
-      Back to the homepage
-    </a>
+  <div class="page-frame flex min-h-screen flex-col">
+    <SiteHeader />
+    <main id="main-content" class="flex flex-1 flex-col items-start justify-center pb-28">
+      <h1
+        class="font-display text-8xl leading-none font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-9xl"
+      >
+        404
+      </h1>
+      <p class="font-display mt-5 text-[clamp(1.625rem,2.8vw,2.375rem)] leading-[1.2] italic">
+        This page got <span class="text-accent">blocked</span> a little too well.
+      </p>
+      <p class="mt-5 text-secondary">
+        Occupational hazard when you build ad blockers for a living.
+      </p>
+      <a href="/" class="mt-8 text-accent underline underline-offset-4">Back to the homepage</a>
+    </main>
   </div>
 </Layout>

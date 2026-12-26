@@ -1,4 +1,5 @@
 ---
+import PageIntro from '../../../../components/PageIntro.astro';
 import SplitForHackerNewsShell from '../../../../components/SplitForHackerNewsShell.astro';
 import { splitForHackerNews } from '../../../../data/split-for-hacker-news';
 
@@ -21,30 +22,23 @@ const checks = [
   current="support"
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Help and bug reports
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Split for Hacker News Support
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro eyebrow="Help and bug reports" title={'Split for Hacker\u00a0News Support'}>
+      <p>
         Start with the browser version, page eligibility, and the exact status
         shown in the popup. Most lookup and side-panel problems can be narrowed
         down without sharing private browsing information.
       </p>
-    </header>
-
-    <p class="mt-8 max-w-3xl leading-relaxed text-secondary">
-      The checks below describe Chrome 140 or newer. Edge uses a side panel; Firefox 140 or newer uses Sidebar and does not include the HN story-click shortcut or Chrome Split View guidance. Follow tabs automatically is separate from the toolbar badge and off by default. Check this tab runs one lookup without enabling following. Following only updates an already-open panel.
-    </p>
+      <p class="mt-4 text-base leading-relaxed">
+        The checks below describe Chrome 140 or newer. Edge uses a side panel; Firefox 140 or newer uses Sidebar and does not include the HN story-click shortcut or Chrome Split View guidance. Follow tabs automatically is separate from the toolbar badge and off by default. Check this tab runs one lookup without enabling following. Following only updates an already-open panel.
+      </p>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Quick diagnosis</p>
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">
         Check these six things first
       </h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           checks.map((check, index) => (
             <li class="flex gap-4 rounded-xl border border-line bg-card p-5">
@@ -58,12 +52,14 @@ const checks = [
       </ol>
     </section>
 
-    <section class="border-y border-line py-16 sm:py-20" aria-labelledby="symptoms-title">
-      <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Troubleshooting by symptom</p>
-      <h2 id="symptoms-title" class="font-display text-3xl font-medium sm:text-4xl">
-        What the status usually means
-      </h2>
-      <div class="mt-8 divide-y divide-line border-y border-line">
+    <section class="split grid gap-y-8 border-y border-line py-16 sm:py-20" aria-labelledby="symptoms-title">
+      <div>
+        <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Troubleshooting by symptom</p>
+        <h2 id="symptoms-title" class="font-display text-3xl font-medium sm:text-4xl">
+          What the status usually means
+        </h2>
+      </div>
+      <div class="divide-y divide-line border-y border-line">
         <details class="group py-6" open>
           <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
             <span>No Hacker News discussion was found</span>
@@ -122,7 +118,7 @@ const checks = [
     </section>
 
     <section class="py-16 sm:py-20" aria-labelledby="report-title">
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="split grid gap-y-10">
         <div>
           <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Useful reports get fixed faster</p>
           <h2 id="report-title" class="font-display text-3xl font-medium sm:text-4xl">

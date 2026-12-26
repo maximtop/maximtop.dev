@@ -1,5 +1,6 @@
 ---
 import HideUpgradeButtonShell from '../../../../components/HideUpgradeButtonShell.astro';
+import PageIntro from '../../../../components/PageIntro.astro';
 import { hideUpgradeButton } from '../../../../data/hide-upgrade-button';
 
 const description =
@@ -21,24 +22,18 @@ const checks = [
   current="support"
 >
   <article class="pt-16 sm:pt-24">
-    <header class="max-w-4xl">
-      <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
-        Help and bug reports
-      </p>
-      <h1 class="font-display text-5xl leading-[1.06] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl">
-        Hide Upgrade Button Support
-      </h1>
-      <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+    <PageIntro eyebrow="Help and bug reports" title="Hide Upgrade Button Support">
+      <p>
         Check the relevant setting and site access first. If a Google interface change has made a button reappear, select <strong>Report a problem</strong> in the extension popup.
       </p>
-    </header>
+    </PageIntro>
 
     <section class="py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Quick diagnosis</p>
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">
         Check your settings and site access
       </h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2">
+      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {
           checks.map((check, index) => (
             <li class="flex gap-4 rounded-xl border border-line bg-card p-5">
@@ -52,7 +47,7 @@ const checks = [
       </ol>
     </section>
 
-    <section class="border-y border-line py-16 sm:py-20" aria-labelledby="behavior-title">
+    <section class="split border-y border-line py-16 sm:py-20" aria-labelledby="behavior-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Expected behavior</p>
       <h2 id="behavior-title" class="font-display text-3xl font-medium sm:text-4xl">
         How hiding and restoring buttons works
@@ -72,7 +67,7 @@ const checks = [
     </section>
 
     <section class="py-16 sm:py-20" aria-labelledby="report-title">
-      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <div class="split grid gap-y-10">
         <div>
           <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Reproducible reports</p>
           <h2 id="report-title" class="font-display text-3xl font-medium sm:text-4xl">
@@ -120,7 +115,7 @@ const checks = [
           href={hideUpgradeButton.newIssueUrl}
           target="_blank"
           rel="noopener"
-          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white"
+          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-white/40 px-5 py-3 text-sm font-medium text-white transition-colors hover:border-white focus-visible:outline-white"
         >
           Open a new issue
           <span aria-hidden="true" class="ml-2">↗</span>

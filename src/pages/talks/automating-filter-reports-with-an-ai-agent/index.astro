@@ -1,4 +1,6 @@
 ---
+import ArticleBody from '../../../components/ArticleBody.astro';
+import PageIntro from '../../../components/PageIntro.astro';
 import TalksShell from '../../../components/TalksShell.astro';
 import { abds2026 as talk } from '../../../data/talks';
 
@@ -51,14 +53,12 @@ const schema = [
   </nav>
 
   <article>
-    <header>
-      <p class="mb-5 text-xs font-medium tracking-[0.14em] text-accent uppercase">{talk.conference}</p>
-      <h1 class="font-display text-4xl leading-[1.12] font-medium text-balance sm:text-5xl">{talk.title}</h1>
-      <p class="mt-6 text-sm leading-relaxed text-muted">
+    <PageIntro eyebrow={talk.conference} title={talk.title}>
+      <p class="text-sm leading-relaxed text-muted">
         <time datetime={talk.date}>{talk.dateLabel}</time> · Zoku, {talk.location}<br />
         Maxim Topciu · Browser Extensions Team Lead at AdGuard
       </p>
-      <p class="mt-8 text-lg leading-relaxed text-secondary">
+      <p class="mt-5">
         On 4 November, I spoke at the Ad Blocker Dev Summit in Copenhagen about FiltersAgent,
         an AI agent we have been building at AdGuard. Preparing the talk meant finishing work on
         the project and running benchmarks while the conference deadline was getting closer.
@@ -69,9 +69,9 @@ const schema = [
         </a>
         <a href={talk.scheduleUrl} class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium hover:border-accent hover:text-accent">Conference schedule</a>
       </div>
-    </header>
+    </PageIntro>
 
-    <div class="talk-body mt-12 border-t border-line pt-10">
+    <ArticleBody>
       <h2>Why I chose this topic</h2>
       <p>
         I think large language models have reached a point where they can be useful for ad blocking.
@@ -114,15 +114,6 @@ const schema = [
         The <a href={talk.githubUrl}>FiltersAgent repository</a> has the code and documentation.
         You can also find the talk in the <a href={talk.scheduleUrl}>ABDS 2026 programme</a>.
       </p>
-    </div>
+    </ArticleBody>
   </article>
 </TalksShell>
-
-<style>
-  .talk-body { color: var(--secondary); font-size: 1rem; line-height: 1.8; }
-  .talk-body h2 { margin: 2.75rem 0 1rem; color: var(--ink); font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 1.875rem); font-weight: 500; line-height: 1.3; }
-  .talk-body h2:first-child { margin-top: 0; }
-  .talk-body p { margin: 1rem 0; }
-  .talk-body a { color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); text-underline-offset: 0.2em; overflow-wrap: anywhere; }
-  .talk-body a:hover { text-decoration-color: var(--accent); }
-</style>

@@ -1,126 +1,130 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
-import Icon from '../components/Icon.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import TalkCard from '../components/TalkCard.astro';
 import { site } from '../data/site';
 import { talks } from '../data/talks';
 import { minisnap } from '../data/minisnap';
+import editorPreview from '../assets/apps/minisnap/editor-preview.png';
+
+const sectionTitle = 'font-display text-[2rem] leading-[1.2] font-medium';
+const badge =
+  'ml-2 inline-block rounded-[5px] bg-accent-soft px-[7px] py-[3px] align-[2px] text-[0.8125rem] leading-[1.2] text-accent';
 ---
 
 <Layout>
-  <div class="mx-auto max-w-2xl px-6 py-10 sm:py-16">
-    <header class="mb-16 flex items-center justify-between sm:mb-24">
-      <span class="text-xs tracking-[0.2em] text-muted">MAXIMTOP.DEV</span>
-      <ThemeToggle />
-    </header>
+  <div class="page-frame">
+    <SiteHeader />
 
-    <main>
-      <section class="mb-16 sm:mb-20">
-        <h1
-          class="font-display text-5xl leading-tight font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl"
-        >
-          {site.name}
-        </h1>
-        <p class="font-display mt-4 text-2xl italic sm:text-3xl">
-          I build <span class="text-accent">browser extensions</span>
-        </p>
-        <div
-          class="mt-8 max-w-[62ch] space-y-4 text-base leading-relaxed text-secondary"
-        >
+    <main id="main-content">
+      <section
+        class="grid items-end gap-x-18 gap-y-10 pt-12 pb-14 sm:pt-18 sm:pb-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]"
+      >
+        <div>
+          {/* It may reach into the column gap, so that the wider fallback font
+              does not break it in two before Fraunces loads. */}
+          <h1
+            class="font-display text-[clamp(3.125rem,7.4vw,6.25rem)] leading-none font-medium tracking-[-0.015em] [font-variation-settings:'WONK'_1,'SOFT'_40] lg:-mr-18"
+          >
+            {site.name}
+          </h1>
+          <p class="font-display mt-5 text-[clamp(1.625rem,2.8vw,2.375rem)] leading-[1.2] italic">
+            I build <span class="text-accent">browser extensions</span>
+          </p>
+        </div>
+        <div class="max-w-[65ch] space-y-4 text-[1.0625rem] leading-[1.6] text-secondary">
           {site.bio.map((paragraph) => <p>{paragraph}</p>)}
         </div>
       </section>
 
-      <section class="mb-16 sm:mb-20">
-        <h2 class="font-display mb-6 text-2xl font-medium">Day job</h2>
-        <div
-          class="group relative rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent"
-        >
-          <label
-            class="absolute top-4 right-4 z-10"
-            title="Can't turn this one off — it pays the bills."
-          >
-            <span class="sr-only">{site.work.name} is always on</span>
-            <input type="checkbox" checked disabled class="sr-only" />
-            <span class="switch"></span>
-          </label>
-          <div class="flex items-start gap-4 pr-12">
-            <span
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent"
-            >
-              <Icon name={site.work.icon} class="h-6 w-6" />
-            </span>
-            <div>
-              <a
-                href={site.work.url}
-                target="_blank"
-                rel="noopener"
-                class="font-medium after:absolute after:inset-0 group-hover:text-accent"
-              >
-                {site.work.name}
-              </a>
-              <p class="mt-1 text-sm text-secondary">{site.work.description}</p>
-            </div>
-          </div>
-          <div
-            class="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs text-muted"
-          >
-            <span>{site.work.meta}</span>
-            <span class="font-medium text-accent">Always on</span>
-          </div>
+      <section id="extensions" class="scroll-mt-8" aria-labelledby="extensions-title">
+        <div class="mb-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+          <h2 id="extensions-title" class={sectionTitle}>Extensions</h2>
+          <p class="text-md text-muted">
+            Try flipping one — just like chrome://extensions.
+          </p>
         </div>
-      </section>
 
-      <section id="extensions" class="mb-16 sm:mb-20" aria-labelledby="extensions-title">
-        <h2 id="extensions-title" class="font-display mb-2 text-2xl font-medium">My extensions</h2>
-        <p class="mb-6 text-sm text-muted">
-          Side projects, available from the browser stores below. Try flipping one —
-          just like chrome://extensions.
-        </p>
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <article
+            class="relative flex flex-col gap-7 rounded-2xl border border-transparent bg-field p-6 text-on-field sm:col-span-2"
+          >
+            <div class="flex flex-1 flex-col items-start gap-5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-10">
+              <div class="flex-1">
+                <p class="mb-2.5 text-sm text-on-field-soft">Day job</p>
+                <h3 class="font-display text-[2rem] leading-[1.15] font-medium">
+                  <a
+                    href={site.work.url}
+                    target="_blank"
+                    rel="noopener"
+                    class="decoration-1 underline-offset-4 after:absolute after:inset-0 hover:underline focus-visible:outline-on-field"
+                  >
+                    {site.work.name}
+                  </a>
+                </h3>
+                <p class="mt-3 max-w-[40ch] leading-relaxed text-on-field-soft">
+                  {site.work.description}
+                </p>
+              </div>
+              <p
+                class="font-display text-[clamp(4.5rem,23vw,5.75rem)] leading-[0.9] font-medium tracking-[-0.03em] [font-variation-settings:'opsz'_40,'SOFT'_40]"
+              >
+                {site.work.users}
+                <span class="mt-2.5 block font-sans text-md font-normal tracking-normal text-on-field-soft">
+                  users
+                </span>
+              </p>
+            </div>
+            <div class="flex items-center gap-3.5 text-sm text-on-field-soft">
+              <label class="relative z-10 flex">
+                <span class="sr-only">{site.work.name} is always on</span>
+                <input type="checkbox" checked disabled class="sr-only" />
+                <span class="switch"></span>
+              </label>
+              <span>Can’t turn this one off — <span class="whitespace-nowrap">it pays the bills.</span></span>
+            </div>
+          </article>
+
           {
             site.projects.map((project) => (
-              <div class="group relative rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent has-[input:not(:checked)]:hover:border-line">
-                <label class="absolute top-4 right-4 z-10 -m-3 cursor-pointer p-3">
+              <article class="group relative flex flex-col rounded-2xl border border-line bg-card p-6 transition-colors hover:border-accent has-[input:not(:checked)]:hover:border-line sm:max-lg:last:even:col-span-2">
+                <label class="absolute top-6 right-3.5 z-10 flex cursor-pointer p-2.5">
                   <span class="sr-only">Enable {project.name}</span>
-                  <input type="checkbox" checked class="peer sr-only" />
+                  <input type="checkbox" checked class="sr-only" />
                   <span class="switch" />
                 </label>
-                <div class="transition-[opacity,filter] duration-300 group-has-[input:not(:checked)]:opacity-50 group-has-[input:not(:checked)]:grayscale">
-                  <div class="flex items-start gap-3 pr-10">
-                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-accent-soft text-accent">
-                      <Icon name={project.icon} class="h-5 w-5" />
-                    </span>
-                    <div class="min-w-0 flex-1">
-                      <a
-                        href={project.url}
-                        target={project.url.startsWith('http') ? '_blank' : undefined}
-                        rel={project.url.startsWith('http') ? 'noopener' : undefined}
-                        class="font-medium after:absolute after:inset-0 hover:text-accent"
-                      >
-                        {project.name}
-                      </a>
-                      {'badge' in project && (
-                        <span class="ml-1.5 inline-block rounded bg-accent-soft px-1.5 py-0.5 align-middle text-[10px] font-medium tracking-wide text-accent uppercase">
-                          {project.badge}
-                        </span>
-                      )}
-                      <p class="mt-1 text-sm leading-snug text-secondary">
-                        {project.description}
-                      </p>
-                    </div>
-                  </div>
+                <div class="flex-1 transition-[opacity,filter] duration-300 group-has-[input:not(:checked)]:opacity-50 group-has-[input:not(:checked)]:grayscale">
+                  <Image
+                    src={project.icon}
+                    width={96}
+                    height={96}
+                    fit="contain"
+                    alt=""
+                    class="size-11 object-contain object-left"
+                  />
+                  <h3 class="mt-4.5 text-lg leading-[1.3] font-semibold">
+                    <a
+                      href={project.url}
+                      class="transition-colors after:absolute after:inset-0 hover:text-accent"
+                    >
+                      {project.name}
+                    </a>
+                    {'badge' in project && <span class={badge}>{project.badge}</span>}
+                  </h3>
+                  <p class="mt-2 text-md text-secondary">
+                    {project.description}
+                  </p>
                 </div>
-                <div class="mt-4 flex items-center justify-between border-t border-line pt-3 text-xs text-muted">
-                  <span class="flex flex-wrap gap-x-2 gap-y-1">
+                <div class="mt-5.5 flex items-center justify-between gap-3 border-t border-line pt-3.5 text-sm text-muted">
+                  <span class="relative z-10 flex flex-wrap gap-x-3.5 gap-y-1">
                     {
                       project.storeLinks.map((storeLink) => (
                         <a
                           href={storeLink.url}
                           target="_blank"
                           rel="noopener"
-                          class="relative z-20 hover:text-accent hover:underline"
+                          class="hover:text-accent hover:underline"
                           aria-label={`Install ${project.name} from ${storeLink.label}`}
                         >
                           {storeLink.label}
@@ -128,119 +132,107 @@ import { minisnap } from '../data/minisnap';
                       ))
                     }
                   </span>
-                  <span class="font-medium text-accent group-has-[input:not(:checked)]:hidden">
-                    Enabled
-                  </span>
-                  <span class="hidden group-has-[input:not(:checked)]:inline">
-                    Disabled
-                  </span>
+                  <span class="text-accent group-has-[input:not(:checked)]:hidden">Enabled</span>
+                  <span class="hidden group-has-[input:not(:checked)]:inline">Disabled</span>
                 </div>
-              </div>
+              </article>
             ))
           }
         </div>
       </section>
-      <section id="apps" aria-labelledby="apps-title" class="mb-16 sm:mb-20">
-        <h2 id="apps-title" class="font-display mb-2 text-2xl font-medium">Apps</h2>
-        <p class="mb-6 text-sm text-muted">
-          Small desktop tools I built for my own workflow and shared as open source.
-        </p>
-        <div
-          class="group relative rounded-xl border border-line bg-card p-5 transition-colors hover:border-accent"
-        >
-          <div class="flex items-start gap-4">
-            <img
-              src={minisnap.iconUrl}
-              width="44"
-              height="44"
-              alt=""
-              class="h-11 w-11 shrink-0 rounded-lg"
+
+      <div class="mt-22 grid gap-x-5 gap-y-14 lg:grid-cols-3">
+        <section id="apps" class="flex scroll-mt-8 flex-col" aria-labelledby="apps-title">
+          <h2 id="apps-title" class={`mb-6 ${sectionTitle}`}>Apps</h2>
+          <article
+            class="relative flex flex-1 flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent"
+          >
+            <Image
+              src={editorPreview}
+              alt="Minisnap’s annotation editor: a trail map with a red arrow and the note “Meet here”"
+              widths={[400, 800, 1280, 1800]}
+              sizes="(min-width: 80rem) 386px, (min-width: 64rem) 31vw, 93vw"
+              class="aspect-[2000/1114] w-full border-b border-line object-cover object-top sm:max-lg:aspect-[5/2]"
             />
-            <div class="min-w-0 flex-1">
-              <a
-                href={minisnap.baseUrl}
-                class="font-medium after:absolute after:inset-0 group-hover:text-accent"
-              >
-                {minisnap.name}
-              </a>
-              <span
-                class="ml-1.5 inline-block rounded bg-accent-soft px-1.5 py-0.5 align-middle text-[10px] font-medium tracking-wide text-accent uppercase"
-              >
-                New
-              </span>
-              <p class="mt-1 text-sm leading-snug text-secondary">
+            <div class="flex flex-1 flex-col px-6 pt-5.5 pb-6">
+              <div class="flex items-center gap-3">
+                <img src={minisnap.iconUrl} width="36" height="36" alt="" class="size-9 shrink-0" />
+                <h3 class="text-lg leading-[1.3] font-semibold">
+                  <a
+                    href={minisnap.baseUrl}
+                    class="transition-colors after:absolute after:inset-0 hover:text-accent"
+                  >
+                    {minisnap.name}
+                  </a>
+                  <span class={badge}>New</span>
+                </h3>
+              </div>
+              <p class="mt-2.5 mb-4.5 text-md text-secondary">
                 {minisnap.shortDescription}
               </p>
+              <div class="mt-auto flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-line pt-3.5 text-sm text-muted">
+                <span class="relative z-10 flex gap-x-3.5">
+                  {
+                    [
+                      { name: 'GitHub', url: minisnap.githubUrl },
+                      { name: 'Releases', url: minisnap.releasesUrl },
+                      { name: 'Issues', url: minisnap.issuesUrl },
+                    ].map((link) => (
+                      <a
+                        href={link.url}
+                        target="_blank"
+                        rel="noopener"
+                        class="hover:text-accent hover:underline"
+                      >
+                        {link.name}
+                      </a>
+                    ))
+                  }
+                </span>
+                <span>macOS · Rust · MIT</span>
+              </div>
             </div>
+          </article>
+        </section>
+
+        <section id="talks" class="flex scroll-mt-8 flex-col lg:col-span-2" aria-labelledby="talks-title">
+          <div class="mb-6 flex items-baseline justify-between gap-4">
+            <h2 id="talks-title" class={sectionTitle}>Talks</h2>
+            <a
+              href="/talks/"
+              class="text-md text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent"
+            >
+              All talks
+            </a>
           </div>
-          <div
-            class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-line pt-3 text-xs text-muted"
-          >
-            <span class="flex flex-wrap gap-x-3 gap-y-1">
-              <a
-                href={minisnap.githubUrl}
-                target="_blank"
-                rel="noopener"
-                class="relative z-20 hover:text-accent hover:underline"
-              >
-                GitHub
-              </a>
-              <a
-                href={minisnap.releasesUrl}
-                target="_blank"
-                rel="noopener"
-                class="relative z-20 hover:text-accent hover:underline"
-              >
-                Releases
-              </a>
-              <a
-                href={minisnap.issuesUrl}
-                target="_blank"
-                rel="noopener"
-                class="relative z-20 hover:text-accent hover:underline"
-              >
-                Issues
-              </a>
-            </span>
-            <span>macOS · Rust · MIT</span>
+          <div class="grid flex-1 gap-5 sm:grid-cols-2">
+            {talks.map((talk) => <TalkCard talk={talk} />)}
           </div>
-        </div>
-      </section>
-      <section aria-labelledby="talks-title" class="mb-16 sm:mb-20">
-        <div class="mb-6 flex items-baseline justify-between gap-4">
-          <h2 id="talks-title" class="font-display text-2xl font-medium">Talks</h2>
-          <a href="/talks/" class="text-sm text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent">All talks →</a>
-        </div>
-        <div class="space-y-5">
-          {talks.map((talk) => <TalkCard talk={talk} />)}
-        </div>
-      </section>
+        </section>
+      </div>
     </main>
 
-    <footer class="border-t border-line pt-8 pb-4">
-      <p class="font-display text-lg italic text-secondary">
+    <footer
+      class="mt-22 flex flex-wrap items-end justify-between gap-x-12 gap-y-6 border-t border-line pt-9 pb-12"
+    >
+      <p class="font-display max-w-[19em] text-[1.625rem] leading-[1.3] text-balance text-secondary italic">
         This site serves no ads — your ad blocker can take the day off.
       </p>
-      <nav class="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm">
+      <div class="flex flex-wrap gap-x-6 gap-y-2 text-md text-secondary">
         {
-          site.links.map((link, index) => (
-            <>
-              {index > 0 && <span class="text-muted">·</span>}
-              <a
-                href={link.url}
-                target={link.url.startsWith('http') ? '_blank' : undefined}
-                rel={link.url.startsWith('http') ? 'me noopener' : undefined}
-                class="text-secondary underline decoration-transparent underline-offset-4 transition-colors hover:text-accent hover:decoration-accent/40"
-              >
-                {link.name}
-              </a>
-            </>
+          site.links.map((link) => (
+            <a
+              href={link.url}
+              target={link.url.startsWith('http') ? '_blank' : undefined}
+              rel={link.url.startsWith('http') ? 'me noopener' : undefined}
+              class="transition-colors hover:text-accent"
+            >
+              {link.name}
+            </a>
           ))
         }
-      </nav>
-      <p class="mt-6 text-xs text-muted">
-        © {new Date().getFullYear()} {site.name}
-      </p>
+        <span class="text-muted">© {new Date().getFullYear()} {site.name}</span>
+      </div>
     </footer>
   </div>
 </Layout>

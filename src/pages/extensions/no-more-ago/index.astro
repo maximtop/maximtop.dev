@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import NoMoreAgoShell from '../../../components/NoMoreAgoShell.astro';
+import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { noMoreAgo } from '../../../data/no-more-ago';
 import appearance from '../../../assets/extensions/no-more-ago/appearance.png';
@@ -76,7 +77,7 @@ const softwareApplicationSchema = {
         </p>
         <h1
           id="page-title"
-          class="font-display max-w-4xl text-5xl leading-[1.04] font-medium text-balance [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
+          class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
         >
           Turn relative timestamps into exact dates
         </h1>
@@ -117,24 +118,17 @@ const softwareApplicationSchema = {
         width="128"
         height="128"
         alt=""
-        class="order-first h-24 w-24 rounded-[1.35rem] shadow-lg lg:order-none lg:h-36 lg:w-36 lg:rounded-[2rem]"
+        class="order-first -ml-2 h-24 w-24 drop-shadow-lg lg:order-none lg:ml-0 lg:h-36 lg:w-36"
       />
     </div>
 
-    <figure class="mt-14 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:mt-20 sm:p-5">
-      <Image
-        src={replacement}
-        alt="A relative label reading 3 days ago becomes the exact date Sep 2, 2026, 9:30 AM"
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-        loading="eager"
-        fetchpriority="high"
-        class="h-auto w-full rounded-lg"
-      />
-      <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-        A real release-build demonstration. No More Ago reads a trusted timestamp; it never counts backwards from the relative words.
-      </figcaption>
-    </figure>
+    <Screenshot
+      src={replacement}
+      alt="A relative label reading 3 days ago becomes the exact date Sep 2, 2026, 9:30 AM"
+      caption="A real release-build demonstration. No More Ago reads a trusted timestamp; it never counts backwards from the relative words."
+      priority
+      class="mt-14 sm:mt-20"
+    />
   </section>
 
   <section class="py-20 sm:py-28" aria-labelledby="controls-title">
@@ -142,33 +136,35 @@ const softwareApplicationSchema = {
     <h2 id="controls-title" class="font-display max-w-3xl text-3xl font-medium sm:text-4xl">
       Exact does not have to mean inflexible
     </h2>
-    <div class="mt-8 grid gap-4 sm:grid-cols-2">
-      <article class="rounded-xl border border-line bg-card p-6">
-        <h3 class="font-medium">Choose the presentation</h3>
-        <p class="mt-2 text-sm leading-relaxed text-secondary">Use a localized default, an ISO-style date, or a custom date-fns pattern with a live preview.</p>
-      </article>
-      <article class="rounded-xl border border-line bg-card p-6">
-        <h3 class="font-medium">Choose where it runs</h3>
-        <p class="mt-2 text-sm leading-relaxed text-secondary">Run on all supported sites with exclusions, or only on hostnames you explicitly allow.</p>
-      </article>
-      <article class="rounded-xl border border-line bg-card p-6">
-        <h3 class="font-medium">Choose the time zone</h3>
-        <p class="mt-2 text-sm leading-relaxed text-secondary">Use your system zone, UTC, or an IANA time-zone identifier. Calendar-only dates stay on the same day.</p>
-      </article>
-      <article class="rounded-xl border border-line bg-card p-6">
-        <h3 class="font-medium">Pause cleanly</h3>
-        <p class="mt-2 text-sm leading-relaxed text-secondary">Disable the extension globally or for the current site, and it restores the page’s original labels.</p>
-      </article>
+    <div class="mt-8 grid gap-x-4 gap-y-12 lg:grid-cols-2">
+      <div class="grid gap-4 sm:grid-cols-2">
+        <article class="rounded-xl border border-line bg-card p-6">
+          <h3 class="font-medium">Choose the presentation</h3>
+          <p class="mt-2 text-sm leading-relaxed text-secondary">Use a localized default, an ISO-style date, or a custom date-fns pattern with a live preview.</p>
+        </article>
+        <article class="rounded-xl border border-line bg-card p-6">
+          <h3 class="font-medium">Choose where it runs</h3>
+          <p class="mt-2 text-sm leading-relaxed text-secondary">Run on all supported sites with exclusions, or only on hostnames you explicitly allow.</p>
+        </article>
+        <article class="rounded-xl border border-line bg-card p-6">
+          <h3 class="font-medium">Choose the time zone</h3>
+          <p class="mt-2 text-sm leading-relaxed text-secondary">Use your system zone, UTC, or an IANA time-zone identifier. Calendar-only dates stay on the same day.</p>
+        </article>
+        <article class="rounded-xl border border-line bg-card p-6">
+          <h3 class="font-medium">Pause cleanly</h3>
+          <p class="mt-2 text-sm leading-relaxed text-secondary">Disable the extension globally or for the current site, and it restores the page’s original labels.</p>
+        </article>
+      </div>
+      <figure class="flex items-center overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-5">
+        <Image
+          src={control}
+          alt="No More Ago settings showing a custom date format, Europe/London time zone, and formatted preview"
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 80rem) 550px, (min-width: 64rem) calc(46.5vw - 3rem), calc(93vw - 2.5rem)"
+          class="h-auto w-full rounded-lg"
+        />
+      </figure>
     </div>
-    <figure class="mt-12 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-5">
-      <Image
-        src={control}
-        alt="No More Ago settings showing a custom date format, Europe/London time zone, and formatted preview"
-        widths={[640, 960, 1280]}
-        sizes="(max-width: 1024px) calc(100vw - 3rem), 1024px"
-        class="h-auto w-full rounded-lg"
-      />
-    </figure>
   </section>
 
   <section class="border-y border-line py-20 sm:py-24" aria-labelledby="sites-title">
@@ -181,7 +177,7 @@ const softwareApplicationSchema = {
     </p>
     <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {supportedSites.map(([name, detail]) => (
-        <article class="rounded-xl border border-line bg-card p-5">
+        <article class="rounded-xl border border-line bg-card p-5 sm:max-lg:last:odd:col-span-2">
           <h3 class="font-medium">{name}</h3>
           <p class="mt-2 text-sm leading-relaxed text-secondary">{detail}</p>
         </article>
@@ -190,7 +186,7 @@ const softwareApplicationSchema = {
   </section>
 
   <section class="py-20 sm:py-28" aria-labelledby="appearance-title">
-    <div class="grid gap-10 lg:grid-cols-[0.7fr_1.3fr] lg:items-center lg:gap-16">
+    <div class="split grid gap-y-10 lg:items-center">
       <div>
         <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">40 interface languages</p>
         <h2 id="appearance-title" class="font-display text-3xl font-medium sm:text-4xl">At home in light and dark</h2>
@@ -201,7 +197,7 @@ const softwareApplicationSchema = {
           src={appearance}
           alt="No More Ago popup shown in light and dark appearance modes"
           widths={[640, 960, 1280]}
-          sizes="(max-width: 1024px) calc(100vw - 3rem), 640px"
+          sizes="(min-width: 80rem) 640px, (min-width: 64rem) calc(56vw - 5rem), calc(93vw - 2.5rem)"
           class="h-auto w-full rounded-lg"
         />
       </figure>

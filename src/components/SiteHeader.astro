@@ -1,0 +1,44 @@
+---
+import ThemeToggle from './ThemeToggle.astro';
+
+const nav = [
+  { name: 'Extensions', href: '/#extensions' },
+  { name: 'Apps', href: '/#apps' },
+  // The home page shows its own talks section; elsewhere the full list is closer.
+  { name: 'Talks', href: Astro.url.pathname === '/' ? '/#talks' : '/talks/' },
+  { name: 'GitHub', href: 'https://github.com/maximtop' },
+];
+---
+
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-card focus:p-3"
+>
+  Skip to content
+</a>
+
+<header class="flex flex-wrap items-center justify-between gap-6 py-7">
+  <a
+    href="/"
+    class="text-[0.8125rem] tracking-[0.2em] text-muted transition-colors hover:text-accent"
+  >
+    MAXIMTOP.DEV
+  </a>
+  <div class="flex items-center gap-8">
+    <nav aria-label="Sections" class="hidden gap-7 text-md text-secondary sm:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={item.href}
+            target={item.href.startsWith('http') ? '_blank' : undefined}
+            rel={item.href.startsWith('http') ? 'noopener' : undefined}
+            class="transition-colors hover:text-accent"
+          >
+            {item.name}
+          </a>
+        ))
+      }
+    </nav>
+    <ThemeToggle />
+  </div>
+</header>
