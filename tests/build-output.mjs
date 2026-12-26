@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { extensionStoreCatalog } from '../src/data/store-links.mjs';
 import {
@@ -13,6 +13,13 @@ const DIST_DIR = new URL('../dist/', import.meta.url);
 async function readDistHtml(pagePath) {
   const relative = pagePath === '/' ? 'index.html' : `${pagePath.slice(1)}index.html`;
   return readFile(new URL(relative, DIST_DIR), 'utf8');
+}
+
+async function readAllDistHtml() {
+  const files = (await readdir(DIST_DIR, { recursive: true })).filter((file) => file.endsWith('.html'));
+  return Promise.all(
+    files.map(async (file) => ({ file, html: await readFile(new URL(file, DIST_DIR), 'utf8') })),
+  );
 }
 
 function escapeRegExp(value) {
@@ -103,6 +110,29 @@ test('links to homepage sections lead to ids that exist there', async () => {
     assert.ok(ids.length > 0, `${pagePath} should link to homepage sections`);
     for (const id of ids) {
       assert.ok(homeHtml.includes(`id="${id}"`), `${pagePath} links to /#${id}, which the homepage lacks`);
+    }
+  }
+});
+
+test('every page starts with a skip link that leads to its main content', async () => {
+  for (const { file, html } of await readAllDistHtml()) {
+    const id = html.match(/<body[^>]*>\s*<a href="#([^"]+)"/)?.[1];
+    assert.ok(id, `${file} should start with a skip link`);
+    assert.match(html, new RegExp(`<main[^>]* id="${id}"`), `${file} has no <main id="${id}">`);
+  }
+});
+
+test('blocks that scroll sideways take the keyboard focus and have a name', async () => {
+  for (const { file, html } of await readAllDistHtml()) {
+    for (const [tag] of html.matchAll(/<[^>]*\boverflow-x-auto\b[^>]*>/g)) {
+      assert.match(tag, / tabindex="0"/, `${file}: ${tag} cannot take the focus`);
+      // On an element without such a role the name does not count.
+      assert.match(tag, / role="(group|region)"/, `${file}: ${tag} has no role`);
+      const labelId = tag.match(/aria-labelledby="([^"]+)"/)?.[1];
+      assert.ok(
+        labelId ? html.includes(`id="${labelId}"`) : /aria-label="[^"]+"/.test(tag),
+        `${file}: ${tag} has no name`,
+      );
     }
   }
 });
