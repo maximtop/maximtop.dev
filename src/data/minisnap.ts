@@ -16,6 +16,7 @@ export const minisnap = {
   publishedLabel: '9 December 2026',
   shortDescription:
     'Lightweight macOS menu bar app in Rust for screenshots, annotations, silent screen recordings, and SFTP upload.',
+  stackLabel: 'macOS · Rust · MIT',
   shortcuts: [
     { action: 'Capture an area', shortcut: '⌥⌘5' },
     { action: 'Capture the full screen', shortcut: '⌥⌘6' },

@@ -1,0 +1,358 @@
+---
+/** A message and the app's bubble that changes its style. Expects four styles, each has its own colors below. */
+interface Props {
+  original: string;
+  styles: readonly { name: string; example: string }[];
+}
+
+const { original, styles } = Astro.props;
+---
+
+{/* On a narrow page the figure is the frame and the caption is inside it. On a wide
+    page the frame and the caption stand side by side, as in Screenshot. */}
+<figure
+  class="live mt-10 max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-card max-lg:p-3 max-lg:shadow-sm sm:max-lg:p-4 lg:mt-14 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-end lg:gap-8"
+>
+  <div
+    class="lg:grid lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-6 lg:rounded-2xl lg:border lg:border-line lg:bg-card lg:p-5 lg:shadow-sm"
+  >
+    <div class="wrote">
+      <p class="wrote-label">You wrote</p>
+      <p class="wrote-text">{original}</p>
+    </div>
+
+    <div>
+      <div class="chat">
+        <p class="chat-title">Team chat</p>
+        <div class="chat-body">
+          <div class="field stack" aria-live="polite">
+            {styles.map((style, index) => <p class={`v${index + 1}`}>{style.example}</p>)}
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="bubble">
+        <legend class="sr-only">Style</legend>
+        <div class="pill">
+          <svg class="tick" viewBox="0 0 18 18" aria-hidden="true">
+            <circle cx="9" cy="9" r="9" fill="currentColor" />
+            <path d="M5.2 9.3l2.6 2.6 5-5.4" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="name stack" aria-hidden="true">
+            {styles.map((style, index) => <span class={`v${index + 1}`}>{style.name}</span>)}
+          </span>
+          <span class="opt" aria-hidden="true">⌥</span>
+          {
+            styles.map((style, index) => (
+              <label class="key">
+                <input
+                  type="radio"
+                  name="style"
+                  id={`style-${index + 1}`}
+                  aria-label={style.name}
+                  checked={index === 0}
+                />
+                <span aria-hidden="true">{index + 1}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+    </div>
+  </div>
+
+  <figcaption
+    class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm lg:p-0 lg:pb-1 lg:text-left"
+  >
+    Pick a style in the bubble. In the app you do it with ⌥1 to ⌥4 or a click.
+  </figcaption>
+</figure>
+
+<style>
+  .live {
+    --bubble-bg: #ffffff;
+    --bubble-line: rgb(20 24 30 / 0.16);
+    --bubble-muted: #5f6368;
+    --key-frame: #1b1d20;
+    --name-1: #0b5ca8;
+    --key-1: #1565c0;
+    --digit-1: #ffffff;
+    --name-2: #8a4600;
+    --key-2: #fb8c00;
+    --digit-2: #2b1600;
+    --name-3: #6f1a87;
+    --key-3: #8e24aa;
+    --digit-3: #ffffff;
+    --name-4: #1c6322;
+    --key-4: #2e7d32;
+    --digit-4: #ffffff;
+    --name: var(--name-1);
+    --key: var(--key-1);
+    --digit: var(--digit-1);
+  }
+
+  :global([data-theme='dark']) .live {
+    --bubble-bg: #22242a;
+    --bubble-line: rgb(255 255 255 / 0.14);
+    --bubble-muted: #a8adb4;
+    --key-frame: #f1f2f4;
+    --name-1: #8cc8ff;
+    --key-1: #1e6fc4;
+    --name-2: #ffc27a;
+    --key-2: #d97706;
+    --digit-2: #1c0e00;
+    --name-3: #e6b0f4;
+    --key-3: #9a35b5;
+    --name-4: #9adb9e;
+  }
+
+  .live:has(#style-2:checked) {
+    --name: var(--name-2);
+    --key: var(--key-2);
+    --digit: var(--digit-2);
+  }
+
+  .live:has(#style-3:checked) {
+    --name: var(--name-3);
+    --key: var(--key-3);
+    --digit: var(--digit-3);
+  }
+
+  .live:has(#style-4:checked) {
+    --name: var(--name-4);
+    --key: var(--key-4);
+    --digit: var(--digit-4);
+  }
+
+  .wrote {
+    padding: 0.25rem 0.25rem 1rem;
+  }
+
+  .wrote-label {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.33;
+    color: var(--secondary);
+  }
+
+  .wrote-text {
+    margin-top: 0.375rem;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .chat {
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--bg);
+  }
+
+  .chat-title {
+    padding: 0.5rem 0.875rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.33;
+    color: var(--secondary);
+  }
+
+  .chat-body {
+    padding: 0.625rem;
+  }
+
+  .field {
+    padding: 0.75rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: 0.625rem;
+    background: var(--card);
+    line-height: 1.6;
+  }
+
+  /* All versions share one cell, so the block is as tall as the longest one and never jumps. */
+  .stack {
+    display: grid;
+  }
+
+  .stack > * {
+    grid-area: 1 / 1;
+    visibility: hidden;
+  }
+
+  .stack > .v1 {
+    visibility: visible;
+  }
+
+  /* A browser without :has() drops these two rules and keeps showing the first style.
+     Adding a selector without :has() to them would break that. */
+  .live:has(input:checked:not(#style-1)) .v1 {
+    visibility: hidden;
+  }
+
+  .live:has(#style-2:checked) .v2,
+  .live:has(#style-3:checked) .v3,
+  .live:has(#style-4:checked) .v4 {
+    visibility: visible;
+  }
+
+  .bubble {
+    position: relative;
+    width: fit-content;
+    margin: 0.75rem auto 0.25rem;
+    border: 1px solid var(--bubble-line);
+    border-radius: 9999px;
+    background: var(--bubble-bg);
+    box-shadow: 0 14px 22px rgb(20 24 30 / 0.22);
+  }
+
+  .bubble:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    height: 46px;
+    padding: 0 4px 0 10px;
+  }
+
+  .tick {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    color: var(--key);
+    transition: color 0.2s ease;
+  }
+
+  .tick path {
+    stroke: var(--digit);
+  }
+
+  .name {
+    margin-left: 6px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--name);
+    transition: color 0.2s ease;
+  }
+
+  .opt {
+    margin: 0 2px 0 8px;
+    font-size: 0.875rem;
+    line-height: 1;
+    color: var(--bubble-muted);
+  }
+
+  .key {
+    position: relative;
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 38px;
+    height: 42px;
+  }
+
+  /* The invisible radio button covers the whole key, so a tap next to the digit counts too. */
+  .key input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .key span {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .key input:checked + span {
+    outline: 2px solid var(--key-frame);
+    outline-offset: 3px;
+  }
+
+  .key:nth-of-type(1) span {
+    background: var(--key-1);
+    color: var(--digit-1);
+  }
+
+  .key:nth-of-type(2) span {
+    background: var(--key-2);
+    color: var(--digit-2);
+  }
+
+  .key:nth-of-type(3) span {
+    background: var(--key-3);
+    color: var(--digit-3);
+  }
+
+  .key:nth-of-type(4) span {
+    background: var(--key-4);
+    color: var(--digit-4);
+  }
+
+  /* On the smallest phones the bubble needs narrower gaps to stay inside the frame. */
+  @media (width < 22.5rem) {
+    .live {
+      padding: 0.5rem;
+    }
+
+    .pill {
+      padding: 0 5px 0 8px;
+    }
+
+    .opt {
+      margin: 0 4px;
+    }
+
+    .key {
+      width: 34px;
+    }
+  }
+
+  @media (width >= 40rem) {
+    .chat-body {
+      padding: 1.25rem 1.25rem 2.75rem;
+    }
+
+    .field {
+      padding: 1rem 1.125rem 2.5rem;
+    }
+
+    /* Half of the bubble sits on the field, half hangs below its lower right edge. */
+    .bubble {
+      margin: calc(-2.75rem - 25px) 0.5rem 1.25rem auto;
+    }
+
+    .pill {
+      padding: 0 7px 0 14px;
+    }
+
+    .name {
+      margin-left: 8px;
+    }
+
+    .opt {
+      margin: 0 4px 0 14px;
+    }
+
+    .key {
+      width: 40px;
+    }
+  }
+
+  /* Side by side, the label stands on one line with the title of the chat. */
+  @media (width >= 64rem) {
+    .wrote {
+      padding-top: calc(0.5rem + 1px);
+    }
+  }
+</style>
