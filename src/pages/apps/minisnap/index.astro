@@ -5,6 +5,7 @@ import PageIntro from '../../../components/PageIntro.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import { site } from '../../../data/site';
+import { makeItSoundNatural } from '../../../data/make-it-sound-natural';
 import { minisnap } from '../../../data/minisnap';
 import editorPreview from '../../../assets/apps/minisnap/editor-preview.png';
 
@@ -474,6 +475,9 @@ const schema = [
     <footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
         <a href="/" class="hover:text-accent hover:underline">Home</a>
+        <a href={makeItSoundNatural.baseUrl} class="hover:text-accent hover:underline">
+          Make It Sound Natural
+        </a>
         <a
           href={minisnap.githubUrl}
           target="_blank"

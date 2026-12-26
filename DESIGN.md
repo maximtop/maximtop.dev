@@ -38,7 +38,7 @@ The tokens live in `src/styles/global.css`.
 
 - `page-frame` is the only place that sets the site's width: 1200px of content plus side padding. Every page and shell uses it.
 - Running text never spans the frame: it stops at 768px. `split` puts a heading in the left column (2fr) and what it introduces in the right one (3fr) from 1024px up. Text there starts on the heading’s line, cards and ruled lists at the top.
-- Card grids fill the frame: three columns on the homepage, one to four elsewhere by the number of cards, with four only from 1280px up. Tablets get two columns, or three for a row of exactly three cards; phones get one.
+- Card grids fill the frame: on the homepage three columns for extensions and two for apps and talks, one to four elsewhere by the number of cards, with four only from 1280px up. Tablets get two columns, or three for a row of exactly three cards; phones get one.
 - Screenshots stay under about 900px, because most sources are 1280px wide; their captions stand beside them.
 
 ## Homepage
@@ -46,11 +46,12 @@ The tokens live in `src/styles/global.css`.
 1. Header (`SiteHeader`): wordmark, menu (Extensions, Apps, Talks, GitHub; hidden on phones), theme toggle.
 2. Hero: name and accent tagline on the left, bio (2 paragraphs) on the right.
 3. Extensions: the day job as a green card two columns wide, then a card for each extension with its icon, toggle and store links.
-4. Apps and Talks side by side: Minisnap with its screenshot, and a card for each talk.
-5. Footer: tagline, GitHub, X, LinkedIn, email.
+4. Apps: a card for each app with its screenshot.
+5. Talks: a card for each talk.
+6. Footer: tagline, GitHub, X, LinkedIn, email.
 
 ## Inner pages
 
-- Talks, Minisnap and 404 use `SiteHeader`; pages of an extension keep that product's own header, menu and footer.
+- Talks, app pages and 404 use `SiteHeader`; pages of an extension keep that product's own header, menu and footer.
 - `PageIntro` opens a text page: title on the left, introduction on the right, like the hero.
-- `ArticleBody` sets the text of talks and Minisnap, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page.
+- `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page.
