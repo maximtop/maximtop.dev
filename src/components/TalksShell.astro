@@ -1,35 +1,17 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import SiteHeader from './SiteHeader.astro';
+import type { ComponentProps } from 'astro/types';
+import type Layout from '../layouts/Layout.astro';
+import SiteShell from './SiteShell.astro';
 import { site } from '../data/site';
 
-interface Props {
-  title: string;
-  description: string;
-  ogImage?: string;
-  ogImageAlt?: string;
-  ogImageWidth?: number;
-  ogImageHeight?: number;
-  ogType?: 'website' | 'article';
-  articlePublishedTime?: string;
-  structuredData?: Record<string, unknown> | Record<string, unknown>[];
-}
+type Props = ComponentProps<typeof Layout>;
+
+const footerLinks = [
+  { name: 'All talks', url: '/talks/' },
+  { name: 'GitHub', url: site.githubUrl },
+];
 ---
 
-<Layout {...Astro.props}>
-  <div class="page-frame">
-    <SiteHeader />
-    <main id="main-content" class="pt-6 sm:pt-10">
-      <slot />
-    </main>
-    <footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
-      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
-        <a href="/" class="hover:text-accent hover:underline">Home</a>
-        <a href="/talks/" class="hover:text-accent hover:underline">All talks</a>
-        <a href={site.githubUrl} target="_blank" rel="noopener" class="hover:text-accent hover:underline">GitHub</a>
-        <a href={`mailto:${site.email}`} class="hover:text-accent hover:underline">Email</a>
-      </nav>
-      <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
-    </footer>
-  </div>
-</Layout>
+<SiteShell {...Astro.props} footerLinks={footerLinks}>
+  <slot />
+</SiteShell>

@@ -1,0 +1,31 @@
+---
+/* The frame of an app page. Its footer links to the other apps and to this app's repository. */
+import type { ComponentProps } from 'astro/types';
+import type Layout from '../layouts/Layout.astro';
+import SiteShell from './SiteShell.astro';
+import { makeItSoundNatural } from '../data/make-it-sound-natural';
+import { minisnap } from '../data/minisnap';
+
+type Props = ComponentProps<typeof Layout> & {
+  app: {
+    baseUrl: string;
+    githubUrl: string;
+    releasesUrl: string;
+    issuesUrl: string;
+  };
+};
+
+const { app, ...layoutProps } = Astro.props;
+const footerLinks = [
+  ...[makeItSoundNatural, minisnap]
+    .filter(({ baseUrl }) => baseUrl !== app.baseUrl)
+    .map(({ name, baseUrl }) => ({ name, url: baseUrl })),
+  { name: 'GitHub', url: app.githubUrl },
+  { name: 'Releases', url: app.releasesUrl },
+  { name: 'Issues', url: app.issuesUrl },
+];
+---
+
+<SiteShell {...layoutProps} footerLinks={footerLinks}>
+  <slot />
+</SiteShell>

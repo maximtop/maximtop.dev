@@ -59,7 +59,8 @@ The tokens live in `src/styles/global.css`.
 ## Inner pages
 
 - Talks, app pages and 404 use `SiteHeader`; pages of an extension keep that product's own header, menu and footer.
+- `SiteShell` is the frame of talks and app pages: `SiteHeader`, the content and a footer whose links `TalksShell` and `AppShell` pass in.
 - `ExtensionShell` is the frame of every extension page. Each product has a thin wrapper around it or passes its own data.
 - `PageIntro` opens a text page: title on the left, introduction on the right, like the hero. `ProductTitle` is the large title of a product overview.
 - `NumberedChecks` lists what to check first on a support page. `QuestionSummary` is the question row of every `details` with an answer.
-- `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page. `AppFaqList` and `AppFooter` close every app page.
+- `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page. `AppFaqList` lists the questions at the end of an app page.

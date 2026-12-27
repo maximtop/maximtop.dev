@@ -1,0 +1,45 @@
+---
+/* The frame of a talk or an app page: the site's header, the content and a footer
+   with the page's own links between Home and Email. */
+import type { ComponentProps } from 'astro/types';
+import Layout from '../layouts/Layout.astro';
+import SiteHeader from './SiteHeader.astro';
+import { site } from '../data/site';
+
+type Props = ComponentProps<typeof Layout> & {
+  footerLinks: readonly { name: string; url: string }[];
+};
+
+const { footerLinks, ...layoutProps } = Astro.props;
+const links = [
+  { name: 'Home', url: '/' },
+  ...footerLinks,
+  { name: 'Email', url: `mailto:${site.email}` },
+];
+---
+
+<Layout {...layoutProps}>
+  <div class="page-frame">
+    <SiteHeader />
+    <main id="main-content" class="pt-6 sm:pt-10">
+      <slot />
+    </main>
+    <footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
+      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
+        {
+          links.map(({ name, url }) => (
+            <a
+              href={url}
+              target={url.startsWith('http') ? '_blank' : undefined}
+              rel={url.startsWith('http') ? 'noopener' : undefined}
+              class="hover:text-accent hover:underline"
+            >
+              {name}
+            </a>
+          ))
+        }
+      </nav>
+      <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
+    </footer>
+  </div>
+</Layout>
