@@ -10,6 +10,8 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 Run unit tests with `npm test`, and run `npm run build` to execute `prebuild` tests, `astro build`, and `postbuild` output checks. `astro dev` does not execute `src/worker.mjs`; to verify Worker-injected store version badges locally, run `npx wrangler dev` against `dist/`.
 
+Before you change a page or a component, you MUST read [DESIGN.md](DESIGN.md): it describes the palette, the type sizes, `page-frame`, `split` and the shared components. When a change makes it wrong, you MUST update it in the same pull request.
+
 ## Deployment
 
 Production is https://maximtop.dev: the Cloudflare Worker `maximtop-dev` serves `dist/` (see `wrangler.jsonc`). Cloudflare Workers Builds builds and deploys every commit on `master`. There is no GitHub Action and no manual deploy step.

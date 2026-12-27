@@ -1,6 +1,7 @@
-// The product icons, cut to the edges of the drawing so that they line up.
+// The product icons, cut to the edges of the drawing so that they line up: `sharp(icon).trim()`
+// makes an `icon-trimmed.png` from the product's `icon.png`, only the Update Tracker one is kept
+// a pixel wider. The Hide Upgrade Button icon has no empty edges.
 import aiAdBlockerIcon from '../assets/extensions/ai-adblocker/icon-trimmed.png';
-import hideUpgradeButtonIcon from '../assets/extensions/hide-upgrade-button/icon.svg';
 import kodeInjectorIcon from '../assets/extensions/kode-injector/icon-trimmed.png';
 import noMoreAgoIcon from '../assets/extensions/no-more-ago/icon-trimmed.png';
 import splitForHackerNewsIcon from '../assets/extensions/split-for-hacker-news/icon-trimmed.png';
@@ -9,13 +10,17 @@ import websiteBlockerIcon from '../assets/extensions/website-blocker/icon-trimme
 import { hideUpgradeButton } from './hide-upgrade-button';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
+const email = 'me@maximtop.dev';
+const githubUrl = 'https://github.com/maximtop';
+
 export const site = {
   name: 'Maxim Topciu',
   title: 'Maxim Topciu — Browser Extensions Team Lead',
   tagline: 'I build browser extensions',
   description:
     'Team lead of the browser extensions team at AdGuard. I build ad blockers and developer tools used by more than 30 million people.',
-  email: 'me@maximtop.dev',
+  email,
+  githubUrl,
   bio: [
     'I lead the browser extensions development team at AdGuard, where we build the AdGuard Browser Extension — an open-source ad blocker trusted by 30+ million users across Chrome, Firefox, Edge, and Opera — 16 million on Chrome alone.',
     'Outside of work I ship my own extensions: small, focused tools that solve everyday problems — from tracking extension updates to experimenting with AI-powered ad blocking.',
@@ -49,7 +54,7 @@ export const site = {
       badge: 'New',
       description: hideUpgradeButton.summary,
       url: hideUpgradeButton.baseUrl,
-      icon: hideUpgradeButtonIcon,
+      icon: hideUpgradeButton.iconUrl,
       storeLinks: Object.values(extensionStoreLinks.hideUpgradeButton),
     },
     {
@@ -83,9 +88,9 @@ export const site = {
     },
   ],
   links: [
-    { name: 'GitHub', url: 'https://github.com/maximtop' },
+    { name: 'GitHub', url: githubUrl },
     { name: 'X', url: 'https://x.com/maximtop' },
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/maximtop/' },
-    { name: 'me@maximtop.dev', url: 'mailto:me@maximtop.dev' },
+    { name: email, url: `mailto:${email}` },
   ],
 } as const;

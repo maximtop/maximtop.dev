@@ -1,6 +1,7 @@
 ---
 import NoMoreAgoShell from '../../../../components/NoMoreAgoShell.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
+import QuestionSummary from '../../../../components/QuestionSummary.astro';
 import { noMoreAgo } from '../../../../data/no-more-ago';
 
 const description =
@@ -24,7 +25,7 @@ const description =
       <h2 id="troubleshooting-title" class="font-display text-3xl font-medium sm:text-4xl">Troubleshooting</h2>
       <div class="mt-8 divide-y divide-line border-y border-line">
         <details class="group py-6" open>
-          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden"><span>A relative date did not change</span><span aria-hidden="true" class="text-accent group-open:rotate-45">+</span></summary>
+          <QuestionSummary>A relative date did not change</QuestionSummary>
           <ol class="mt-4 max-w-3xl list-decimal space-y-3 pl-6 leading-relaxed text-secondary marker:text-accent">
             <li>Open the popup and confirm No More Ago is active.</li>
             <li>Check the current site. In “Selected sites only”, add it to Allowed sites. In “All supported sites”, remove it from Excluded sites.</li>
@@ -33,15 +34,15 @@ const description =
           </ol>
         </details>
         <details class="group py-6">
-          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden"><span>The displayed date looks wrong</span><span aria-hidden="true" class="text-accent group-open:rotate-45">+</span></summary>
+          <QuestionSummary>The displayed date looks wrong</QuestionSummary>
           <p class="mt-4 max-w-3xl leading-relaxed text-secondary">Open Settings and check the selected date format and time zone. A source with a calendar date but no time stays on that same day; changing the time zone does not shift it. Include the expected and observed result in a report.</p>
         </details>
         <details class="group py-6">
-          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden"><span>A supported website stopped working</span><span aria-hidden="true" class="text-accent group-open:rotate-45">+</span></summary>
+          <QuestionSummary>A supported website stopped working</QuestionSummary>
           <p class="mt-4 max-w-3xl leading-relaxed text-secondary">Website integrations are best-effort because sites can change their markup. Reload once, test a public example if possible, then report the exact page type and visible label. A site name alone is usually not enough to reproduce the problem.</p>
         </details>
         <details class="group py-6">
-          <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden"><span>Bluesky dates do not resolve</span><span aria-hidden="true" class="text-accent group-open:rotate-45">+</span></summary>
+          <QuestionSummary>Bluesky dates do not resolve</QuestionSummary>
           <p class="mt-4 max-w-3xl leading-relaxed text-secondary">Bluesky support needs access to its public AppView API. Confirm processing is enabled for <code>bsky.app</code> and that your browser or network is not blocking <code>public.api.bsky.app</code>. No More Ago leaves the original label unchanged when identity, response, or timestamp validation fails.</p>
         </details>
       </div>

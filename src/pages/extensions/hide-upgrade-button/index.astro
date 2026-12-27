@@ -2,6 +2,8 @@
 import HideUpgradeBeforeAfter from '../../../components/HideUpgradeBeforeAfter.astro';
 import HideUpgradeGoogleButton from '../../../components/HideUpgradeGoogleButton.astro';
 import HideUpgradeButtonShell from '../../../components/HideUpgradeButtonShell.astro';
+import ProductTitle from '../../../components/ProductTitle.astro';
+import QuestionSummary from '../../../components/QuestionSummary.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { hideUpgradeButton } from '../../../data/hide-upgrade-button';
 import { extensionStoreLinks } from '../../../data/store-links';
@@ -129,12 +131,9 @@ const softwareApplicationSchema = {
             <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
               Free, open-source browser extension
             </p>
-            <h1
-              id="page-title"
-              class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
-            >
+            <ProductTitle>
               {hideUpgradeButton.fullName}
-            </h1>
+            </ProductTitle>
             <p class="mt-7 max-w-2xl text-lg leading-relaxed text-secondary sm:text-xl">
               {hideUpgradeButton.summary}
             </p>
@@ -313,46 +312,31 @@ const softwareApplicationSchema = {
         </div>
         <div class="divide-y divide-line border-y border-line">
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-              <span>What exactly does Hide Upgrade Button remove?</span>
-              <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-            </summary>
+            <QuestionSummary>What exactly does Hide Upgrade Button remove?</QuestionSummary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
               It hides Upgrade and Ask Gemini in Gmail, Google Drive, Docs, Sheets, and Slides, along with related Gemini controls in Drive, Docs, and Sheets. In Drive, it also hides Suggest file moves. With the relevant access, it can hide Upgrade in Google Calendar and both Ask controls on desktop YouTube. See <a class="text-accent underline underline-offset-4" href="#products-title">the full list</a>.
             </p>
           </details>
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-              <span>Does the extension read my email, files, or documents?</span>
-              <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-            </summary>
+            <QuestionSummary>Does the extension read my email, files, or documents?</QuestionSummary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
               No. It inspects only the markup needed to find supported controls, including toolbars and file rows in Google Drive, menus in Docs and Sheets, and the search and action areas on YouTube. It processes that markup in memory without storing or sending it. In Docs, Sheets, and Slides, it also listens for arrow keys so that menus skip hidden items. It ignores all other keys and never records key presses.
             </p>
           </details>
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-              <span>How do I restore the YouTube buttons?</span>
-              <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-            </summary>
+            <QuestionSummary>How do I restore the YouTube buttons?</QuestionSummary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
               Turn off hiding for Ask YouTube in the popup to restore both controls immediately. Your browser keeps YouTube access so you can enable hiding again without another prompt. To remove the permission, revoke access in your browser’s extension settings.
             </p>
           </details>
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-              <span>Which browsers does it support?</span>
-              <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-            </summary>
+            <QuestionSummary>Which browsers does it support?</QuestionSummary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
               Google Chrome 105 or later, Microsoft Edge 105 or later, and Mozilla Firefox 128 or later, on desktop.
             </p>
           </details>
           <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-              <span>What happens if Google changes its interface?</span>
-              <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-            </summary>
+            <QuestionSummary>What happens if Google changes its interface?</QuestionSummary>
             <p class="mt-3 max-w-3xl leading-relaxed text-secondary">
               The extension leaves ambiguous matches alone. If a button comes back, select <strong>Report a problem</strong> in the popup or report it in{' '}
               <a class="text-accent underline underline-offset-4" href={issuesUrl} target="_blank" rel="noopener">GitHub Issues</a>{' '}

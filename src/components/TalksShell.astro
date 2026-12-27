@@ -26,7 +26,7 @@ interface Props {
       <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
         <a href="/" class="hover:text-accent hover:underline">Home</a>
         <a href="/talks/" class="hover:text-accent hover:underline">All talks</a>
-        <a href="https://github.com/maximtop" target="_blank" rel="noopener" class="hover:text-accent hover:underline">GitHub</a>
+        <a href={site.githubUrl} target="_blank" rel="noopener" class="hover:text-accent hover:underline">GitHub</a>
         <a href={`mailto:${site.email}`} class="hover:text-accent hover:underline">Email</a>
       </nav>
       <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>

@@ -1,12 +1,13 @@
 ---
 import ThemeToggle from './ThemeToggle.astro';
+import { site } from '../data/site';
 
 const nav = [
   { name: 'Extensions', href: '/#extensions' },
   { name: 'Apps', href: '/#apps' },
   // The home page shows its own talks section; elsewhere the full list is closer.
   { name: 'Talks', href: Astro.url.pathname === '/' ? '/#talks' : '/talks/' },
-  { name: 'GitHub', href: 'https://github.com/maximtop' },
+  { name: 'GitHub', href: site.githubUrl },
 ];
 ---
 
@@ -25,7 +26,8 @@ const nav = [
             href={item.href}
             target={item.href.startsWith('http') ? '_blank' : undefined}
             rel={item.href.startsWith('http') ? 'noopener' : undefined}
-            class="transition-colors hover:text-accent"
+            aria-current={item.href === Astro.url.pathname ? 'page' : undefined}
+            class="transition-colors hover:text-accent aria-[current=page]:font-medium aria-[current=page]:text-accent"
           >
             {item.name}
           </a>

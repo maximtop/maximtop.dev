@@ -6,7 +6,7 @@ Refreshed (2026-12-25): **“Wider”** (option 1 of 5 mockups): the same look o
 ## Direction
 
 - Editorial base: large serif display headline, warm paper background, generous whitespace.
-- Signature element: project cards styled like browser extensions — real icon, name, one-line description, and an on/off toggle. Toggling a card off dims it (CSS only, playful).
+- Signature element: project cards styled like browser extensions — real icon, name, one-line description, and an on/off toggle. Toggling a card off greys out its icon and mutes its text, which stays readable (CSS only, playful).
 - Theme switch: the same toggle in a neutral colour with a sun or moon on its knob, so it never reads as one of the extensions. Respects `prefers-color-scheme`, persists in `localStorage`, no flash on load.
 - Performance first: zero JS except the tiny theme script; fonts self-hosted via Fontsource.
 
@@ -32,7 +32,13 @@ The tokens live in `src/styles/global.css`.
 ## Typography
 
 - Display: Fraunces Variable (self-hosted), used for the name and headings. Page titles use `'WONK' 1, 'SOFT' 40`. Headings, questions and captions balance their lines, running text avoids single last words.
-- Body: system sans stack. Sizes: 16px running text, 15px (`text-md`) in the cards and menu of the homepage and talks, 14px in product cards and menus, card footers and captions.
+- Body: system sans stack. Sizes:
+  - 18px: the introductions in `PageIntro` and on the product overviews, where they grow to 20px from 640px up;
+  - 17px: the bio on the homepage;
+  - 16px: running text;
+  - 15px (`text-md`): the cards and menu of the homepage and talks;
+  - 14px: product cards and menus, card footers and captions;
+  - 12px: eyebrows, the notes and copyright line in the footers of inner pages, and captions in `Screenshot` below 640px.
 
 ## Width and columns
 
@@ -53,5 +59,7 @@ The tokens live in `src/styles/global.css`.
 ## Inner pages
 
 - Talks, app pages and 404 use `SiteHeader`; pages of an extension keep that product's own header, menu and footer.
-- `PageIntro` opens a text page: title on the left, introduction on the right, like the hero.
+- `ExtensionShell` is the frame of every extension page. Each product has a thin wrapper around it or passes its own data.
+- `PageIntro` opens a text page: title on the left, introduction on the right, like the hero. `ProductTitle` is the large title of a product overview.
+- `NumberedChecks` lists what to check first on a support page. `QuestionSummary` is the question row of every `details` with an answer.
 - `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page. `AppFaqList` and `AppFooter` close every app page.

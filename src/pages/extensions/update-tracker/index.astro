@@ -1,5 +1,6 @@
 ---
 import ExtensionsUpdateTrackerShell from '../../../components/ExtensionsUpdateTrackerShell.astro';
+import ProductTitle from '../../../components/ProductTitle.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { extensionsUpdateTracker as tracker } from '../../../data/extensions-update-tracker';
@@ -32,7 +33,7 @@ const schema = {
     <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_9rem] lg:gap-16">
       <div>
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">Free, open-source browser extension</p>
-        <h1 id="page-title" class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl">Know when your extensions change</h1>
+        <ProductTitle>Know when your extensions change</ProductTitle>
         <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">Browser extensions update silently. Extensions Update Tracker records the old version, new version, and detection time so you have a history to review.</p>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           {([

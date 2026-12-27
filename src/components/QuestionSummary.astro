@@ -1,0 +1,9 @@
+---
+/* The row of a question that opens its answer. It goes into a `details` with
+   the class `group`, which turns the plus. */
+---
+
+<summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
+  <span><slot /></span>
+  <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
+</summary>

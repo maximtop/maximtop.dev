@@ -1,4 +1,5 @@
 ---
+import ProductTitle from '../../../components/ProductTitle.astro';
 import WebsiteBlockerShell from '../../../components/WebsiteBlockerShell.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
@@ -99,12 +100,9 @@ const breadcrumbSchema = {
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
           Free, open-source browser extension
         </p>
-        <h1
-          id="page-title"
-          class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
-        >
+        <ProductTitle>
           Put distracting websites out of the way
-        </h1>
+        </ProductTitle>
         <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
           Website Blocker: MT is a small focus tool for a list you choose. Add a
           hostname in settings, then a matching new navigation leads to a simple

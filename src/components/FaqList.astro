@@ -1,6 +1,8 @@
 ---
 /* The questions of an FAQ page, the first one open. On a wide page they stand
    in two lists, so opening one moves only its own list. */
+import QuestionSummary from './QuestionSummary.astro';
+
 interface Props {
   faqs: readonly { question: string; answer: string }[];
 }
@@ -18,10 +20,7 @@ const half = Math.ceil(faqs.length / 2);
       <div class:list={['divide-y divide-line border-b border-line', column === 0 ? 'border-t' : 'lg:border-t']}>
         {list.map((faq, index) => (
           <details class="group py-6" open={column === 0 && index === 0}>
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-medium marker:hidden">
-              <span>{faq.question}</span>
-              <span aria-hidden="true" class="text-accent group-open:rotate-45">+</span>
-            </summary>
+            <QuestionSummary>{faq.question}</QuestionSummary>
             <p class="mt-4 max-w-3xl leading-relaxed text-secondary">{faq.answer}</p>
           </details>
         ))}

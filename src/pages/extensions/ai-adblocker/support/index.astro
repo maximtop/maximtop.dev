@@ -1,5 +1,6 @@
 ---
 import ExtensionShell from '../../../../components/ExtensionShell.astro';
+import NumberedChecks from '../../../../components/NumberedChecks.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
 import { aiAdBlocker, aiAdBlockerNav } from '../../../../data/ai-adblocker';
 
@@ -41,11 +42,7 @@ const checks = [
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Quick diagnosis</p>
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">Check these six things first</h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {checks.map((check, index) => (
-          <li class="flex gap-4 rounded-xl border border-line bg-card p-5"><span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">{index + 1}</span><p class="pt-1 text-sm leading-relaxed text-secondary">{check}</p></li>
-        ))}
-      </ol>
+      <NumberedChecks checks={checks} />
       <p class="mt-6 max-w-xl text-sm leading-relaxed text-muted">If a local model fails, confirm LM Studio is running and its selected model is loaded. If a cloud model fails, check the key, provider balance or quota, and the selected model’s text or vision capability.</p>
     </section>
 
