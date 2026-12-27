@@ -1,8 +1,9 @@
 ---
 /* The questions at the end of an app page, all open. FAQ pages use FaqList. */
-interface Props {
-  faqs: readonly { question: string; answer: string }[];
-}
+import type { ComponentProps } from 'astro/types';
+import type FaqList from './FaqList.astro';
+
+type Props = ComponentProps<typeof FaqList>;
 
 const { faqs } = Astro.props;
 ---

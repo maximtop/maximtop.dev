@@ -15,6 +15,7 @@ const title = 'Make It Sound Natural — Rewrite Text in Any Mac App';
 const description =
   'Select text in any Mac app, press a shortcut, and a more natural version replaces it. Switch styles in place. Free, open source, uses your AI API key.';
 
+const homeUrl = new URL('/', Astro.site).href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [
   {
@@ -37,7 +38,7 @@ const schema = [
     author: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
   },
   {
@@ -48,13 +49,13 @@ const schema = [
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://maximtop.dev/',
+        item: homeUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Apps',
-        item: 'https://maximtop.dev/#apps',
+        item: `${homeUrl}#apps`,
       },
       {
         '@type': 'ListItem',
@@ -222,7 +223,9 @@ const schema = [
           <h2>Context, so a reply fits the conversation</h2>
           <p>
             You can add a note about the reader or about terms to keep. The app can also read some
-            context by itself:
+            context by itself. <strong>Field text</strong> and{' '}
+            <strong>Field and nearby text</strong> are the two levels of App context in Settings,
+            and <strong>Screenshot context</strong> is a separate setting:
           </p>
           <ul>
             {

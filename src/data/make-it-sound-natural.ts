@@ -61,7 +61,7 @@ export const makeItSoundNatural = {
     {
       name: 'Screenshot context',
       description:
-        "a picture of the area around the field, the window, or the whole screen. If App context is off in Settings or the app can't find the field, the first option shows the whole window too. It's off until you turn it on. It needs macOS 14 or later and the Screen Recording permission.",
+        "a picture of the area around the field, the window, or the whole screen. Other windows that cover it are in the picture too. If App context is off or the app can't find the field, the first option shows the whole window. It's off until you turn it on. It needs macOS 14 or later and the Screen Recording permission.",
     },
   ],
   pictures: {

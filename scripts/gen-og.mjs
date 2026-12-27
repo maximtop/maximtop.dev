@@ -99,8 +99,10 @@ async function appOg({ iconPath, picturePath, title, tagline, details = [] }) {
   const frameHeight = Math.ceil((frameWidth * height) / width);
   const frame = `x="532" y="${(630 - frameHeight) / 2}" width="${frameWidth}" height="${frameHeight}"`;
 
-  const taglineY = title.y + (title.lines.length - 1) * 66 + 58;
-  const detailsY = taglineY + (tagline.length - 1) * 42 + 72;
+  const titleStep = 66;
+  const taglineStep = 42;
+  const taglineY = title.y + (title.lines.length - 1) * titleStep + 58;
+  const detailsY = taglineY + (tagline.length - 1) * taglineStep + 72;
 
   return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -114,8 +116,8 @@ async function appOg({ iconPath, picturePath, title, tagline, details = [] }) {
   <rect width="1200" height="630" fill="#faf8f4"/>
   <text x="60" y="66" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#6f6a5d">MAXIMTOP.DEV</text>
   <image href="data:image/svg+xml;base64,${icon.toString('base64')}" x="60" y="104" width="80" height="80"/>
-  ${title.lines.map((line, index) => `<text x="60" y="${title.y + index * 66}" font-family="Georgia, serif" font-size="${title.size}" font-weight="500" fill="#1c1b18">${line}</text>`).join('')}
-  ${tagline.map((line, index) => `<text x="62" y="${taglineY + index * 42}" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">${line}</text>`).join('')}
+  ${title.lines.map((line, index) => `<text x="60" y="${title.y + index * titleStep}" font-family="Georgia, serif" font-size="${title.size}" font-weight="500" fill="#1c1b18">${line}</text>`).join('')}
+  ${tagline.map((line, index) => `<text x="62" y="${taglineY + index * taglineStep}" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">${line}</text>`).join('')}
   ${details.map((line, index) => `<text x="62" y="${detailsY + index * 34}" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#5c594f">${line}</text>`).join('')}
   <text x="62" y="564" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2" fill="#6f6a5d">FREE · MIT LICENSE · APPLE SILICON</text>
   <rect ${frame} rx="16" fill="#ffffff" filter="url(#picture-shadow)"/>

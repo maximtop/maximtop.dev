@@ -14,7 +14,9 @@ const title = 'Minisnap — Lightweight Rust macOS Screenshot App';
 const description =
   'Why I built Minisnap, a free open-source macOS menu bar screenshot and screen recording app written in Rust with annotations, trimming, and SFTP upload.';
 
+const homeUrl = new URL('/', Astro.site).href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(minisnap.ogImageUrl, Astro.site).href;
 const softwareId = `${pageUrl}#software`;
 const schema = [
   {
@@ -27,16 +29,16 @@ const schema = [
     datePublished: minisnap.publishedDate,
     dateModified: minisnap.publishedDate,
     inLanguage: 'en',
-    image: `https://maximtop.dev${minisnap.ogImageUrl}`,
+    image: imageUrl,
     author: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
     publisher: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
     about: {
       '@id': softwareId,
@@ -49,7 +51,7 @@ const schema = [
     name: minisnap.name,
     description,
     url: pageUrl,
-    image: `https://maximtop.dev${minisnap.ogImageUrl}`,
+    image: imageUrl,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'macOS',
     processorRequirements: 'Apple silicon',
@@ -69,7 +71,7 @@ const schema = [
     author: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
     sameAs: [minisnap.githubUrl, minisnap.releasesUrl],
   },
@@ -81,13 +83,13 @@ const schema = [
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://maximtop.dev/',
+        item: homeUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Apps',
-        item: 'https://maximtop.dev/#apps',
+        item: `${homeUrl}#apps`,
       },
       {
         '@type': 'ListItem',

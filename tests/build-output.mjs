@@ -61,7 +61,6 @@ function pageLinks(html) {
   return [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>.*?<\/a>/gs)].map(([link, href]) => ({
     link,
     href,
-    text: pageText(link),
   }));
 }
 
@@ -268,21 +267,26 @@ test('make-it-sound-natural structured data describes a free Mac app and its bre
   ]);
 });
 
-test('make-it-sound-natural page opens external links in a new tab with noopener', async () => {
+test('make-it-sound-natural page has all its external links, which open in a new tab with noopener', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
   const externalLinks = pageLinks(html).filter(({ href }) => href.startsWith('http'));
 
-  const hrefs = externalLinks.map(({ href }) => href);
-  for (const href of [
-    'https://github.com/maximtop',
-    MISN_GITHUB_URL,
-    `${MISN_GITHUB_URL}/releases`,
-    `${MISN_GITHUB_URL}/issues/new`,
-    `${MISN_GITHUB_URL}/blob/master/LICENSE`,
-    `${MISN_GITHUB_URL}/blob/master/PRIVACY_POLICY.md`,
-  ]) {
-    assert.ok(hrefs.includes(href), `make-it-sound-natural page should link to ${href}`);
-  }
+  // Several links lead to the same address, so only the whole list notices a missing one.
+  assert.deepEqual(
+    externalLinks.map(({ href }) => href),
+    [
+      'https://github.com/maximtop',
+      `${MISN_GITHUB_URL}/blob/master/LICENSE`,
+      `${MISN_GITHUB_URL}/releases`,
+      MISN_GITHUB_URL,
+      `${MISN_GITHUB_URL}/blob/master/PRIVACY_POLICY.md`,
+      `${MISN_GITHUB_URL}/releases`,
+      `${MISN_GITHUB_URL}/issues/new`,
+      MISN_GITHUB_URL,
+      `${MISN_GITHUB_URL}/releases`,
+      `${MISN_GITHUB_URL}/issues/new`,
+    ],
+  );
   for (const { link, href } of externalLinks) {
     assert.match(link, /^<a\b[^>]*\starget="_blank"/, `${href} should open in a new tab`);
     assert.match(link, /^<a\b[^>]*\srel="noopener"/, `${href} should have rel="noopener"`);
@@ -296,7 +300,7 @@ test('make-it-sound-natural page opens external links in a new tab with noopener
   );
 });
 
-test('make-it-sound-natural page switches one text between four styles', async () => {
+test('make-it-sound-natural page has a radio button and a rewrite for each of the four styles', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
 
   const radios = (html.match(/<input\b[^>]*>/g) ?? []).filter(
@@ -311,11 +315,19 @@ test('make-it-sound-natural page switches one text between four styles', async (
     'only the first style should be checked',
   );
 
-  const names = radios.map((tag) => attribute(tag, 'aria-label') ?? '');
-  names.forEach((name, index) => {
-    // The digit is what the button shows, so its name has to contain it.
-    assert.match(name, new RegExp(`^${index + 1} \\S`), `button ${index + 1} is named "${name}"`);
-  });
+  // The styles show a rewrite by the id of its radio button.
+  assert.deepEqual(
+    radios.map((tag) => attribute(tag, 'id')),
+    ['style-1', 'style-2', 'style-3', 'style-4'],
+  );
+
+  const [, ...styleRows] = html.match(/<table\b.*?<\/table>/s)[0].match(/<tr\b.*?<\/tr>/gs);
+  const styleNames = styleRows.map((row) => pageText(row.match(/<td\b.*?<\/td>/gs)[1]));
+  // The digit is what the button shows, so its name has to contain it.
+  assert.deepEqual(
+    radios.map((tag) => attribute(tag, 'aria-label')),
+    styleNames.map((name, index) => `${index + 1} ${name}`),
+  );
 
   const liveRegion = html.match(/<div\b[^>]*\saria-live="polite"[^>]*>(.*?)<\/div>/s)?.[1];
   assert.ok(liveRegion, 'the rewrites should stand in a live region');
@@ -334,11 +346,11 @@ test('make-it-sound-natural page shows the app window', async () => {
   const [figure] = figures;
   const images = figure.match(/<img\s[^>]*>/g);
   assert.equal(images.length, 1, 'the screenshot should be one picture');
-  assert.match(attribute(images[0], 'src'), MISN_WINDOW_SRC);
+  const src = attribute(images[0], 'src');
+  assert.match(src, MISN_WINDOW_SRC);
   assert.ok(attribute(images[0], 'alt'), 'the app window has no alt text');
   assert.ok(pageText(figure.match(/<figcaption.*?<\/figcaption>/s)[0]), 'the caption is empty');
 
-  const src = attribute(images[0], 'src');
   const srcset = attribute(images[0], 'srcset');
   for (const url of [src, ...srcset.split(', ').map((candidate) => candidate.split(' ')[0])]) {
     const { format } = await sharp(await readFile(new URL(`.${url}`, DIST_DIR))).metadata();

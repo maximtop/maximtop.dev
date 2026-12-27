@@ -108,6 +108,8 @@ const schema = structuredData ?? personSchema;
       document.documentElement.dataset.theme =
         savedTheme ??
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      // ThemeToggle follows the system's theme only while there is no saved one.
+      document.documentElement.toggleAttribute('data-theme-saved', savedTheme !== null);
     </script>
   </head>
   <body class="min-h-screen font-sans antialiased">
