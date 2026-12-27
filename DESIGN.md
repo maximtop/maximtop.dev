@@ -54,4 +54,4 @@ The tokens live in `src/styles/global.css`.
 
 - Talks, app pages and 404 use `SiteHeader`; pages of an extension keep that product's own header, menu and footer.
 - `PageIntro` opens a text page: title on the left, introduction on the right, like the hero.
-- `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page.
+- `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page. `AppFaqList` and `AppFooter` close every app page.

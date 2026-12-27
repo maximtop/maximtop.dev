@@ -1,0 +1,19 @@
+---
+/* The questions at the end of an app page, all open. FAQ pages use FaqList. */
+interface Props {
+  faqs: readonly { question: string; answer: string }[];
+}
+
+const { faqs } = Astro.props;
+---
+
+<dl class="mt-6 space-y-4">
+  {
+    faqs.map((item) => (
+      <div class="rounded-xl border border-line bg-card p-5">
+        <dt class="font-medium text-ink">{item.question}</dt>
+        <dd class="mt-2 text-sm leading-relaxed text-secondary">{item.answer}</dd>
+      </div>
+    ))
+  }
+</dl>

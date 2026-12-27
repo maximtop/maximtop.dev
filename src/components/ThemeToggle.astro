@@ -34,8 +34,12 @@ import Icon from './Icon.astro';
       const next =
         document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
       document.documentElement.dataset.theme = next;
-      localStorage.setItem('theme', next);
       syncTheme();
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // The visitor blocks site data, so the choice lasts until the page closes.
+      }
     });
   });
 </script>

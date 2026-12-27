@@ -89,72 +89,55 @@ const splitForHackerNewsOg = `<svg width="1200" height="630" xmlns="http://www.w
   <text x="1152" y="598" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ff761b">ADD TO CHROME</text>
 </svg>`;
 
-const minisnapPreview = await fs.readFile(
-  'src/assets/apps/minisnap/editor-preview.png',
-);
-const minisnapPreviewUrl =
-  `data:image/png;base64,${minisnapPreview.toString('base64')}`;
+/** The sharing picture of an app: its name and tagline on the left, a framed picture on the right. */
+async function appOg({ iconPath, picturePath, title, tagline, details = [] }) {
+  const icon = await fs.readFile(iconPath);
+  const picture = await fs.readFile(picturePath);
+  const { width, height } = await sharp(picture).metadata();
 
-const minisnapIcon = await fs.readFile('public/apps/minisnap/icon.svg');
-const minisnapIconUrl =
-  `data:image/svg+xml;base64,${minisnapIcon.toString('base64')}`;
+  const frameWidth = 612;
+  const frameHeight = Math.ceil((frameWidth * height) / width);
+  const frame = `x="532" y="${(630 - frameHeight) / 2}" width="${frameWidth}" height="${frameHeight}"`;
 
-const minisnapOg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+  const taglineY = title.y + (title.lines.length - 1) * 66 + 58;
+  const detailsY = taglineY + (tagline.length - 1) * 42 + 72;
+
+  return `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <clipPath id="minisnap-preview-clip">
-      <rect x="532" y="130" width="612" height="370" rx="16"/>
+    <clipPath id="picture-clip">
+      <rect ${frame} rx="16"/>
     </clipPath>
-    <filter id="minisnap-shadow" x="-10%" y="-10%" width="125%" height="130%">
+    <filter id="picture-shadow" x="-10%" y="-10%" width="125%" height="130%">
       <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1c1b18" flood-opacity="0.16"/>
     </filter>
   </defs>
   <rect width="1200" height="630" fill="#faf8f4"/>
   <text x="60" y="66" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#6f6a5d">MAXIMTOP.DEV</text>
-  <image href="${minisnapIconUrl}" x="60" y="104" width="80" height="80"/>
-  <text x="60" y="260" font-family="Georgia, serif" font-size="74" font-weight="500" fill="#1c1b18">Minisnap</text>
-  <text x="62" y="318" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">Lightweight macOS</text>
-  <text x="62" y="360" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">screenshot &amp; recording app</text>
-  <text x="62" y="432" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#5c594f">Pure Rust · Menu bar · Annotations</text>
-  <text x="62" y="466" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#5c594f">Silent screen recording · SFTP upload</text>
+  <image href="data:image/svg+xml;base64,${icon.toString('base64')}" x="60" y="104" width="80" height="80"/>
+  ${title.lines.map((line, index) => `<text x="60" y="${title.y + index * 66}" font-family="Georgia, serif" font-size="${title.size}" font-weight="500" fill="#1c1b18">${line}</text>`).join('')}
+  ${tagline.map((line, index) => `<text x="62" y="${taglineY + index * 42}" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">${line}</text>`).join('')}
+  ${details.map((line, index) => `<text x="62" y="${detailsY + index * 34}" font-family="Helvetica, Arial, sans-serif" font-size="21" fill="#5c594f">${line}</text>`).join('')}
   <text x="62" y="564" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2" fill="#6f6a5d">FREE · MIT LICENSE · APPLE SILICON</text>
-  <rect x="532" y="130" width="612" height="370" rx="16" fill="#ffffff" filter="url(#minisnap-shadow)"/>
-  <image href="${minisnapPreviewUrl}" x="532" y="130" width="612" height="370" preserveAspectRatio="xMidYMid meet" clip-path="url(#minisnap-preview-clip)"/>
-  <rect x="532" y="130" width="612" height="370" rx="16" fill="none" stroke="#e0dcd2" stroke-width="2"/>
+  <rect ${frame} rx="16" fill="#ffffff" filter="url(#picture-shadow)"/>
+  <image href="data:image/png;base64,${picture.toString('base64')}" ${frame} preserveAspectRatio="xMidYMid meet" clip-path="url(#picture-clip)"/>
+  <rect ${frame} rx="16" fill="none" stroke="#e0dcd2" stroke-width="2"/>
 </svg>`;
+}
 
-const makeItSoundNaturalWindow = await fs.readFile(
-  'src/assets/apps/make-it-sound-natural/window.png',
-);
-const makeItSoundNaturalWindowUrl =
-  `data:image/png;base64,${makeItSoundNaturalWindow.toString('base64')}`;
+const minisnapOg = await appOg({
+  iconPath: 'public/apps/minisnap/icon.svg',
+  picturePath: 'src/assets/apps/minisnap/editor-preview.png',
+  title: { lines: ['Minisnap'], size: 74, y: 260 },
+  tagline: ['Lightweight macOS', 'screenshot &amp; recording app'],
+  details: ['Pure Rust · Menu bar · Annotations', 'Silent screen recording · SFTP upload'],
+});
 
-const makeItSoundNaturalIcon = await fs.readFile(
-  'public/apps/make-it-sound-natural/icon.svg',
-);
-const makeItSoundNaturalIconUrl =
-  `data:image/svg+xml;base64,${makeItSoundNaturalIcon.toString('base64')}`;
-
-const makeItSoundNaturalOg = `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <clipPath id="make-it-sound-natural-window-clip">
-      <rect x="532" y="128" width="612" height="374" rx="16"/>
-    </clipPath>
-    <filter id="make-it-sound-natural-shadow" x="-10%" y="-10%" width="125%" height="130%">
-      <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#1c1b18" flood-opacity="0.16"/>
-    </filter>
-  </defs>
-  <rect width="1200" height="630" fill="#faf8f4"/>
-  <text x="60" y="66" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#6f6a5d">MAXIMTOP.DEV</text>
-  <image href="${makeItSoundNaturalIconUrl}" x="60" y="104" width="80" height="80"/>
-  <text x="60" y="250" font-family="Georgia, serif" font-size="60" font-weight="500" fill="#1c1b18">Make It Sound</text>
-  <text x="60" y="316" font-family="Georgia, serif" font-size="60" font-weight="500" fill="#1c1b18">Natural</text>
-  <text x="62" y="374" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">Rewrite text in any Mac app,</text>
-  <text x="62" y="416" font-family="Georgia, serif" font-style="italic" font-size="32" fill="#0a6650">then change its style in place</text>
-  <text x="62" y="564" font-family="Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2" fill="#6f6a5d">FREE · MIT LICENSE · APPLE SILICON</text>
-  <rect x="532" y="128" width="612" height="374" rx="16" fill="#ffffff" filter="url(#make-it-sound-natural-shadow)"/>
-  <image href="${makeItSoundNaturalWindowUrl}" x="532" y="128" width="612" height="374" preserveAspectRatio="xMidYMid meet" clip-path="url(#make-it-sound-natural-window-clip)"/>
-  <rect x="532" y="128" width="612" height="374" rx="16" fill="none" stroke="#e0dcd2" stroke-width="2"/>
-</svg>`;
+const makeItSoundNaturalOg = await appOg({
+  iconPath: 'public/apps/make-it-sound-natural/icon.svg',
+  picturePath: 'src/assets/apps/make-it-sound-natural/window.png',
+  title: { lines: ['Make It Sound', 'Natural'], size: 60, y: 250 },
+  tagline: ['Rewrite text in any Mac app,', 'then change its style in place'],
+});
 
 const favicon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="14" fill="#0d7a5f"/>

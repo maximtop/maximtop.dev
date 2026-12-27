@@ -1,7 +1,6 @@
 export const makeItSoundNatural = {
   name: 'Make It Sound Natural',
   baseUrl: '/apps/make-it-sound-natural/',
-  pageUrl: 'https://maximtop.dev/apps/make-it-sound-natural/',
   iconUrl: '/apps/make-it-sound-natural/icon.svg',
   ogImageUrl: '/apps/make-it-sound-natural/og.png',
   ogImageAlt:
@@ -57,12 +56,12 @@ export const makeItSoundNatural = {
     {
       name: 'Field and nearby text',
       description:
-        "also the text above the field, such as messages in a chat. It's off until you turn it on.",
+        "also the text above the field, such as messages in a chat. On a new install it's off until you turn it on.",
     },
     {
       name: 'Screenshot context',
       description:
-        "a picture of the area around the field, the window, or the whole screen. If the app can't find the field, the picture shows the whole window. It's off until you turn it on. It needs macOS 14 or later and the Screen Recording permission.",
+        "a picture of the area around the field, the window, or the whole screen. If App context is off in Settings or the app can't find the field, the first option shows the whole window too. It's off until you turn it on. It needs macOS 14 or later and the Screen Recording permission.",
     },
   ],
   pictures: {
@@ -94,7 +93,7 @@ export const makeItSoundNatural = {
     {
       question: 'Can I change the shortcuts?',
       answer:
-        'Yes, you can change the rewrite shortcut and the two context shortcuts in Settings. The style keys ⌥1 to ⌥4 stay the same.',
+        'Yes, you can change all three in Settings: ⌘⇧K rewrites the selected text, ⌘⇧J makes it the context note, and ⌘⇧L adds it to the note. The style keys ⌥1 to ⌥4 stay the same.',
     },
   ],
 } as const;

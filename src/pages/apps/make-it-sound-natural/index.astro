@@ -1,5 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import AppFaqList from '../../../components/AppFaqList.astro';
+import AppFooter from '../../../components/AppFooter.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import Screenshot from '../../../components/Screenshot.astro';
@@ -7,20 +9,20 @@ import SiteHeader from '../../../components/SiteHeader.astro';
 import StyleSwitchExample from '../../../components/StyleSwitchExample.astro';
 import { site } from '../../../data/site';
 import { makeItSoundNatural } from '../../../data/make-it-sound-natural';
-import { minisnap } from '../../../data/minisnap';
 import appWindow from '../../../assets/apps/make-it-sound-natural/window.png';
 
 const title = 'Make It Sound Natural — Rewrite Text in Any Mac App';
 const description =
   'Select text in any Mac app, press a shortcut, and a more natural version replaces it. Switch styles in place. Free, open source, uses your AI API key.';
 
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: makeItSoundNatural.name,
     description,
-    url: makeItSoundNatural.pageUrl,
+    url: pageUrl,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'macOS 12 or later',
     processorRequirements: 'Apple silicon',
@@ -58,7 +60,7 @@ const schema = [
         '@type': 'ListItem',
         position: 3,
         name: makeItSoundNatural.name,
-        item: makeItSoundNatural.pageUrl,
+        item: pageUrl,
       },
     ],
   },
@@ -324,53 +326,11 @@ const schema = [
           </section>
 
           <h2>Frequently asked questions</h2>
-          <dl class="mt-6 space-y-4">
-            {
-              makeItSoundNatural.faqs.map((item) => (
-                <div class="rounded-xl border border-line bg-card p-5">
-                  <dt class="font-medium text-ink">{item.question}</dt>
-                  <dd class="mt-2 text-sm leading-relaxed text-secondary">
-                    {item.answer}
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
+          <AppFaqList faqs={makeItSoundNatural.faqs} />
         </ArticleBody>
       </article>
     </main>
 
-    <footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
-      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
-        <a href="/" class="hover:text-accent hover:underline">Home</a>
-        <a href={minisnap.baseUrl} class="hover:text-accent hover:underline">Minisnap</a>
-        <a
-          href={makeItSoundNatural.githubUrl}
-          target="_blank"
-          rel="noopener"
-          class="hover:text-accent hover:underline"
-        >
-          GitHub
-        </a>
-        <a
-          href={makeItSoundNatural.releasesUrl}
-          target="_blank"
-          rel="noopener"
-          class="hover:text-accent hover:underline"
-        >
-          Releases
-        </a>
-        <a
-          href={makeItSoundNatural.issuesUrl}
-          target="_blank"
-          rel="noopener"
-          class="hover:text-accent hover:underline"
-        >
-          Issues
-        </a>
-        <a href={`mailto:${site.email}`} class="hover:text-accent hover:underline">Email</a>
-      </nav>
-      <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
-    </footer>
+    <AppFooter app={makeItSoundNatural} />
   </div>
 </Layout>

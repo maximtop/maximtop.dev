@@ -1,7 +1,6 @@
 export const minisnap = {
   name: 'Minisnap',
   baseUrl: '/apps/minisnap/',
-  pageUrl: 'https://maximtop.dev/apps/minisnap/',
   ogImageUrl: '/apps/minisnap/og.png',
   ogImageAlt:
     'Minisnap macOS screenshot editor showing an annotated trail map with a red callout arrow',

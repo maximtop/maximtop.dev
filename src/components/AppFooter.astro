@@ -1,0 +1,43 @@
+---
+/* The footer of an app page: links to the other apps and to this app's repository. */
+import { makeItSoundNatural } from '../data/make-it-sound-natural';
+import { minisnap } from '../data/minisnap';
+import { site } from '../data/site';
+
+interface Props {
+  app: {
+    baseUrl: string;
+    githubUrl: string;
+    releasesUrl: string;
+    issuesUrl: string;
+  };
+}
+
+const { app } = Astro.props;
+const otherApps = [makeItSoundNatural, minisnap].filter(({ baseUrl }) => baseUrl !== app.baseUrl);
+const repositoryLinks = [
+  { name: 'GitHub', url: app.githubUrl },
+  { name: 'Releases', url: app.releasesUrl },
+  { name: 'Issues', url: app.issuesUrl },
+];
+---
+
+<footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
+  <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
+    <a href="/" class="hover:text-accent hover:underline">Home</a>
+    {
+      otherApps.map(({ name, baseUrl }) => (
+        <a href={baseUrl} class="hover:text-accent hover:underline">{name}</a>
+      ))
+    }
+    {
+      repositoryLinks.map(({ name, url }) => (
+        <a href={url} target="_blank" rel="noopener" class="hover:text-accent hover:underline">
+          {name}
+        </a>
+      ))
+    }
+    <a href={`mailto:${site.email}`} class="hover:text-accent hover:underline">Email</a>
+  </nav>
+  <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
+</footer>
