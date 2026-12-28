@@ -99,10 +99,17 @@ const schema = structuredData ?? personSchema;
 
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     <script is:inline>
-      const theme =
-        localStorage.getItem('theme') ??
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('theme');
+      } catch {
+        // The visitor blocks site data, so the system's theme decides.
+      }
+      document.documentElement.dataset.theme =
+        savedTheme ??
         (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.dataset.theme = theme;
+      // ThemeToggle follows the system's theme only while there is no saved one.
+      document.documentElement.toggleAttribute('data-theme-saved', savedTheme !== null);
     </script>
   </head>
   <body class="min-h-screen font-sans antialiased">

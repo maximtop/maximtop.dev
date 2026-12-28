@@ -21,21 +21,36 @@ import Icon from './Icon.astro';
     '[data-theme-toggle]',
   );
 
+  const root = document.documentElement;
+  const systemDark = matchMedia('(prefers-color-scheme: dark)');
+
   const syncTheme = () => {
-    const isDark = document.documentElement.dataset.theme === 'dark';
+    const isDark = root.dataset.theme === 'dark';
     toggles.forEach((toggle) => {
       toggle.setAttribute('aria-checked', String(isDark));
     });
   };
 
+  const followSystem = () => {
+    root.dataset.theme = systemDark.matches ? 'dark' : 'light';
+    syncTheme();
+  };
+
   syncTheme();
+  if (!root.hasAttribute('data-theme-saved')) {
+    systemDark.addEventListener('change', followSystem);
+  }
   toggles.forEach((toggle) => {
     toggle.addEventListener('click', () => {
-      const next =
-        document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.theme = next;
-      localStorage.setItem('theme', next);
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
       syncTheme();
+      systemDark.removeEventListener('change', followSystem);
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        // The visitor blocks site data, so the choice lasts until the page closes.
+      }
     });
   });
 </script>

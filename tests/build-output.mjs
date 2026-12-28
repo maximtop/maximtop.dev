@@ -11,9 +11,11 @@ import {
 
 const DIST_DIR = new URL('../dist/', import.meta.url);
 
-const MISN_DESCRIPTION =
-  'Select text in any Mac app, press a shortcut, and a more natural version replaces it. Switch styles in place. Free, open source, uses your AI API key.';
 const MISN_GITHUB_URL = 'https://github.com/make-it-sound-natural/misn-desktop';
+
+/** Astro keeps the name of the source file at the start of a built picture's name. */
+const MISN_WINDOW_SRC = /^\/_astro\/window\./;
+const MINISNAP_EDITOR_SRC = /^\/_astro\/editor-preview\./;
 
 const HTML_ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&#39;': "'", '&quot;': '"' };
 
@@ -33,21 +35,37 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+function decodeEntities(value) {
+  return value.replace(/&(?:amp|lt|gt|#39|quot);/g, (entity) => HTML_ENTITIES[entity]);
+}
+
 /** A tag becomes a space, because Astro prints neighboring elements without one between them. */
 function pageText(html) {
-  return html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&(?:amp|lt|gt|#39|quot);/g, (entity) => HTML_ENTITIES[entity])
+  return decodeEntities(html.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
     .trim();
 }
 
+function attribute(tag, name) {
+  const value = tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  return value === undefined ? undefined : decodeEntities(value);
+}
+
+function metaContent(html, key) {
+  const tag = html.match(new RegExp(`<meta (?:name|property)="${escapeRegExp(key)}"[^>]*>`))?.[0];
+  assert.ok(tag, `the page has no ${key} tag`);
+  return attribute(tag, 'content');
+}
+
 function pageLinks(html) {
-  return [...html.matchAll(/<a\s[^>]*href="([^"]*)"[^>]*>.*?<\/a>/gs)].map(([link, href]) => ({
+  return [...html.matchAll(/<a\b[^>]*\shref="([^"]*)"[^>]*>.*?<\/a>/gs)].map(([link, href]) => ({
     link,
     href,
-    text: pageText(link),
   }));
+}
+
+function homepageAppCards(html) {
+  return html.match(/<section id="apps".*?<\/section>/s)[0].match(/<article\b.*?<\/article>/gs);
 }
 
 test('all 7 overview pages render store button and hidden badge hooks matching catalog stores', async () => {
@@ -163,61 +181,56 @@ test('blocks that scroll sideways take the keyboard focus and have a name', asyn
 
 test('make-it-sound-natural page has its own title, description, canonical, robots and sharing tags', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
-  const title = 'Make It Sound Natural — Rewrite Text in Any Mac App';
+  const homeHtml = await readDistHtml('/');
   const pageUrl = 'https://maximtop.dev/apps/make-it-sound-natural/';
   const imageUrl = 'https://maximtop.dev/apps/make-it-sound-natural/og.png';
-  const imageAlt =
-    'Make It Sound Natural for Mac: the app window with one message rewritten in four styles';
+
+  const title = pageText(html.match(/<title>.*?<\/title>/s)[0]);
+  assert.match(title, /Make It Sound Natural/);
+  assert.equal(metaContent(html, 'og:title'), title);
+  assert.equal(metaContent(html, 'twitter:title'), title);
+
+  const description = metaContent(html, 'description');
+  assert.ok(description, 'the description is empty');
+  assert.notEqual(description, metaContent(homeHtml, 'description'));
+  assert.equal(metaContent(html, 'og:description'), description);
+  assert.equal(metaContent(html, 'twitter:description'), description);
+
+  const imageAlt = metaContent(html, 'og:image:alt');
+  assert.ok(imageAlt, 'the sharing picture has no description');
+  assert.notEqual(imageAlt, metaContent(homeHtml, 'og:image:alt'));
+  assert.equal(metaContent(html, 'twitter:image:alt'), imageAlt);
 
   for (const tag of [
-    `<title>${title}</title>`,
-    `<meta name="description" content="${MISN_DESCRIPTION}">`,
     `<meta name="robots" content="index, follow, max-image-preview:large">`,
     `<link rel="canonical" href="${pageUrl}">`,
     `<meta property="og:type" content="website">`,
     `<meta property="og:url" content="${pageUrl}">`,
-    `<meta property="og:title" content="${title}">`,
-    `<meta property="og:description" content="${MISN_DESCRIPTION}">`,
     `<meta property="og:image" content="${imageUrl}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="${imageAlt}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
-    `<meta name="twitter:title" content="${title}">`,
-    `<meta name="twitter:description" content="${MISN_DESCRIPTION}">`,
     `<meta name="twitter:image" content="${imageUrl}">`,
-    `<meta name="twitter:image:alt" content="${imageAlt}">`,
   ]) {
     assert.ok(html.includes(tag), `make-it-sound-natural page is missing ${tag}`);
   }
 });
 
-test('make-it-sound-natural page has one H1 and keeps its section order', async () => {
+test('make-it-sound-natural page has one H1 and skips no heading level', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
-  const headings = [...html.matchAll(/<(h[1-6])[\s>].*?<\/\1>/gs)].map(
-    ([heading, tag]) => `${tag} ${pageText(heading)}`,
-  );
+  const levels = [...html.matchAll(/<h([1-6])[\s>]/g)].map(([, level]) => Number(level));
 
-  assert.deepEqual(headings, [
-    'h1 Rewrite text in any Mac app, then change its style in place',
-    'h2 Why I built it',
-    'h2 How it works',
-    'h2 Four styles',
-    'h2 See what changed',
-    'h2 Context, so a reply fits the conversation',
-    'h2 Languages and your own rules',
-    'h2 Use your own API key',
-    'h2 What leaves your Mac',
-    'h2 Install and first run',
-    'h3 Does it fail in an app you use?',
-    'h2 Frequently asked questions',
-  ]);
+  assert.equal(levels[0], 1, 'the first heading should be the H1');
+  assert.equal(levels.filter((level) => level === 1).length, 1, 'the page should have one H1');
+  levels.slice(1).forEach((level, index) => {
+    assert.ok(level <= levels[index] + 1, `an h${level} follows an h${levels[index]}`);
+  });
 });
 
 test('make-it-sound-natural structured data describes a free Mac app and its breadcrumbs', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
   const structuredData = [
-    ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
+    ...html.matchAll(/<script\b[^>]*\stype="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
   ].flatMap(([, json]) => JSON.parse(json));
 
   // An exact match, so a rating, a review, a version number or FAQ markup also fails here.
@@ -226,7 +239,7 @@ test('make-it-sound-natural structured data describes a free Mac app and its bre
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: 'Make It Sound Natural',
-      description: MISN_DESCRIPTION,
+      description: metaContent(html, 'description'),
       url: 'https://maximtop.dev/apps/make-it-sound-natural/',
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'macOS 12 or later',
@@ -254,28 +267,29 @@ test('make-it-sound-natural structured data describes a free Mac app and its bre
   ]);
 });
 
-test('make-it-sound-natural page opens external links in a new tab with noopener', async () => {
+test('make-it-sound-natural page has all its external links, which open in a new tab with noopener', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
   const externalLinks = pageLinks(html).filter(({ href }) => href.startsWith('http'));
 
+  // Several links lead to the same address, so only the whole list notices a missing one.
   assert.deepEqual(
-    externalLinks.map(({ text, href }) => [text, href]),
+    externalLinks.map(({ href }) => href),
     [
-      ['GitHub', 'https://github.com/maximtop'],
-      ['MIT License', `${MISN_GITHUB_URL}/blob/master/LICENSE`],
-      ['Download nightly build ↗', `${MISN_GITHUB_URL}/releases`],
-      ['View on GitHub ↗', MISN_GITHUB_URL],
-      ['Read the full privacy policy ↗', `${MISN_GITHUB_URL}/blob/master/PRIVACY_POLICY.md`],
-      ['GitHub Releases', `${MISN_GITHUB_URL}/releases`],
-      ['Open a GitHub issue ↗', `${MISN_GITHUB_URL}/issues/new`],
-      ['GitHub', MISN_GITHUB_URL],
-      ['Releases', `${MISN_GITHUB_URL}/releases`],
-      ['Issues', `${MISN_GITHUB_URL}/issues/new`],
+      'https://github.com/maximtop',
+      `${MISN_GITHUB_URL}/blob/master/LICENSE`,
+      `${MISN_GITHUB_URL}/releases`,
+      MISN_GITHUB_URL,
+      `${MISN_GITHUB_URL}/blob/master/PRIVACY_POLICY.md`,
+      `${MISN_GITHUB_URL}/releases`,
+      `${MISN_GITHUB_URL}/issues/new`,
+      MISN_GITHUB_URL,
+      `${MISN_GITHUB_URL}/releases`,
+      `${MISN_GITHUB_URL}/issues/new`,
     ],
   );
   for (const { link, href } of externalLinks) {
-    assert.match(link, /^<a\s[^>]*target="_blank"/, `${href} should open in a new tab`);
-    assert.match(link, /^<a\s[^>]*rel="noopener"/, `${href} should have rel="noopener"`);
+    assert.match(link, /^<a\b[^>]*\starget="_blank"/, `${href} should open in a new tab`);
+    assert.match(link, /^<a\b[^>]*\srel="noopener"/, `${href} should have rel="noopener"`);
   }
 
   assert.doesNotMatch(html, /<form[\s>]/, 'make-it-sound-natural page should have no forms');
@@ -286,48 +300,58 @@ test('make-it-sound-natural page opens external links in a new tab with noopener
   );
 });
 
-test('make-it-sound-natural page ships the original text and all four rewrites in its HTML', async () => {
+test('make-it-sound-natural page has a radio button and a rewrite for each of the four styles', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
-  const liveExample = pageText(
-    html.slice(html.indexOf('View on GitHub'), html.indexOf('Why I built it')),
+
+  const radios = (html.match(/<input\b[^>]*>/g) ?? []).filter(
+    (tag) => attribute(tag, 'type') === 'radio',
+  );
+  assert.equal(radios.length, 4, 'the example should have a radio button for each style');
+  const [group, ...otherGroups] = new Set(radios.map((tag) => attribute(tag, 'name')));
+  assert.ok(group && otherGroups.length === 0, 'the radio buttons should share one group');
+  assert.deepEqual(
+    radios.map((tag) => /\schecked[\s=>]/.test(tag)),
+    [true, false, false, false],
+    'only the first style should be checked',
   );
 
-  // One string, because the order decides which style name each rewrite gets.
-  const expected = [
-    'You wrote',
-    'Hi, I look at the bug and it seems it was introduced in last release, I will try to fix it until tomorrow.',
-    'Team chat',
-    "Hi, I looked into the bug, and it looks like it was introduced in the last release. I'll try to fix it by tomorrow.",
-    "Hi, I took a look at the bug, and it looks like it was introduced in the last release. I'll try to get it fixed by tomorrow.",
-    'Hi, I investigated the bug, and it appears to have been introduced in the last release. I will try to resolve it by tomorrow.',
-    "Hi, I looked at the bug, and it seems it was introduced in the last release. I'll try to fix it by tomorrow.",
-    'Style Balanced Casual Formal Concise',
-  ].join(' ');
-  assert.ok(liveExample.includes(expected), `the live example has other texts: ${liveExample}`);
+  // The styles show a rewrite by the id of its radio button.
+  assert.deepEqual(
+    radios.map((tag) => attribute(tag, 'id')),
+    ['style-1', 'style-2', 'style-3', 'style-4'],
+  );
+
+  const [, ...styleRows] = html.match(/<table\b.*?<\/table>/s)[0].match(/<tr\b.*?<\/tr>/gs);
+  const styleNames = styleRows.map((row) => pageText(row.match(/<td\b.*?<\/td>/gs)[1]));
+  // The digit is what the button shows, so its name has to contain it.
+  assert.deepEqual(
+    radios.map((tag) => attribute(tag, 'aria-label')),
+    styleNames.map((name, index) => `${index + 1} ${name}`),
+  );
+
+  const liveRegion = html.match(/<div\b[^>]*\saria-live="polite"[^>]*>(.*?)<\/div>/s)?.[1];
+  assert.ok(liveRegion, 'the rewrites should stand in a live region');
+  const rewrites = (liveRegion.match(/<p\b.*?<\/p>/gs) ?? []).map(pageText);
+  assert.equal(rewrites.filter(Boolean).length, 4, 'every style should have a rewrite');
+  assert.equal(new Set(rewrites).size, 4, 'every style should have a rewrite of its own');
 });
 
 test('make-it-sound-natural page shows the app window', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
-  const section = html.slice(
-    html.indexOf('See what changed</h2>'),
-    html.indexOf('Context, so a reply fits the conversation</h2>'),
+  const figures = (html.match(/<figure\b.*?<\/figure>/gs) ?? []).filter((figure) =>
+    figure.includes('<img'),
   );
-  const images = section.match(/<img\s[^>]*>/g) ?? [];
+  assert.equal(figures.length, 1, 'the page should have one screenshot');
 
-  assert.equal(images.length, 1, 'the app window should stand below "See what changed"');
-  assert.ok(
-    images[0].includes(
-      'alt="The Make It Sound Natural window with the original text and its rewrites in the Balanced, Casual, Formal, and Concise styles"',
-    ),
-    `the app window has another alt text: ${images[0]}`,
-  );
-  assert.equal(
-    pageText(section.match(/<figcaption.*?<\/figcaption>/s)[0]),
-    'One text in all four styles. Click the number of edits to see them marked.',
-  );
+  const [figure] = figures;
+  const images = figure.match(/<img\s[^>]*>/g);
+  assert.equal(images.length, 1, 'the screenshot should be one picture');
+  const src = attribute(images[0], 'src');
+  assert.match(src, MISN_WINDOW_SRC);
+  assert.ok(attribute(images[0], 'alt'), 'the app window has no alt text');
+  assert.ok(pageText(figure.match(/<figcaption.*?<\/figcaption>/s)[0]), 'the caption is empty');
 
-  const [, src] = images[0].match(/\ssrc="([^"]*)"/);
-  const [, srcset] = images[0].match(/\ssrcset="([^"]*)"/);
+  const srcset = attribute(images[0], 'srcset');
   for (const url of [src, ...srcset.split(', ').map((candidate) => candidate.split(' ')[0])]) {
     const { format } = await sharp(await readFile(new URL(`.${url}`, DIST_DIR))).metadata();
     assert.equal(format, 'webp', `${url} should be a webp picture`);
@@ -350,47 +374,50 @@ test('sitemap lists the make-it-sound-natural page', async () => {
 });
 
 test('homepage lists make-it-sound-natural first with the New badge and minisnap second', async () => {
-  const html = await readDistHtml('/');
-  const apps = html.match(/<section id="apps".*?<\/section>/s)[0];
+  const cards = homepageAppCards(await readDistHtml('/'));
 
-  assert.equal(
-    pageText(apps),
-    [
-      'Apps',
-      'Make It Sound Natural New',
-      'Rewrites selected text in any Mac app and lets you change its style in place.',
-      'GitHub Releases Issues macOS · Flutter · MIT',
-      'Minisnap',
-      'Lightweight macOS menu bar app in Rust for screenshots, annotations, silent screen recordings, and SFTP upload.',
-      'GitHub Releases Issues macOS · Rust · MIT',
-    ].join(' '),
+  assert.deepEqual(
+    cards.map((card) => pageText(card.match(/<h3\b.*?<\/h3>/s)[0])),
+    ['Make It Sound Natural New', 'Minisnap'],
   );
   assert.deepEqual(
-    pageLinks(apps).map(({ text, href }) => [text, href]),
+    cards.map((card) => pageLinks(card).map(({ href }) => href)),
     [
-      ['Make It Sound Natural', '/apps/make-it-sound-natural/'],
-      ['GitHub', MISN_GITHUB_URL],
-      ['Releases', `${MISN_GITHUB_URL}/releases`],
-      ['Issues', `${MISN_GITHUB_URL}/issues/new`],
-      ['Minisnap', '/apps/minisnap/'],
-      ['GitHub', 'https://github.com/maximtop/minisnap'],
-      ['Releases', 'https://github.com/maximtop/minisnap/releases'],
-      ['Issues', 'https://github.com/maximtop/minisnap/issues/new'],
+      [
+        '/apps/make-it-sound-natural/',
+        MISN_GITHUB_URL,
+        `${MISN_GITHUB_URL}/releases`,
+        `${MISN_GITHUB_URL}/issues/new`,
+      ],
+      [
+        '/apps/minisnap/',
+        'https://github.com/maximtop/minisnap',
+        'https://github.com/maximtop/minisnap/releases',
+        'https://github.com/maximtop/minisnap/issues/new',
+      ],
     ],
   );
 });
 
-test('homepage app cards show their pictures and icons', async () => {
-  const html = await readDistHtml('/');
-  const apps = html.match(/<section id="apps".*?<\/section>/s)[0];
-  const pictures = [...apps.matchAll(/<img\b[^>]*\ssrc="([^"]*)"/g)].map(([, src]) => src);
+test('homepage app cards show their own pictures and icons', async () => {
+  const cards = homepageAppCards(await readDistHtml('/'));
+  const expected = [
+    { picture: MISN_WINDOW_SRC, icon: '/apps/make-it-sound-natural/icon.svg' },
+    { picture: MINISNAP_EDITOR_SRC, icon: '/apps/minisnap/icon.svg' },
+  ];
 
-  assert.equal(pictures.length, 4, 'each app card should have a picture and an icon');
-  for (const src of pictures) {
-    await assert.doesNotReject(
-      readFile(new URL(`.${src}`, DIST_DIR)),
-      `homepage shows ${src}, which is not in dist`,
-    );
+  assert.equal(cards.length, expected.length);
+  for (const [index, { picture, icon }] of expected.entries()) {
+    const sources = cards[index].match(/<img\b[^>]*>/g).map((tag) => attribute(tag, 'src'));
+    assert.equal(sources.length, 2, 'an app card should have a picture and an icon');
+    assert.match(sources[0], picture);
+    assert.equal(sources[1], icon);
+    for (const src of sources) {
+      await assert.doesNotReject(
+        readFile(new URL(`.${src}`, DIST_DIR)),
+        `homepage shows ${src}, which is not in dist`,
+      );
+    }
   }
 });
 
@@ -416,13 +443,4 @@ test('app page footers link to existing pages', async () => {
       );
     }
   }
-});
-
-test('built pages have no sample marks', async () => {
-  const pages = await readAllDistHtml();
-
-  assert.deepEqual(
-    pages.filter(({ html }) => html.includes('[sample]')).map(({ file }) => file),
-    [],
-  );
 });

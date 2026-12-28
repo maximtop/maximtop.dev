@@ -1,11 +1,12 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import AppFaqList from '../../../components/AppFaqList.astro';
+import AppFooter from '../../../components/AppFooter.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import SiteHeader from '../../../components/SiteHeader.astro';
 import { site } from '../../../data/site';
-import { makeItSoundNatural } from '../../../data/make-it-sound-natural';
 import { minisnap } from '../../../data/minisnap';
 import editorPreview from '../../../assets/apps/minisnap/editor-preview.png';
 
@@ -13,28 +14,31 @@ const title = 'Minisnap — Lightweight Rust macOS Screenshot App';
 const description =
   'Why I built Minisnap, a free open-source macOS menu bar screenshot and screen recording app written in Rust with annotations, trimming, and SFTP upload.';
 
-const softwareId = `${minisnap.pageUrl}#software`;
+const homeUrl = new URL('/', Astro.site).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(minisnap.ogImageUrl, Astro.site).href;
+const softwareId = `${pageUrl}#software`;
 const schema = [
   {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'Minisnap: a lightweight macOS screenshot app written in Rust',
     description,
-    url: minisnap.pageUrl,
-    mainEntityOfPage: minisnap.pageUrl,
+    url: pageUrl,
+    mainEntityOfPage: pageUrl,
     datePublished: minisnap.publishedDate,
     dateModified: minisnap.publishedDate,
     inLanguage: 'en',
-    image: `https://maximtop.dev${minisnap.ogImageUrl}`,
+    image: imageUrl,
     author: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
     publisher: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
     about: {
       '@id': softwareId,
@@ -46,8 +50,8 @@ const schema = [
     '@id': softwareId,
     name: minisnap.name,
     description,
-    url: minisnap.pageUrl,
-    image: `https://maximtop.dev${minisnap.ogImageUrl}`,
+    url: pageUrl,
+    image: imageUrl,
     applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'macOS',
     processorRequirements: 'Apple silicon',
@@ -67,7 +71,7 @@ const schema = [
     author: {
       '@type': 'Person',
       name: site.name,
-      url: 'https://maximtop.dev/',
+      url: homeUrl,
     },
     sameAs: [minisnap.githubUrl, minisnap.releasesUrl],
   },
@@ -79,19 +83,19 @@ const schema = [
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: 'https://maximtop.dev/',
+        item: homeUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Apps',
-        item: 'https://maximtop.dev/#apps',
+        item: `${homeUrl}#apps`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: minisnap.name,
-        item: minisnap.pageUrl,
+        item: pageUrl,
       },
     ],
   },
@@ -456,55 +460,11 @@ const schema = [
           </section>
 
           <h2>Frequently asked questions</h2>
-          <dl class="mt-6 space-y-4">
-            {
-              minisnap.faqs.map((item) => (
-                <div class="rounded-xl border border-line bg-card p-5">
-                  <dt class="font-medium text-ink">{item.question}</dt>
-                  <dd class="mt-2 text-sm leading-relaxed text-secondary">
-                    {item.answer}
-                  </dd>
-                </div>
-              ))
-            }
-          </dl>
+          <AppFaqList faqs={minisnap.faqs} />
         </ArticleBody>
       </article>
     </main>
 
-    <footer class="mt-16 border-t border-line pt-8 pb-12 sm:mt-20">
-      <nav aria-label="Footer" class="flex flex-wrap gap-x-5 gap-y-3 text-sm text-secondary">
-        <a href="/" class="hover:text-accent hover:underline">Home</a>
-        <a href={makeItSoundNatural.baseUrl} class="hover:text-accent hover:underline">
-          Make It Sound Natural
-        </a>
-        <a
-          href={minisnap.githubUrl}
-          target="_blank"
-          rel="noopener"
-          class="hover:text-accent hover:underline"
-        >
-          GitHub
-        </a>
-        <a
-          href={minisnap.releasesUrl}
-          target="_blank"
-          rel="noopener"
-          class="hover:text-accent hover:underline"
-        >
-          Releases
-        </a>
-        <a
-          href={minisnap.issuesUrl}
-          target="_blank"
-          rel="noopener"
-          class="hover:text-accent hover:underline"
-        >
-          Issues
-        </a>
-        <a href={`mailto:${site.email}`} class="hover:text-accent hover:underline">Email</a>
-      </nav>
-      <p class="mt-6 text-xs text-muted">© {new Date().getFullYear()} {site.name}</p>
-    </footer>
+    <AppFooter app={minisnap} />
   </div>
 </Layout>

@@ -49,7 +49,7 @@ const { original, styles } = Astro.props;
                   type="radio"
                   name="style"
                   id={`style-${index + 1}`}
-                  aria-label={style.name}
+                  aria-label={`${index + 1} ${style.name}`}
                   checked={index === 0}
                 />
                 <span aria-hidden="true">{index + 1}</span>
@@ -182,8 +182,6 @@ const { original, styles } = Astro.props;
     visibility: visible;
   }
 
-  /* A browser without :has() drops these two rules and keeps showing the first style.
-     Adding a selector without :has() to them would break that. */
   .live:has(input:checked:not(#style-1)) .v1 {
     visibility: hidden;
   }
@@ -192,6 +190,14 @@ const { original, styles } = Astro.props;
   .live:has(#style-3:checked) .v3,
   .live:has(#style-4:checked) .v4 {
     visibility: visible;
+  }
+
+  /* Without :has() a click changes nothing but the outline of the digit. */
+  @supports not selector(:has(a)) {
+    .bubble,
+    figcaption {
+      display: none;
+    }
   }
 
   .bubble {
