@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 const baseUrl = extensionStoreCatalog.splitForHackerNews.pagePath;
@@ -16,7 +17,7 @@ export const splitForHackerNews = {
   privacySourceUrl: 'https://github.com/maximtop/hn-split/blob/master/PRIVACY.md',
   iconUrl: '/extensions/split-for-hacker-news/icon.png',
   ogImageUrl: '/extensions/split-for-hacker-news/og.png',
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
   minimumChromeVersion: 140,
 } as const;
 

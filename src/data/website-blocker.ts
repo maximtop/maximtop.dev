@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 const baseUrl = extensionStoreCatalog.websiteBlocker.pagePath;
@@ -13,7 +14,7 @@ export const websiteBlocker = {
   issuesUrl: 'https://github.com/maximtop/website-blocker/issues/new',
   iconUrl: '/extensions/website-blocker/icon.png',
   ogImageUrl: '/extensions/website-blocker/og.png',
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
 } as const;
 
 export const websiteBlockerNav = [

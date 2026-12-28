@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 const baseUrl = extensionStoreCatalog.noMoreAgo.pagePath;
@@ -13,7 +14,7 @@ export const noMoreAgo = {
   issuesUrl: 'https://github.com/maximtop/no-more-ago/issues/new',
   iconUrl: '/extensions/no-more-ago/icon.png',
   ogImageUrl: '/extensions/no-more-ago/og.png',
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
 } as const;
 
 export const noMoreAgoNav = [

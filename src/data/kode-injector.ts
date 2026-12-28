@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 const baseUrl = extensionStoreCatalog.kodeInjector.pagePath;
@@ -14,7 +15,7 @@ export const kodeInjector = {
   releasesUrl: 'https://github.com/maximtop/kode-injector/releases',
   iconUrl: '/extensions/kode-injector/icon.png',
   ogImageUrl: '/extensions/kode-injector/og.png',
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
 } as const;
 
 export const kodeInjectorNav = [

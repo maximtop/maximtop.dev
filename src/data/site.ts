@@ -7,11 +7,9 @@ import noMoreAgoIcon from '../assets/extensions/no-more-ago/icon-trimmed.png';
 import splitForHackerNewsIcon from '../assets/extensions/split-for-hacker-news/icon-trimmed.png';
 import updateTrackerIcon from '../assets/extensions/update-tracker/icon-trimmed.png';
 import websiteBlockerIcon from '../assets/extensions/website-blocker/icon-trimmed.png';
+import { contactEmail as email, githubProfileUrl as githubUrl } from './contact';
 import { hideUpgradeButton } from './hide-upgrade-button';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
-
-const email = 'me@maximtop.dev';
-const githubUrl = 'https://github.com/maximtop';
 
 export const site = {
   name: 'Maxim Topciu',

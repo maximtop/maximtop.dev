@@ -2,6 +2,7 @@
 import HideUpgradeBeforeAfter from '../../../components/HideUpgradeBeforeAfter.astro';
 import HideUpgradeGoogleButton from '../../../components/HideUpgradeGoogleButton.astro';
 import HideUpgradeButtonShell from '../../../components/HideUpgradeButtonShell.astro';
+import ProductIntro from '../../../components/ProductIntro.astro';
 import ProductTitle from '../../../components/ProductTitle.astro';
 import QuestionSummary from '../../../components/QuestionSummary.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
@@ -134,9 +135,9 @@ const softwareApplicationSchema = {
             <ProductTitle>
               {hideUpgradeButton.fullName}
             </ProductTitle>
-            <p class="mt-7 max-w-2xl text-lg leading-relaxed text-secondary sm:text-xl">
+            <ProductIntro narrow>
               {hideUpgradeButton.summary}
-            </p>
+            </ProductIntro>
             <div class="mt-9 flex max-w-3xl flex-wrap items-center gap-4">
               <StoreLinkButton
                 store="chrome"
@@ -175,7 +176,7 @@ const softwareApplicationSchema = {
           </div>
 
           <img
-            src="/extensions/hide-upgrade-button/icon.svg"
+            src={hideUpgradeButton.iconUrl}
             width="128"
             height="128"
             alt=""

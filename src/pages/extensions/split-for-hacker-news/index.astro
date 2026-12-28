@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import ProductIntro from '../../../components/ProductIntro.astro';
 import ProductTitle from '../../../components/ProductTitle.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import SplitForHackerNewsShell from '../../../components/SplitForHackerNewsShell.astro';
@@ -107,11 +108,11 @@ const breadcrumbSchema = {
         <ProductTitle>
           Read articles with <span class="lg:whitespace-nowrap">Hacker News</span> comments beside them
         </ProductTitle>
-        <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+        <ProductIntro>
           Split for Hacker News finds the exact discussion behind the public
           article you are reading. Choose a thread, then keep the real Hacker
           News comments next to the article instead of switching back and forth.
-        </p>
+        </ProductIntro>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           <StoreLinkButton
             store="chrome"

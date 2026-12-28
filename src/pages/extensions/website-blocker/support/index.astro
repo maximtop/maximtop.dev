@@ -15,39 +15,12 @@ const checks = [
   'Check the browser’s extension details page for errors and confirm that Website Blocker: MT is enabled.',
   'In Firefox private windows, allow the extension in private windows before expecting it to run there.',
 ];
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  '@id': `${websiteBlocker.pageUrl}support/#breadcrumbs`,
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'maximtop.dev',
-      item: 'https://maximtop.dev/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: websiteBlocker.name,
-      item: websiteBlocker.pageUrl,
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Support',
-      item: `${websiteBlocker.pageUrl}support/`,
-    },
-  ],
-};
 ---
 
 <WebsiteBlockerShell
   title="Website Blocker: MT Support"
   description={description}
   current="support"
-  structuredData={breadcrumbSchema}
 >
   <article class="pt-16 sm:pt-24">
     <PageIntro eyebrow="Setup and troubleshooting" title="Website Blocker: MT Support">

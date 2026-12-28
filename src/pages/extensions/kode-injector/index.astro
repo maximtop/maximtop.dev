@@ -1,5 +1,6 @@
 ---
 import KodeInjectorShell from '../../../components/KodeInjectorShell.astro';
+import ProductIntro from '../../../components/ProductIntro.astro';
 import ProductTitle from '../../../components/ProductTitle.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
@@ -119,11 +120,11 @@ const softwareApplicationSchema = {
         <ProductTitle>
           Inject local JavaScript and CSS into any website
         </ProductTitle>
-        <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+        <ProductIntro>
           Connect local code files to the sites where you need them. Kode Injector
           applies your JavaScript and CSS automatically on every visit — no more
           pasting the same snippet into DevTools after each reload.
-        </p>
+        </ProductIntro>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           <StoreLinkButton
             store="chrome"

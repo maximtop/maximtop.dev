@@ -1,0 +1,18 @@
+---
+/* The introduction under the title of a product's overview page. */
+interface Props {
+  /** A shorter line, for an overview whose title column is narrow. */
+  narrow?: boolean;
+}
+
+const { narrow = false } = Astro.props;
+---
+
+<p
+  class:list={[
+    'mt-7 text-lg leading-relaxed text-secondary sm:text-xl',
+    narrow ? 'max-w-2xl' : 'max-w-3xl',
+  ]}
+>
+  <slot />
+</p>

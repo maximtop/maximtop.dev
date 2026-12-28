@@ -1,5 +1,6 @@
 ---
 import ExtensionsUpdateTrackerShell from '../../../components/ExtensionsUpdateTrackerShell.astro';
+import ProductIntro from '../../../components/ProductIntro.astro';
 import ProductTitle from '../../../components/ProductTitle.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
@@ -34,7 +35,7 @@ const schema = {
       <div>
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">Free, open-source browser extension</p>
         <ProductTitle>Know when your extensions change</ProductTitle>
-        <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">Browser extensions update silently. Extensions Update Tracker records the old version, new version, and detection time so you have a history to review.</p>
+        <ProductIntro>Browser extensions update silently. Extensions Update Tracker records the old version, new version, and detection time so you have a history to review.</ProductIntro>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           {([
             ['chrome', tracker.chromeStoreUrl, 'Add to Chrome'],

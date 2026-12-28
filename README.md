@@ -31,7 +31,7 @@ The site opens at `http://localhost:4321`.
 ├── src/
 │   ├── assets/      pictures that Astro resizes
 │   ├── components/  shared parts of pages
-│   ├── data/        texts, links and store listings of the products
+│   ├── data/        texts and links of the site, the products and the talks, store listings
 │   ├── layouts/     the HTML document around every page
 │   ├── lib/         code shared by the Worker and the pages
 │   ├── pages/       one file per page, the path is the address

@@ -64,6 +64,17 @@ function pageLinks(html) {
   }));
 }
 
+/** Whether an element has this id. A commented-out element does not count. */
+function hasId(html, id) {
+  return html.replace(/<!--.*?-->/gs, '').includes(` id="${id}"`);
+}
+
+function structuredDataOf(html) {
+  return [
+    ...html.matchAll(/<script\b[^>]*\stype="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
+  ].flatMap(([, json]) => JSON.parse(json));
+}
+
 function homepageAppCards(html) {
   return html.match(/<section id="apps".*?<\/section>/s)[0].match(/<article\b.*?<\/article>/gs);
 }
@@ -146,14 +157,23 @@ test('homepage and extension subpages do not include extradar button hooks', asy
 
 test('links to homepage sections lead to ids that exist there', async () => {
   const homeHtml = await readDistHtml('/');
-  const sectionLinks = (html) => [...html.matchAll(/ href="\/#([^"]+)"/g)].map(([, id]) => id);
+  const sectionLinks = (html) =>
+    pageLinks(html)
+      .filter(({ href }) => href.startsWith('/#'))
+      .map(({ href }) => href.slice(2));
 
   for (const { file, html } of await readAllDistHtml()) {
     for (const id of sectionLinks(html)) {
-      assert.ok(homeHtml.includes(` id="${id}"`), `${file} links to /#${id}, which the homepage lacks`);
+      assert.ok(hasId(homeHtml, id), `${file} links to /#${id}, which the homepage lacks`);
     }
   }
-  for (const pagePath of ['/', '/talks/', '/apps/make-it-sound-natural/', '/apps/minisnap/']) {
+  for (const pagePath of [
+    '/',
+    '/talks/',
+    '/apps/make-it-sound-natural/',
+    '/apps/minisnap/',
+    '/extensions/no-more-ago/',
+  ]) {
     assert.ok(
       sectionLinks(await readDistHtml(pagePath)).length > 0,
       `${pagePath} should link to homepage sections`,
@@ -177,11 +197,53 @@ test('blocks that scroll sideways take the keyboard focus and have a name', asyn
       assert.match(tag, / role="(group|region)"/, `${file}: ${tag} has no role`);
       const labelId = tag.match(/aria-labelledby="([^"]+)"/)?.[1];
       assert.ok(
-        labelId ? html.includes(`id="${labelId}"`) : /aria-label="[^"]+"/.test(tag),
+        labelId ? hasId(html, labelId) : /aria-label="[^"]+"/.test(tag),
         `${file}: ${tag} has no name`,
       );
     }
   }
+});
+
+test('how it works, privacy and support pages of the extensions describe themselves as a web page', async () => {
+  const pages = (await readAllDistHtml()).filter(({ file }) =>
+    /^extensions\/[^/]+\/(how-it-works|privacy|support)\/index\.html$/.test(file),
+  );
+  assert.ok(pages.length > 0, 'no how it works, privacy or support pages were built');
+
+  for (const { file, html } of pages) {
+    const pageUrl = html.match(/<link rel="canonical" href="([^"]+)">/)?.[1];
+    assert.ok(pageUrl, `${file} has no canonical link`);
+    const structuredData = structuredDataOf(html);
+    const webPage = structuredData.find((item) => item['@type'] === 'WebPage');
+    assert.equal(webPage?.url, pageUrl, `${file} has no WebPage with its own address`);
+    const breadcrumbs = structuredData.find((item) => item['@type'] === 'BreadcrumbList');
+    assert.equal(
+      breadcrumbs?.itemListElement.at(-1).item,
+      pageUrl,
+      `${file} has no breadcrumbs that end on the page itself`,
+    );
+  }
+});
+
+test('talk cards name the language of the talk', async () => {
+  for (const pagePath of ['/', '/talks/']) {
+    const cards = (await readDistHtml(pagePath)).match(/<article\b.*?<\/article>/gs) ?? [];
+    const talkCards = cards.filter((card) => card.includes('href="/talks/'));
+    assert.ok(talkCards.length > 0, `${pagePath} has no talk cards`);
+    for (const card of talkCards) {
+      assert.match(pageText(card), / · English\b/, `a talk card on ${pagePath} does not name the language`);
+    }
+  }
+});
+
+test('the site menu marks the talks page as the current one there', async () => {
+  const menu = (await readDistHtml('/talks/')).match(/<nav aria-label="Sections".*?<\/nav>/s)?.[0];
+  assert.ok(menu, '/talks/ has no site menu');
+  const current = pageLinks(menu).filter(({ link }) => /\saria-current="page"/.test(link));
+  assert.deepEqual(
+    current.map(({ href }) => href),
+    ['/talks/'],
+  );
 });
 
 test('make-it-sound-natural page has its own title, description, canonical, robots and sharing tags', async () => {
@@ -234,9 +296,7 @@ test('make-it-sound-natural page has one H1 and skips no heading level', async (
 
 test('make-it-sound-natural structured data describes a free Mac app and its breadcrumbs', async () => {
   const html = await readDistHtml('/apps/make-it-sound-natural/');
-  const structuredData = [
-    ...html.matchAll(/<script\b[^>]*\stype="application\/ld\+json"[^>]*>(.*?)<\/script>/gs),
-  ].flatMap(([, json]) => JSON.parse(json));
+  const structuredData = structuredDataOf(html);
 
   // An exact match, so a rating, a review, a version number or FAQ markup also fails here.
   assert.deepEqual(structuredData, [

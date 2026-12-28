@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import NoMoreAgoShell from '../../../components/NoMoreAgoShell.astro';
+import ProductIntro from '../../../components/ProductIntro.astro';
 import ProductTitle from '../../../components/ProductTitle.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
@@ -79,11 +80,11 @@ const softwareApplicationSchema = {
         <ProductTitle>
           Turn relative timestamps into exact dates
         </ProductTitle>
-        <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+        <ProductIntro>
           No More Ago replaces supported labels such as “3 months ago” with an exact,
           localized date when the page exposes a trustworthy timestamp. Absolute,
           unknown, and unsupported labels stay unchanged.
-        </p>
+        </ProductIntro>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           <StoreLinkButton
             store="chrome"

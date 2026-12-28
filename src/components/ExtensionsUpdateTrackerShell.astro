@@ -13,7 +13,6 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { title, description, current, structuredData } = Astro.props;
 const product = {
   ...extensionsUpdateTracker,
   ogImageAlt: 'Extensions Update Tracker — know what changed and when',
@@ -22,13 +21,6 @@ const product = {
 };
 ---
 
-<ExtensionShell
-  title={title}
-  description={description}
-  current={current}
-  product={product}
-  nav={extensionsUpdateTrackerNav}
-  structuredData={structuredData}
->
+<ExtensionShell {...Astro.props} product={product} nav={extensionsUpdateTrackerNav}>
   <slot />
 </ExtensionShell>

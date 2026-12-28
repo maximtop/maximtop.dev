@@ -33,11 +33,12 @@ The tokens live in `src/styles/global.css`.
 
 - Display: Fraunces Variable (self-hosted), used for the name and headings. Page titles use `'WONK' 1, 'SOFT' 40`. Headings, questions and captions balance their lines, running text avoids single last words.
 - Body: system sans stack. Sizes:
-  - 18px: the introductions in `PageIntro` and on the product overviews, where they grow to 20px from 640px up;
+  - 18px: the introductions in `PageIntro` and in `ProductIntro` on the product overviews, where they grow to 20px from 640px up;
   - 17px: the bio on the homepage;
   - 16px: running text;
-  - 15px (`text-md`): the cards and menu of the homepage and talks;
+  - 15px (`text-md`): the cards of the homepage and talks, and the menu in `SiteHeader`, which the homepage, talk, app and 404 pages share;
   - 14px: product cards and menus, card footers and captions;
+  - 13px: the wordmark in `SiteHeader`, the site link in the product headers and the badges on the homepage;
   - 12px: eyebrows, the notes and copyright line in the footers of inner pages, and captions in `Screenshot` below 640px.
 
 ## Width and columns
@@ -61,6 +62,6 @@ The tokens live in `src/styles/global.css`.
 - Talks, app pages and 404 use `SiteHeader`; pages of an extension keep that product's own header, menu and footer.
 - `SiteShell` is the frame of talks and app pages: `SiteHeader`, the content and a footer whose links `TalksShell` and `AppShell` pass in.
 - `ExtensionShell` is the frame of every extension page. Each product has a thin wrapper around it or passes its own data.
-- `PageIntro` opens a text page: title on the left, introduction on the right, like the hero. `ProductTitle` is the large title of a product overview.
+- `PageIntro` opens a text page: title on the left, introduction on the right, like the hero. `ProductTitle` is the large title of a product overview, `ProductIntro` the introduction under it.
 - `NumberedChecks` lists what to check first on a support page. `QuestionSummary` is the question row of every `details` with an answer.
 - `ArticleBody` sets the text of talks and app pages, `Screenshot` a framed picture with its caption, `FaqList` the questions of an FAQ page. `AppFaqList` lists the questions at the end of an app page.
