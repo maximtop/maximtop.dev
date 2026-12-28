@@ -3,8 +3,7 @@
 import type { ComponentProps } from 'astro/types';
 import type Layout from '../layouts/Layout.astro';
 import SiteShell from './SiteShell.astro';
-import { makeItSoundNatural } from '../data/make-it-sound-natural';
-import { minisnap } from '../data/minisnap';
+import { apps } from '../data/apps';
 
 type Props = ComponentProps<typeof Layout> & {
   app: {
@@ -17,7 +16,7 @@ type Props = ComponentProps<typeof Layout> & {
 
 const { app, ...layoutProps } = Astro.props;
 const footerLinks = [
-  ...[makeItSoundNatural, minisnap]
+  ...apps
     .filter(({ baseUrl }) => baseUrl !== app.baseUrl)
     .map(({ name, baseUrl }) => ({ name, url: baseUrl })),
   { name: 'GitHub', url: app.githubUrl },

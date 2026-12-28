@@ -6,28 +6,38 @@ import SiteHeader from '../components/SiteHeader.astro';
 import TalkCard from '../components/TalkCard.astro';
 import { site } from '../data/site';
 import { talks } from '../data/talks';
+import { apps } from '../data/apps';
 import { makeItSoundNatural } from '../data/make-it-sound-natural';
 import { minisnap } from '../data/minisnap';
 import makeItSoundNaturalWindow from '../assets/apps/make-it-sound-natural/window.png';
 import editorPreview from '../assets/apps/minisnap/editor-preview.png';
 
-const apps = [
-  {
-    ...makeItSoundNatural,
+/** What only the homepage card of an app shows. */
+const appCardDetails: Record<
+  string,
+  { badge?: string; picture: ImageMetadata; pictureAlt: string; pictureClass: string }
+> = {
+  [makeItSoundNatural.baseUrl]: {
     badge: 'New',
     picture: makeItSoundNaturalWindow,
     pictureAlt: makeItSoundNatural.pictures.window.alt,
     // Whole on white, like the window itself: a crop would cut its buttons in half.
     pictureClass: 'bg-white object-contain',
   },
-  {
-    ...minisnap,
+  [minisnap.baseUrl]: {
     picture: editorPreview,
     pictureAlt:
       'Minisnap’s annotation editor: a trail map with a red arrow and the note “Meet here”',
     pictureClass: 'object-cover object-top',
   },
-];
+};
+const appCards = apps.map((app) => {
+  const details = appCardDetails[app.baseUrl];
+  if (!details) {
+    throw new Error(`The homepage has no picture for ${app.name}`);
+  }
+  return { ...app, ...details };
+});
 
 const sectionTitle = 'font-display text-[2rem] leading-[1.2] font-medium';
 const badge =
@@ -167,7 +177,7 @@ const badge =
         <h2 id="apps-title" class={`mb-6 ${sectionTitle}`}>Apps</h2>
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           {
-            apps.map((app) => (
+            appCards.map((app) => (
               <article class="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-card transition-colors hover:border-accent">
                 <Image
                   src={app.picture}
@@ -186,7 +196,7 @@ const badge =
                       >
                         {app.name}
                       </a>
-                      {'badge' in app && <>{' '}<span class={badge}>{app.badge}</span></>}
+                      {app.badge && <>{' '}<span class={badge}>{app.badge}</span></>}
                     </h3>
                   </div>
                   <p class="mt-2.5 mb-4.5 text-md text-secondary">
