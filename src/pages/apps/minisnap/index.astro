@@ -12,6 +12,22 @@ const title = 'Minisnap — Lightweight Rust macOS Screenshot App';
 const description =
   'Why I built Minisnap, a free open-source macOS menu bar screenshot and screen recording app written in Rust with annotations, trimming, and SFTP upload.';
 
+/** What both players of the recording share. */
+const recordingPlayer = {
+  muted: true,
+  loop: true,
+  playsinline: true,
+  controls: true,
+  poster: '/apps/minisnap/recording-trim-poster.webp',
+  width: 704,
+  height: 528,
+  'aria-labelledby': 'recording-caption',
+};
+const recordingSources = [
+  { src: '/apps/minisnap/recording-trim.webm', type: 'video/webm' },
+  { src: '/apps/minisnap/recording-trim.mp4', type: 'video/mp4' },
+];
+
 const homeUrl = new URL('/', Astro.site).href;
 const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(minisnap.ogImageUrl, Astro.site).href;
@@ -319,39 +335,30 @@ const schema = [
       </p>
 
       <figure class="my-8 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
-        {/* Autoplay cannot depend on a media query, so there are two players.
-            When the visitor asks for less motion, the first one is hidden and
-            has no source to play, and the second one waits for a click. */}
+        {/* Autoplay cannot depend on a media query, so there are two players, and CSS
+            shows the second one when the visitor asks for less motion. That one waits
+            for a click. The first one picks its source when the page loads:
+            - with less motion asked for by then, it gets none, and needs a reload to
+              play after the setting is turned off;
+            - with less motion asked for later, it is hidden but keeps its source. */}
         <video
+          {...recordingPlayer}
           autoplay
-          muted
-          loop
-          playsinline
-          controls
           preload="metadata"
-          poster="/apps/minisnap/recording-trim-poster.webp"
-          width="704"
-          height="528"
-          aria-labelledby="recording-caption"
           class="h-auto w-full rounded-lg motion-reduce:hidden"
         >
-          <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.webm" type="video/webm" />
-          <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
+          {
+            recordingSources.map((source) => (
+              <source {...source} media="(prefers-reduced-motion: no-preference)" />
+            ))
+          }
         </video>
         <video
-          muted
-          loop
-          playsinline
-          controls
+          {...recordingPlayer}
           preload="none"
-          poster="/apps/minisnap/recording-trim-poster.webp"
-          width="704"
-          height="528"
-          aria-labelledby="recording-caption"
           class="hidden h-auto w-full rounded-lg motion-reduce:block"
         >
-          <source src="/apps/minisnap/recording-trim.webm" type="video/webm" />
-          <source src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
+          {recordingSources.map((source) => <source {...source} />)}
         </video>
         <figcaption id="recording-caption" class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
           Trimming a screen recording with start and end timeline handles before exporting to

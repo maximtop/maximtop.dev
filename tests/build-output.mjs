@@ -64,9 +64,21 @@ function pageLinks(html) {
   }));
 }
 
-/** Whether an element has this id. A commented-out element does not count. */
-function hasId(html, id) {
-  return html.replace(/<!--.*?-->/gs, '').includes(` id="${id}"`);
+function withoutComments(html) {
+  return html.replace(/<!--.*?-->/gs, '');
+}
+
+/** The opening tags of all elements with this id. */
+function tagsWithId(html, id) {
+  return [...withoutComments(html).matchAll(/<[a-z][^>]*>/gi)]
+    .map(([tag]) => tag)
+    .filter((tag) => attribute(tag, 'id') === id);
+}
+
+/** The text of the first element with this id, or an empty string if there is none. */
+function textOfId(html, id) {
+  const element = new RegExp(`<([a-z][a-z0-9]*)\\b[^>]*\\sid="${escapeRegExp(id)}"[^>]*>(.*?)</\\1>`, 'is');
+  return pageText(withoutComments(html).match(element)?.[2] ?? '');
 }
 
 function structuredDataOf(html) {
@@ -164,7 +176,7 @@ test('links to homepage sections lead to ids that exist there', async () => {
 
   for (const { file, html } of await readAllDistHtml()) {
     for (const id of sectionLinks(html)) {
-      assert.ok(hasId(homeHtml, id), `${file} links to /#${id}, which the homepage lacks`);
+      assert.ok(tagsWithId(homeHtml, id).length > 0, `${file} links to /#${id}, which the homepage lacks`);
     }
   }
   for (const pagePath of [
@@ -183,9 +195,13 @@ test('links to homepage sections lead to ids that exist there', async () => {
 
 test('every page starts with a skip link that leads to its main content', async () => {
   for (const { file, html } of await readAllDistHtml()) {
-    const id = html.match(/<body[^>]*>\s*<a href="#([^"]+)"/)?.[1];
+    const link = html.match(/<body[^>]*>\s*(<a\b[^>]*>)/)?.[1];
+    const id = link && attribute(link, 'href')?.match(/^#(.+)$/)?.[1];
     assert.ok(id, `${file} should start with a skip link`);
-    assert.match(html, new RegExp(`<main[^>]* id="${id}"`), `${file} has no <main id="${id}">`);
+    const targets = tagsWithId(html, id);
+    // The browser goes to the first element with the id, whatever it is.
+    assert.equal(targets.length, 1, `${file} should have the id "${id}" once`);
+    assert.match(targets[0], /^<main\b/, `${file} has no <main id="${id}">`);
   }
 });
 
@@ -195,11 +211,9 @@ test('blocks that scroll sideways take the keyboard focus and have a name', asyn
       assert.match(tag, / tabindex="0"/, `${file}: ${tag} cannot take the focus`);
       // On an element without such a role the name does not count.
       assert.match(tag, / role="(group|region)"/, `${file}: ${tag} has no role`);
-      const labelId = tag.match(/aria-labelledby="([^"]+)"/)?.[1];
-      assert.ok(
-        labelId ? hasId(html, labelId) : /aria-label="[^"]+"/.test(tag),
-        `${file}: ${tag} has no name`,
-      );
+      const labelId = attribute(tag, 'aria-labelledby');
+      const name = labelId ? textOfId(html, labelId) : attribute(tag, 'aria-label')?.trim();
+      assert.ok(name, `${file}: ${tag} has no name`);
     }
   }
 });
