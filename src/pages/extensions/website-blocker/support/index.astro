@@ -1,4 +1,5 @@
 ---
+import NumberedChecks from '../../../../components/NumberedChecks.astro';
 import PageIntro from '../../../../components/PageIntro.astro';
 import WebsiteBlockerShell from '../../../../components/WebsiteBlockerShell.astro';
 import { websiteBlocker } from '../../../../data/website-blocker';
@@ -14,39 +15,12 @@ const checks = [
   'Check the browser’s extension details page for errors and confirm that Website Blocker: MT is enabled.',
   'In Firefox private windows, allow the extension in private windows before expecting it to run there.',
 ];
-
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  '@id': `${websiteBlocker.pageUrl}support/#breadcrumbs`,
-  itemListElement: [
-    {
-      '@type': 'ListItem',
-      position: 1,
-      name: 'maximtop.dev',
-      item: 'https://maximtop.dev/',
-    },
-    {
-      '@type': 'ListItem',
-      position: 2,
-      name: websiteBlocker.name,
-      item: websiteBlocker.pageUrl,
-    },
-    {
-      '@type': 'ListItem',
-      position: 3,
-      name: 'Support',
-      item: `${websiteBlocker.pageUrl}support/`,
-    },
-  ],
-};
 ---
 
 <WebsiteBlockerShell
   title="Website Blocker: MT Support"
   description={description}
   current="support"
-  structuredData={breadcrumbSchema}
 >
   <article class="pt-16 sm:pt-24">
     <PageIntro eyebrow="Setup and troubleshooting" title="Website Blocker: MT Support">
@@ -56,14 +30,7 @@ const breadcrumbSchema = {
     <section class="py-16 sm:py-20" aria-labelledby="checks-title">
       <p class="mb-3 text-xs font-medium tracking-[0.18em] text-accent uppercase">Quick diagnosis</p>
       <h2 id="checks-title" class="font-display text-3xl font-medium sm:text-4xl">Check these six things first</h2>
-      <ol class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {checks.map((check, index) => (
-          <li class="flex gap-4 rounded-xl border border-line bg-card p-5">
-            <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-xs font-semibold text-accent">{index + 1}</span>
-            <p class="pt-1 text-sm leading-relaxed text-secondary">{check}</p>
-          </li>
-        ))}
-      </ol>
+      <NumberedChecks checks={checks} />
     </section>
 
     <section class="border-y border-line py-16 sm:py-20" aria-labelledby="behavior-title">

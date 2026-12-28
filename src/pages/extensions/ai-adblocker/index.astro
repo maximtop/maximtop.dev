@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import ExtensionShell from '../../../components/ExtensionShell.astro';
+import ProductIntro from '../../../components/ProductIntro.astro';
+import ProductTitle from '../../../components/ProductTitle.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
 import { aiAdBlocker, aiAdBlockerNav } from '../../../data/ai-adblocker';
 import demo from '../../../assets/extensions/ai-adblocker/vision-rule-demo.png';
@@ -104,12 +106,12 @@ const schema = [
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
           Experimental, open-source Chrome extension
         </p>
-        <h1 id="page-title" class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl">
+        <ProductTitle>
           Blur page content by what it means
-        </h1>
-        <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+        </ProductTitle>
+        <ProductIntro>
           AI AdBlocker combines CSS selectors with semantic, prompt, and vision checks. You decide what a rule should recognize; matching elements are blurred on the page.
-        </p>
+        </ProductIntro>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           <StoreLinkButton store="chrome" href={aiAdBlocker.storeUrl} label="Add to Chrome" variant="primary" />
           <a href={aiAdBlocker.githubUrl} target="_blank" rel="noopener" class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent">
@@ -149,7 +151,7 @@ const schema = [
         </ol>
       </div>
       <figure class="overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-5">
-        <Image src={demo} alt="A test page used to check whether an AI AdBlocker vision rule recognizes an advertisement-like panel" widths={[440, 880]} sizes="(max-width: 1024px) calc(100vw - 3rem), 440px" class="mx-auto h-auto w-full max-w-md rounded-lg" />
+        <Image src={demo} alt="A test page used to check whether an AI AdBlocker vision rule recognizes an advertisement-like panel" class="mx-auto h-auto w-full max-w-md rounded-lg" />
         <figcaption class="px-2 pt-4 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
           Store listing example: a deliberately obvious panel used to test a visual rule.
         </figcaption>

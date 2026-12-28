@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import ProductIntro from '../../../components/ProductIntro.astro';
+import ProductTitle from '../../../components/ProductTitle.astro';
 import Screenshot from '../../../components/Screenshot.astro';
 import SplitForHackerNewsShell from '../../../components/SplitForHackerNewsShell.astro';
 import StoreLinkButton from '../../../components/StoreLinkButton.astro';
@@ -103,17 +105,14 @@ const breadcrumbSchema = {
         <p class="mb-5 text-xs font-medium tracking-[0.18em] text-accent uppercase">
           Free, open-source browser extension
         </p>
-        <h1
-          id="page-title"
-          class="font-display text-5xl leading-[1.04] font-medium [font-variation-settings:'WONK'_1,'SOFT'_40] sm:text-6xl lg:text-7xl"
-        >
+        <ProductTitle>
           Read articles with <span class="lg:whitespace-nowrap">Hacker News</span> comments beside them
-        </h1>
-        <p class="mt-7 max-w-3xl text-lg leading-relaxed text-secondary sm:text-xl">
+        </ProductTitle>
+        <ProductIntro>
           Split for Hacker News finds the exact discussion behind the public
           article you are reading. Choose a thread, then keep the real Hacker
           News comments next to the article instead of switching back and forth.
-        </p>
+        </ProductIntro>
         <div class="mt-9 flex flex-wrap items-center gap-4">
           <StoreLinkButton
             store="chrome"

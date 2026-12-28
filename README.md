@@ -1,42 +1,44 @@
-# Astro Starter Kit: Minimal
+# maximtop.dev
+
+The source of [maximtop.dev](https://maximtop.dev), the personal site of Maxim
+Topciu: pages about browser extensions, Mac apps and conference talks. It is a
+static [Astro](https://astro.build) site, served by a Cloudflare Worker that
+adds the current store versions to the extension pages.
+
+## Get started
+
+You need Node.js 22.12 or later.
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The site opens at `http://localhost:4321`.
 
-## 🚀 Project Structure
+| Command           | Action                                                     |
+| :---------------- | :--------------------------------------------------------- |
+| `npm run dev`     | Starts the local dev server                                |
+| `npm test`        | Runs the unit tests                                        |
+| `npm run build`   | Runs the tests, builds `./dist/` and checks the built HTML |
+| `npm run preview` | Serves the built site locally                              |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
+├── public/          files served as they are: icons, sharing pictures, videos
+├── scripts/         generators of the sharing pictures and the Extradar types
 ├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+│   ├── assets/      pictures that Astro resizes
+│   ├── components/  shared parts of pages
+│   ├── data/        texts and links of the site, the products and the talks, store listings
+│   ├── layouts/     the HTML document around every page
+│   ├── lib/         code shared by the Worker and the pages
+│   ├── pages/       one file per page, the path is the address
+│   ├── styles/      colour tokens and layout utilities
+│   └── worker.mjs   the Cloudflare Worker
+└── tests/           unit tests and checks of the built HTML
 ```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
 
 ## Extension store versions
 
@@ -74,6 +76,8 @@ check the generated HTML. Astro alone serves the static pages without badges.
    Retire anonymous access in a separate approved Extradar release only after
    both authorization and rendering checks pass. Recheck the pages afterward.
 
-## 👀 Want to learn more?
+## Documentation
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [DESIGN.md](DESIGN.md): the palette, type sizes, page width and shared
+  components. Read it before you change a page.
+- [AGENTS.md](AGENTS.md): the rules for development and deployment.

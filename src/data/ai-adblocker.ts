@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 import icon from '../assets/extensions/ai-adblocker/icon.png';
 import ogImage from '../assets/extensions/ai-adblocker/og.png';
@@ -15,7 +16,7 @@ export const aiAdBlocker = {
   ogImageUrl: ogImage.src,
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
 } as const;
 
 export const aiAdBlockerNav = [

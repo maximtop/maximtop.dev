@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 const baseUrl = extensionStoreCatalog.extensionsUpdateTracker.pagePath;
@@ -13,7 +14,7 @@ export const extensionsUpdateTracker = {
   issuesUrl: 'https://github.com/maximtop/extensions-update-tracker/issues',
   iconUrl: '/extensions/update-tracker/icon.png',
   ogImageUrl: '/extensions/update-tracker/og.png',
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
 } as const;
 
 export const extensionsUpdateTrackerNav = [

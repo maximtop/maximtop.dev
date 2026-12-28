@@ -27,7 +27,7 @@ const { talk } = Astro.props;
   </h3>
   <p class="mt-3.5 mb-6 text-md text-secondary">{talk.description}</p>
   <div class="mt-auto flex flex-wrap justify-between gap-x-3 gap-y-1 border-t border-line pt-3.5 text-sm text-muted">
-    <span>{talk.location}</span>
+    <span>{talk.location} · English</span>
     {
       talk.recordingUrl && (
         <a

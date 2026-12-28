@@ -1,11 +1,9 @@
 ---
-import Layout from '../../../layouts/Layout.astro';
 import AppFaqList from '../../../components/AppFaqList.astro';
-import AppFooter from '../../../components/AppFooter.astro';
+import AppShell from '../../../components/AppShell.astro';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import PageIntro from '../../../components/PageIntro.astro';
 import Screenshot from '../../../components/Screenshot.astro';
-import SiteHeader from '../../../components/SiteHeader.astro';
 import { site } from '../../../data/site';
 import { minisnap } from '../../../data/minisnap';
 import editorPreview from '../../../assets/apps/minisnap/editor-preview.png';
@@ -102,7 +100,8 @@ const schema = [
 ];
 ---
 
-<Layout
+<AppShell
+  app={minisnap}
   title={title}
   description={description}
   ogImage={minisnap.ogImageUrl}
@@ -114,357 +113,349 @@ const schema = [
   articleModifiedTime={minisnap.publishedDate}
   structuredData={schema}
 >
-  <div class="page-frame">
-    <SiteHeader />
+  <nav aria-label="Breadcrumb" class="mb-10 text-sm text-muted">
+    <a href="/" class="hover:text-accent hover:underline">Home</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <a href="/#apps" class="hover:text-accent hover:underline">Apps</a>
+    <span aria-hidden="true" class="px-2">/</span>
+    <span aria-current="page" class="text-secondary">Minisnap</span>
+  </nav>
 
-    <main id="main-content" class="pt-6 sm:pt-10">
-      <nav aria-label="Breadcrumb" class="mb-10 text-sm text-muted">
-        <a href="/" class="hover:text-accent hover:underline">Home</a>
-        <span aria-hidden="true" class="px-2">/</span>
-        <a href="/#apps" class="hover:text-accent hover:underline">Apps</a>
-        <span aria-hidden="true" class="px-2">/</span>
-        <span aria-current="page" class="text-secondary">Minisnap</span>
-      </nav>
-
-      <article>
-        <PageIntro
-          iconUrl={minisnap.iconUrl}
-          eyebrow="macOS menu bar app · open source"
-          title={'Minisnap: a\u00a0lightweight macOS screenshot app written in Rust'}
+  <article>
+    <PageIntro
+      iconUrl={minisnap.iconUrl}
+      eyebrow="macOS menu bar app · open source"
+      title={'Minisnap: a\u00a0lightweight macOS screenshot app written in Rust'}
+    >
+      <p class="text-sm leading-relaxed text-muted">
+        <time datetime={minisnap.publishedDate}>{minisnap.publishedLabel}</time> · {site.name} ·{' '}
+        <a
+          href={minisnap.licenseUrl}
+          target="_blank"
+          rel="noopener"
+          class="underline decoration-transparent underline-offset-4 hover:text-accent hover:decoration-accent/40"
         >
-          <p class="text-sm leading-relaxed text-muted">
-            <time datetime={minisnap.publishedDate}>{minisnap.publishedLabel}</time> · {site.name} ·{' '}
-            <a
-              href={minisnap.licenseUrl}
-              target="_blank"
-              rel="noopener"
-              class="underline decoration-transparent underline-offset-4 hover:text-accent hover:decoration-accent/40"
-            >
-              MIT License
-            </a>{' '}
-            · Apple silicon
-          </p>
+          MIT License
+        </a>{' '}
+        · Apple silicon
+      </p>
 
-          <p class="mt-5">
-            I built Minisnap for my own daily macOS workflow: fast screen capture, clear
-            annotations, silent screen recording with trimming, and optional SFTP sharing.
-            It has no accounts, no Electron, and no features I never asked for.
-          </p>
+      <p class="mt-5">
+        I built Minisnap for my own daily macOS workflow: fast screen capture, clear
+        annotations, silent screen recording with trimming, and optional SFTP sharing.
+        It has no accounts, no Electron, and no features I never asked for.
+      </p>
 
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a
-              href={minisnap.releasesUrl}
-              target="_blank"
-              rel="noopener"
-              class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
-            >
-              Download nightly build <span aria-hidden="true" class="ml-2">↗</span>
-            </a>
-            <a
-              href={minisnap.githubUrl}
-              target="_blank"
-              rel="noopener"
-              class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-            >
-              View on GitHub <span aria-hidden="true" class="ml-2">↗</span>
-            </a>
-            <a
-              href={minisnap.issuesUrl}
-              target="_blank"
-              rel="noopener"
-              class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-            >
-              Suggest a feature <span aria-hidden="true" class="ml-2">↗</span>
-            </a>
-          </div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href={minisnap.releasesUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex min-h-12 items-center justify-center rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white transition-[background-color,transform] hover:-translate-y-0.5 hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
+        >
+          Download nightly build <span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+        <a
+          href={minisnap.githubUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+        >
+          View on GitHub <span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+        <a
+          href={minisnap.issuesUrl}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex min-h-12 items-center justify-center rounded-lg border border-line bg-card px-5 py-3 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+        >
+          Suggest a feature <span aria-hidden="true" class="ml-2">↗</span>
+        </a>
+      </div>
 
-          <ul
-            class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"
-            aria-label="Application highlights"
-          >
-            <li>✓ Pure Rust (no Electron)</li>
-            <li>✓ Menu bar app</li>
-            <li>✓ Works 100% locally</li>
-            <li>✓ Optional SFTP upload</li>
-            <li>✓ MIT license</li>
-          </ul>
-        </PageIntro>
+      <ul
+        class="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted"
+        aria-label="Application highlights"
+      >
+        <li>✓ Pure Rust (no Electron)</li>
+        <li>✓ Menu bar app</li>
+        <li>✓ Works 100% locally</li>
+        <li>✓ Optional SFTP upload</li>
+        <li>✓ MIT license</li>
+      </ul>
+    </PageIntro>
 
-        <Screenshot
-          src={editorPreview}
-          alt="Minisnap screenshot editor on macOS showing a trail map annotated with a red callout label and arrow"
-          caption="The Minisnap annotation editor with vector markup tools, color swatches, zoom controls, and SFTP upload."
-          priority
-          class="mt-10 lg:mt-14"
-        />
+    <Screenshot
+      src={editorPreview}
+      alt="Minisnap screenshot editor on macOS showing a trail map annotated with a red callout label and arrow"
+      caption="The Minisnap annotation editor with vector markup tools, color swatches, zoom controls, and SFTP upload."
+      priority
+      class="mt-10 lg:mt-14"
+    />
 
-        <ArticleBody>
-          <h2>Why I built a macOS screenshot app for myself</h2>
-          <p>
-            While building browser extensions and reviewing bug reports, I take dozens of
-            screenshots and short screen clips every day. I usually want one of three things:
-            point at a UI detail with an arrow, blur a token before pasting into GitHub, or trim
-            a five-second clip and copy a link.
-          </p>
-          <p>
-            Many macOS screenshot tools try to do everything. Some bundle cloud drives, team
-            accounts, or subscription paywalls. Others feel sluggish because they embed a full
-            browser runtime just to draw a box.
-          </p>
-          <p>
-            So I built{' '}
-            <a href={minisnap.githubUrl} target="_blank" rel="noopener">Minisnap</a>{' '}
-            for myself. It includes only the capture, markup, trimming, and SFTP upload steps I
-            actually use. I released the code under the{' '}
-            <a href={minisnap.licenseUrl} target="_blank" rel="noopener">MIT license</a>{' '}
-            so anyone who wants the same focused workflow can install it or read the source.
-          </p>
+    <ArticleBody>
+      <h2>Why I built a macOS screenshot app for myself</h2>
+      <p>
+        While building browser extensions and reviewing bug reports, I take dozens of
+        screenshots and short screen clips every day. I usually want one of three things:
+        point at a UI detail with an arrow, blur a token before pasting into GitHub, or trim
+        a five-second clip and copy a link.
+      </p>
+      <p>
+        Many macOS screenshot tools try to do everything. Some bundle cloud drives, team
+        accounts, or subscription paywalls. Others feel sluggish because they embed a full
+        browser runtime just to draw a box.
+      </p>
+      <p>
+        So I built{' '}
+        <a href={minisnap.githubUrl} target="_blank" rel="noopener">Minisnap</a>{' '}
+        for myself. It includes only the capture, markup, trimming, and SFTP upload steps I
+        actually use. I released the code under the{' '}
+        <a href={minisnap.licenseUrl} target="_blank" rel="noopener">MIT license</a>{' '}
+        so anyone who wants the same focused workflow can install it or read the source.
+      </p>
 
-          <h2>Built as a native Rust menu bar app</h2>
-          <p>
-            Minisnap runs as a macOS menu bar accessory (<code>LSUIElement</code>) written in
-            Rust with <code>egui</code> and <code>wgpu</code>. There is no Electron and no
-            WebView. When no editor or recording window is open, the app sits quietly in your
-            menu bar and uses virtually zero CPU.
-          </p>
-          <p>
-            The Dock icon appears only while a window is open. You can keep several captures open
-            and switch between them with <code>⌘Tab</code>, then close them and leave your Dock
-            clean.
-          </p>
+      <h2>Built as a native Rust menu bar app</h2>
+      <p>
+        Minisnap runs as a macOS menu bar accessory (<code>LSUIElement</code>) written in
+        Rust with <code>egui</code> and <code>wgpu</code>. There is no Electron and no
+        WebView. When no editor or recording window is open, the app sits quietly in your
+        menu bar and uses virtually zero CPU.
+      </p>
+      <p>
+        The Dock icon appears only while a window is open. You can keep several captures open
+        and switch between them with <code>⌘Tab</code>, then close them and leave your Dock
+        clean.
+      </p>
 
-          <h2>Fast screen capture, clipboard, and reopening your last edit</h2>
-          <p>
-            Global shortcuts trigger capture or recording from anywhere. You can customize every
-            binding in Preferences, or run the same actions straight from the menu bar.
-          </p>
+      <h2>Fast screen capture, clipboard, and reopening your last edit</h2>
+      <p>
+        Global shortcuts trigger capture or recording from anywhere. You can customize every
+        binding in Preferences, or run the same actions straight from the menu bar.
+      </p>
 
-          <div class="my-6 overflow-hidden rounded-xl border border-line bg-card">
-            <table class="w-full text-left text-sm">
-              <thead class="border-b border-line text-xs tracking-wide text-muted uppercase">
-                <tr>
-                  <th class="px-4 py-3 font-medium">Action</th>
-                  <th class="px-4 py-3 font-medium">Default shortcut</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-line">
-                {
-                  minisnap.shortcuts.map((item) => (
-                    <tr>
-                      <td class="px-4 py-3 text-secondary">{item.action}</td>
-                      <td class="px-4 py-3 font-mono text-xs text-ink">
-                        <kbd class="rounded border border-line bg-paper px-2 py-1">
-                          {item.shortcut}
-                        </kbd>
-                      </td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
-          </div>
-
-          <p>
-            Two small details save me time every day. First, <strong>Open from clipboard</strong>{' '}
-            opens whatever image is already in your clipboard straight into the editor. Second,{' '}
-            <strong>Open Last Image</strong> reopens the most recently closed editor window with
-            its annotations still editable.
-          </p>
-          <p>
-            If you often paste raw screenshots immediately, enable{' '}
-            <strong>After capture</strong> in Preferences. Minisnap copies the unannotated capture
-            to your clipboard the moment the editor opens, while <code>⌘C</code> still copies the
-            annotated version.
-          </p>
-
-          <h2>Screenshot annotation editor</h2>
-          <p>
-            Each tool has a single-key shortcut and remembers your last color and stroke or font
-            size across windows and app restarts.
-          </p>
-
-          <div class="my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="my-6 overflow-hidden rounded-xl border border-line bg-card">
+        <table class="w-full text-left text-sm">
+          <thead class="border-b border-line text-xs tracking-wide text-muted uppercase">
+            <tr>
+              <th class="px-4 py-3 font-medium">Action</th>
+              <th class="px-4 py-3 font-medium">Default shortcut</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
             {
-              minisnap.annotationTools.map((tool) => (
-                <article class="rounded-xl border border-line bg-card p-4 sm:max-lg:last:odd:col-span-2">
-                  <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-sm font-medium text-ink">{tool.name}</h3>
-                    <kbd class="rounded border border-line bg-paper px-2 py-0.5 font-mono text-xs text-ink">
-                      {tool.key}
+              minisnap.shortcuts.map((item) => (
+                <tr>
+                  <td class="px-4 py-3 text-secondary">{item.action}</td>
+                  <td class="px-4 py-3 font-mono text-xs text-ink">
+                    <kbd class="rounded border border-line bg-paper px-2 py-1">
+                      {item.shortcut}
                     </kbd>
-                  </div>
-                  <p class="mt-2 text-xs leading-relaxed text-secondary">
-                    {tool.description}
-                  </p>
-                </article>
+                  </td>
+                </tr>
               ))
             }
-          </div>
+          </tbody>
+        </table>
+      </div>
 
-          <p>
-            You can select any vector shape, arrow, callout, blur, or spotlight to move or
-            resize it later. Labels rotate smoothly with a top handle (hold <code>Shift</code>{' '}
-            for 15° steps), <code>⌘Z</code> handles undo and redo, and zoom runs from 10% to 800%
-            plus <strong>Fit</strong>.
-          </p>
+      <p>
+        Two small details save me time every day. First, <strong>Open from clipboard</strong>{' '}
+        opens whatever image is already in your clipboard straight into the editor. Second,{' '}
+        <strong>Open Last Image</strong> reopens the most recently closed editor window with
+        its annotations still editable.
+      </p>
+      <p>
+        If you often paste raw screenshots immediately, enable{' '}
+        <strong>After capture</strong> in Preferences. Minisnap copies the unannotated capture
+        to your clipboard the moment the editor opens, while <code>⌘C</code> still copies the
+        annotated version.
+      </p>
 
-          <h2>Silent screen recording and built-in trimming</h2>
-          <p>
-            Press <code>⌥⌘7</code> to record a selected area or <code>⌥⌘8</code> to record the
-            main display. Recordings are silent and include your cursor. A small floating panel
-            shows the elapsed timer without ever appearing inside the recorded video, and the menu
-            bar icon changes to a stop symbol while recording runs.
-          </p>
-          <p>
-            When you click <strong>Stop</strong>, a result window opens immediately with video
-            playback and a thumbnail strip. Drag the start and end handles to trim the clip, then
-            export to <strong>MP4</strong> or <strong>MOV</strong> in{' '}
-            <strong>Original</strong>, <strong>Full</strong>, <strong>1080p</strong>, or{' '}
-            <strong>720p</strong>.
-          </p>
+      <h2>Screenshot annotation editor</h2>
+      <p>
+        Each tool has a single-key shortcut and remembers your last color and stroke or font
+        size across windows and app restarts.
+      </p>
 
-          <figure class="my-8 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
-            {/* Autoplay cannot depend on a media query, so there are two players.
-                When the visitor asks for less motion, the first one is hidden and
-                has no source to play, and the second one waits for a click. */}
-            <video
-              autoplay
-              muted
-              loop
-              playsinline
-              controls
-              preload="metadata"
-              poster="/apps/minisnap/recording-trim-poster.webp"
-              width="704"
-              height="528"
-              aria-labelledby="recording-caption"
-              class="h-auto w-full rounded-lg motion-reduce:hidden"
-            >
-              <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.webm" type="video/webm" />
-              <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
-            </video>
-            <video
-              muted
-              loop
-              playsinline
-              controls
-              preload="none"
-              poster="/apps/minisnap/recording-trim-poster.webp"
-              width="704"
-              height="528"
-              aria-labelledby="recording-caption"
-              class="hidden h-auto w-full rounded-lg motion-reduce:block"
-            >
-              <source src="/apps/minisnap/recording-trim.webm" type="video/webm" />
-              <source src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
-            </video>
-            <figcaption id="recording-caption" class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
-              Trimming a screen recording with start and end timeline handles before exporting to
-              MP4 or MOV.
-            </figcaption>
-          </figure>
+      <div class="my-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          minisnap.annotationTools.map((tool) => (
+            <article class="rounded-xl border border-line bg-card p-4 sm:max-lg:last:odd:col-span-2">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-sm font-medium text-ink">{tool.name}</h3>
+                <kbd class="rounded border border-line bg-paper px-2 py-0.5 font-mono text-xs text-ink">
+                  {tool.key}
+                </kbd>
+              </div>
+              <p class="mt-2 text-xs leading-relaxed text-secondary">
+                {tool.description}
+              </p>
+            </article>
+          ))
+        }
+      </div>
 
-          <h2>Copy, save locally, or upload over SFTP</h2>
-          <p>
-            Most screenshots go straight to the clipboard with <code>⌘C</code> or save to disk as
-            PNG or JPEG with <code>⌘S</code> using your filename template (the default is{' '}
-            <code>minisnap-%Y%m%d-%H%M%S-%R</code>).
-          </p>
-          <p>
-            When I need a link instead of an attachment, I use the built-in SFTP uploader. Point
-            Preferences at your own server directory and public base URL, authenticate via SSH
-            agent, private key, or password, and click <strong>Upload to SFTP</strong> in either
-            editor. Minisnap uploads the image or trimmed video and copies the public URL to your
-            clipboard.
-          </p>
+      <p>
+        You can select any vector shape, arrow, callout, blur, or spotlight to move or
+        resize it later. Labels rotate smoothly with a top handle (hold <code>Shift</code>{' '}
+        for 15° steps), <code>⌘Z</code> handles undo and redo, and zoom runs from 10% to 800%
+        plus <strong>Fit</strong>.
+      </p>
 
-          <h2>Privacy, security, and built-in updates</h2>
-          <p>
-            Minisnap works completely locally without configuring a server, signing into an
-            account, or sending telemetry. If you configure SFTP, passwords and key passphrases
-            are stored in the macOS Keychain, and host keys are verified against{' '}
-            <code>~/.ssh/known_hosts</code> before connecting.
-          </p>
-          <p>
-            Preferences also let you customize all four global shortcuts, switch between light,
-            dark, and system themes, and pick between the <code>Stable</code> and{' '}
-            <code>Nightly</code> update channels. Built-in updates verify the SHA-256 checksum,
-            Developer ID signature, and Apple notarization before replacing the app bundle.
-          </p>
+      <h2>Silent screen recording and built-in trimming</h2>
+      <p>
+        Press <code>⌥⌘7</code> to record a selected area or <code>⌥⌘8</code> to record the
+        main display. Recordings are silent and include your cursor. A small floating panel
+        shows the elapsed timer without ever appearing inside the recorded video, and the menu
+        bar icon changes to a stop symbol while recording runs.
+      </p>
+      <p>
+        When you click <strong>Stop</strong>, a result window opens immediately with video
+        playback and a thumbnail strip. Drag the start and end handles to trim the clip, then
+        export to <strong>MP4</strong> or <strong>MOV</strong> in{' '}
+        <strong>Original</strong>, <strong>Full</strong>, <strong>1080p</strong>, or{' '}
+        <strong>720p</strong>.
+      </p>
 
-          <h2>Current release status and honest limits</h2>
-          <p>
-            Minisnap currently ships signed and notarized{' '}
-            <a href={minisnap.releasesUrl} target="_blank" rel="noopener">
-              nightly builds on GitHub Releases
-            </a>{' '}
-            (<code>v0.1.0-nightly.*</code>) while polishing toward its first stable tag. A few
-            explicit boundaries keep the codebase small:
-          </p>
-          <ul>
-            <li>Prebuilt release zips target Apple silicon Macs (Intel Macs can build from source with Rust 1.89+).</li>
-            <li>Screen recordings are silent, with no microphone or system audio capture.</li>
-            <li>Video uploads support SFTP only.</li>
-          </ul>
+      <figure class="my-8 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
+        {/* Autoplay cannot depend on a media query, so there are two players.
+            When the visitor asks for less motion, the first one is hidden and
+            has no source to play, and the second one waits for a click. */}
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          poster="/apps/minisnap/recording-trim-poster.webp"
+          width="704"
+          height="528"
+          aria-labelledby="recording-caption"
+          class="h-auto w-full rounded-lg motion-reduce:hidden"
+        >
+          <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.webm" type="video/webm" />
+          <source media="(prefers-reduced-motion: no-preference)" src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
+        </video>
+        <video
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+          poster="/apps/minisnap/recording-trim-poster.webp"
+          width="704"
+          height="528"
+          aria-labelledby="recording-caption"
+          class="hidden h-auto w-full rounded-lg motion-reduce:block"
+        >
+          <source src="/apps/minisnap/recording-trim.webm" type="video/webm" />
+          <source src="/apps/minisnap/recording-trim.mp4" type="video/mp4" />
+        </video>
+        <figcaption id="recording-caption" class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
+          Trimming a screen recording with start and end timeline handles before exporting to
+          MP4 or MOV.
+        </figcaption>
+      </figure>
 
-          <h2>Install Minisnap and share feedback</h2>
-          <ol>
-            <li>
-              Download the latest Apple silicon zip from{' '}
-              <a href={minisnap.releasesUrl} target="_blank" rel="noopener">GitHub Releases</a>,
-              extract it, and move <code>minisnap.app</code> to <code>/Applications</code>.
-            </li>
-            <li>
-              Open Minisnap. When prompted for Screen Recording access, click{' '}
-              <strong>Grant Access</strong>, enable Minisnap in System Settings, and click{' '}
-              <strong>Relaunch Minisnap</strong>.
-            </li>
-            <li>
-              Press <code>⌥⌘5</code> to capture and annotate, or <code>⌥⌘7</code> to record and
-              trim. Read the{' '}
-              <a href={minisnap.userGuideUrl} target="_blank" rel="noopener">user guide</a>{' '}
-              for full shortcut, filename, and SFTP details.
-            </li>
-          </ol>
+      <h2>Copy, save locally, or upload over SFTP</h2>
+      <p>
+        Most screenshots go straight to the clipboard with <code>⌘C</code> or save to disk as
+        PNG or JPEG with <code>⌘S</code> using your filename template (the default is{' '}
+        <code>minisnap-%Y%m%d-%H%M%S-%R</code>).
+      </p>
+      <p>
+        When I need a link instead of an attachment, I use the built-in SFTP uploader. Point
+        Preferences at your own server directory and public base URL, authenticate via SSH
+        agent, private key, or password, and click <strong>Upload to SFTP</strong> in either
+        editor. Minisnap uploads the image or trimmed video and copies the public URL to your
+        clipboard.
+      </p>
 
-          <section
-            class="my-10 rounded-2xl border border-accent/25 bg-accent-soft p-6 sm:p-8"
-            aria-labelledby="feedback-title"
+      <h2>Privacy, security, and built-in updates</h2>
+      <p>
+        Minisnap works completely locally without configuring a server, signing into an
+        account, or sending telemetry. If you configure SFTP, passwords and key passphrases
+        are stored in the macOS Keychain, and host keys are verified against{' '}
+        <code>~/.ssh/known_hosts</code> before connecting.
+      </p>
+      <p>
+        Preferences also let you customize all four global shortcuts, switch between light,
+        dark, and system themes, and pick between the <code>Stable</code> and{' '}
+        <code>Nightly</code> update channels. Built-in updates verify the SHA-256 checksum,
+        Developer ID signature, and Apple notarization before replacing the app bundle.
+      </p>
+
+      <h2>Current release status and honest limits</h2>
+      <p>
+        Minisnap currently ships signed and notarized{' '}
+        <a href={minisnap.releasesUrl} target="_blank" rel="noopener">
+          nightly builds on GitHub Releases
+        </a>{' '}
+        (<code>v0.1.0-nightly.*</code>) while polishing toward its first stable tag. A few
+        explicit boundaries keep the codebase small:
+      </p>
+      <ul>
+        <li>Prebuilt release zips target Apple silicon Macs (Intel Macs can build from source with Rust 1.89+).</li>
+        <li>Screen recordings are silent, with no microphone or system audio capture.</li>
+        <li>Video uploads support SFTP only.</li>
+      </ul>
+
+      <h2>Install Minisnap and share feedback</h2>
+      <ol>
+        <li>
+          Download the latest Apple silicon zip from{' '}
+          <a href={minisnap.releasesUrl} target="_blank" rel="noopener">GitHub Releases</a>,
+          extract it, and move <code>minisnap.app</code> to <code>/Applications</code>.
+        </li>
+        <li>
+          Open Minisnap. When prompted for Screen Recording access, click{' '}
+          <strong>Grant Access</strong>, enable Minisnap in System Settings, and click{' '}
+          <strong>Relaunch Minisnap</strong>.
+        </li>
+        <li>
+          Press <code>⌥⌘5</code> to capture and annotate, or <code>⌥⌘7</code> to record and
+          trim. Read the{' '}
+          <a href={minisnap.userGuideUrl} target="_blank" rel="noopener">user guide</a>{' '}
+          for full shortcut, filename, and SFTP details.
+        </li>
+      </ol>
+
+      <section
+        class="my-10 rounded-2xl border border-accent/25 bg-accent-soft p-6 sm:p-8"
+        aria-labelledby="feedback-title"
+      >
+        <h3 id="feedback-title" class="font-display text-2xl font-medium text-ink">
+          Found a bug or missing a workflow?
+        </h3>
+        <p class="mt-3 text-sm leading-relaxed text-secondary">
+          I built Minisnap for my own use, so real feedback from other macOS users helps
+          shape what comes next. If you hit a rough edge or want a small improvement, open an
+          issue on GitHub.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a
+            href={minisnap.issuesUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
           >
-            <h3 id="feedback-title" class="font-display text-2xl font-medium text-ink">
-              Found a bug or missing a workflow?
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-secondary">
-              I built Minisnap for my own use, so real feedback from other macOS users helps
-              shape what comes next. If you hit a rough edge or want a small improvement, open an
-              issue on GitHub.
-            </p>
-            <div class="mt-5 flex flex-wrap gap-3">
-              <a
-                href={minisnap.issuesUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-11 items-center justify-center rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#075443] dark:text-[#08261f] dark:hover:bg-[#6ee7b7]"
-              >
-                Open a GitHub issue <span aria-hidden="true" class="ml-2">↗</span>
-              </a>
-              <a
-                href={minisnap.releasesUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
-              >
-                All releases <span aria-hidden="true" class="ml-2">↗</span>
-              </a>
-            </div>
-          </section>
+            Open a GitHub issue <span aria-hidden="true" class="ml-2">↗</span>
+          </a>
+          <a
+            href={minisnap.releasesUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex min-h-11 items-center justify-center rounded-lg border border-line bg-card px-4 py-2.5 text-sm font-medium text-secondary transition-colors hover:border-accent hover:text-accent"
+          >
+            All releases <span aria-hidden="true" class="ml-2">↗</span>
+          </a>
+        </div>
+      </section>
 
-          <h2>Frequently asked questions</h2>
-          <AppFaqList faqs={minisnap.faqs} />
-        </ArticleBody>
-      </article>
-    </main>
-
-    <AppFooter app={minisnap} />
-  </div>
-</Layout>
+      <h2>Frequently asked questions</h2>
+      <AppFaqList faqs={minisnap.faqs} />
+    </ArticleBody>
+  </article>
+</AppShell>

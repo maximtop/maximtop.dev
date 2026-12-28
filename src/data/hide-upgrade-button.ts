@@ -1,3 +1,4 @@
+import { contactEmail } from './contact';
 import { extensionStoreCatalog, extensionStoreLinks } from './store-links';
 
 const baseUrl = extensionStoreCatalog.hideUpgradeButton.pagePath;
@@ -21,7 +22,7 @@ export const hideUpgradeButton = {
     'https://github.com/maximtop/hide-gmail-upgrade-button/blob/master/PRIVACY.md',
   iconUrl: '/extensions/hide-upgrade-button/icon.svg',
   ogImageUrl: '/extensions/hide-upgrade-button/og.png',
-  contactEmail: 'me@maximtop.dev',
+  contactEmail,
 } as const;
 
 export const hideUpgradeButtonNav = [
