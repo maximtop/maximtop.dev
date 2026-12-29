@@ -70,14 +70,6 @@ export const makeItSoundNatural = {
       caption: 'One text in all four styles. Click the number of edits to see them marked.',
     },
   },
-  demo: {
-    videoWebmUrl: '/apps/make-it-sound-natural/demo.webm',
-    videoMp4Url: '/apps/make-it-sound-natural/demo.mp4',
-    posterUrl: '/apps/make-it-sound-natural/demo-poster.webp',
-    label:
-      'In TextEdit, a message with mistakes is selected and Command-Shift-K is pressed. A corrected version replaces it, and a bubble offers four styles. Option-3 makes the message formal, and Option-2 makes it casual.',
-    caption: 'Recorded in TextEdit at real speed. The keys above the text were added to the video.',
-  },
   faqs: [
     {
       question: 'Is it free?',

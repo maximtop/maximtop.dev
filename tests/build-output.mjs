@@ -423,30 +423,6 @@ test('make-it-sound-natural page shows the app window', async () => {
   }
 });
 
-test('make-it-sound-natural page publishes its demo and does not autoplay it for reduced motion', async () => {
-  const html = await readDistHtml('/apps/make-it-sound-natural/');
-  const players = html.match(/<video\b.*?<\/video>/gs) ?? [];
-  assert.equal(players.length, 2, 'the demo should have a player for each motion preference');
-
-  const [autoplaying, reducedMotion] = players;
-  assert.doesNotMatch(reducedMotion.match(/<video\b[^>]*>/)[0], /\sautoplay[\s=>]/);
-  for (const source of autoplaying.match(/<source\s[^>]*>/g)) {
-    assert.equal(
-      attribute(source, 'media'),
-      '(prefers-reduced-motion: no-preference)',
-      `the autoplaying player should get no file with reduced motion: ${source}`,
-    );
-  }
-
-  for (const player of players) {
-    const poster = attribute(player.match(/<video\b[^>]*>/)[0], 'poster');
-    const sources = player.match(/<source\s[^>]*>/g).map((tag) => attribute(tag, 'src'));
-    for (const url of [poster, ...sources]) {
-      assert.ok((await readFile(new URL(`.${url}`, DIST_DIR))).length > 0, `${url} is empty`);
-    }
-  }
-});
-
 test('make-it-sound-natural sharing picture is 1200 by 630', async () => {
   const file = await readFile(new URL('apps/make-it-sound-natural/og.png', DIST_DIR));
   const { format, width, height } = await sharp(file).metadata();
