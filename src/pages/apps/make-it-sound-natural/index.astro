@@ -9,6 +9,7 @@ import { site } from '../../../data/site';
 import { makeItSoundNatural } from '../../../data/make-it-sound-natural';
 import appWindow from '../../../assets/apps/make-it-sound-natural/window.png';
 
+const { demo } = makeItSoundNatural;
 const title = 'Make It Sound Natural — Rewrite Text in Any Mac App';
 const description =
   'Select text in any Mac app, press a shortcut, and a more natural version replaces it. Switch styles in place. Free, open source, uses your AI API key.';
@@ -163,6 +164,45 @@ const schema = [
           <code>⌥4</code> or click a number.
         </li>
       </ol>
+      <figure class="my-8 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
+        {/* Autoplay cannot depend on a media query, so there are two players.
+            When the visitor asks for less motion, the first one is hidden and
+            has no source to play, and the second one waits for a click. */}
+        <video
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          preload="metadata"
+          poster={demo.posterUrl}
+          width="960"
+          height="630"
+          aria-label={demo.label}
+          class="h-auto w-full rounded-lg motion-reduce:hidden"
+        >
+          <source media="(prefers-reduced-motion: no-preference)" src={demo.videoWebmUrl} type="video/webm" />
+          <source media="(prefers-reduced-motion: no-preference)" src={demo.videoMp4Url} type="video/mp4" />
+        </video>
+        <video
+          muted
+          loop
+          playsinline
+          controls
+          preload="none"
+          poster={demo.posterUrl}
+          width="960"
+          height="630"
+          aria-label={demo.label}
+          class="hidden h-auto w-full rounded-lg motion-reduce:block"
+        >
+          <source src={demo.videoWebmUrl} type="video/webm" />
+          <source src={demo.videoMp4Url} type="video/mp4" />
+        </video>
+        <figcaption class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
+          {demo.caption}
+        </figcaption>
+      </figure>
       <p>
         All four versions come in one answer, so switching doesn't send another request. The
         bubble stays for five seconds, or longer while the pointer is on it. It also goes away
