@@ -1,12 +1,12 @@
 ---
-/** A drawn Google button, sized by the surrounding font size. A crossed-out one is hidden by the extension. */
+// A drawn Google button, sized by the surrounding font size. A crossed-out one is hidden by the extension.
 interface Props {
   kind: 'upgrade' | 'gemini' | 'file-moves' | 'youtube';
   crossedOut?: boolean;
 }
 
 const { kind, crossedOut = false } = Astro.props;
-/* The label is split where the slash passes, so the slash never covers a letter. */
+// The label is split where the slash passes, so the slash never covers a letter.
 const labels = {
   upgrade: ['Up', 'grade'],
   gemini: ['Ask', ' Gemini'],

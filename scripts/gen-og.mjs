@@ -89,7 +89,7 @@ const splitForHackerNewsOg = `<svg width="1200" height="630" xmlns="http://www.w
   <text x="1152" y="598" text-anchor="end" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ff761b">ADD TO CHROME</text>
 </svg>`;
 
-/** The sharing picture of an app: its name and tagline on the left, a framed picture on the right. */
+// The sharing picture of an app: its name and tagline on the left, a framed picture on the right.
 async function appOg({ iconPath, picturePath, title, tagline, details = [] }) {
   const icon = await fs.readFile(iconPath);
   const picture = await fs.readFile(picturePath);

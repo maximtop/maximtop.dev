@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { test } from 'node:test';
+import { parse } from 'parse5';
 import sharp from 'sharp';
 import { extensionStoreCatalog } from '../src/data/store-links.mjs';
 import {
@@ -13,7 +14,7 @@ const DIST_DIR = new URL('../dist/', import.meta.url);
 
 const MISN_GITHUB_URL = 'https://github.com/make-it-sound-natural/misn-desktop';
 
-/** Astro keeps the name of the source file at the start of a built picture's name. */
+// Astro keeps the name of the source file at the start of a built picture's name.
 const MISN_WINDOW_SRC = /^\/_astro\/window\./;
 const MINISNAP_EDITOR_SRC = /^\/_astro\/editor-preview\./;
 
@@ -39,7 +40,7 @@ function decodeEntities(value) {
   return value.replace(/&(?:amp|lt|gt|#39|quot);/g, (entity) => HTML_ENTITIES[entity]);
 }
 
-/** A tag becomes a space, because Astro prints neighboring elements without one between them. */
+// A tag becomes a space, because Astro prints neighboring elements without one between them.
 function pageText(html) {
   return decodeEntities(html.replace(/<[^>]+>/g, ' '))
     .replace(/\s+/g, ' ')
@@ -64,9 +65,20 @@ function pageLinks(html) {
   }));
 }
 
-/** Whether an element has this id. A commented-out element does not count. */
-function hasId(html, id) {
-  return html.replace(/<!--.*?-->/gs, '').includes(` id="${id}"`);
+// All elements of a parsed page, in document order. Commented-out ones are not elements.
+function elementsOf(node) {
+  return (node.childNodes ?? [])
+    .filter((child) => child.tagName)
+    .flatMap((element) => [element, ...elementsOf(element)]);
+}
+
+function attributeOf(element, name) {
+  return element.attrs.find((attr) => attr.name === name)?.value;
+}
+
+function textOf(node) {
+  const text = node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(textOf).join(' ');
+  return text.replace(/\s+/g, ' ').trim();
 }
 
 function structuredDataOf(html) {
@@ -156,7 +168,7 @@ test('homepage and extension subpages do not include extradar button hooks', asy
 });
 
 test('links to homepage sections lead to ids that exist there', async () => {
-  const homeHtml = await readDistHtml('/');
+  const homeIds = elementsOf(parse(await readDistHtml('/'))).map((element) => attributeOf(element, 'id'));
   const sectionLinks = (html) =>
     pageLinks(html)
       .filter(({ href }) => href.startsWith('/#'))
@@ -164,7 +176,7 @@ test('links to homepage sections lead to ids that exist there', async () => {
 
   for (const { file, html } of await readAllDistHtml()) {
     for (const id of sectionLinks(html)) {
-      assert.ok(hasId(homeHtml, id), `${file} links to /#${id}, which the homepage lacks`);
+      assert.ok(homeIds.includes(id), `${file} links to /#${id}, which the homepage lacks`);
     }
   }
   for (const pagePath of [
@@ -183,25 +195,51 @@ test('links to homepage sections lead to ids that exist there', async () => {
 
 test('every page starts with a skip link that leads to its main content', async () => {
   for (const { file, html } of await readAllDistHtml()) {
-    const id = html.match(/<body[^>]*>\s*<a href="#([^"]+)"/)?.[1];
+    const elements = elementsOf(parse(html));
+    const link = elements[elements.findIndex(({ tagName }) => tagName === 'body') + 1];
+    const id = link?.tagName === 'a' && attributeOf(link, 'href')?.match(/^#(.+)$/)?.[1];
     assert.ok(id, `${file} should start with a skip link`);
-    assert.match(html, new RegExp(`<main[^>]* id="${id}"`), `${file} has no <main id="${id}">`);
+    assert.ok(textOf(link), `${file}: the skip link has no text`);
+    const targets = elements.filter((element) => attributeOf(element, 'id') === id);
+    // The browser goes to the first element with the id, whatever it is.
+    assert.equal(targets.length, 1, `${file} should have the id "${id}" once`);
+    assert.equal(targets[0].tagName, 'main', `${file} has no <main id="${id}">`);
+  }
+});
+
+test('every id in aria-labelledby leads to an element with text', async () => {
+  for (const { file, html } of await readAllDistHtml()) {
+    const elements = elementsOf(parse(html));
+    for (const element of elements) {
+      const ids = attributeOf(element, 'aria-labelledby')?.split(/\s+/) ?? [];
+      for (const id of ids) {
+        const label = elements.find((candidate) => attributeOf(candidate, 'id') === id);
+        assert.ok(label && textOf(label), `${file}: <${element.tagName}> takes its name from "${id}", which has no text`);
+      }
+    }
   }
 });
 
 test('blocks that scroll sideways take the keyboard focus and have a name', async () => {
+  let blockCount = 0;
   for (const { file, html } of await readAllDistHtml()) {
-    for (const [tag] of html.matchAll(/<[^>]*\boverflow-x-auto\b[^>]*>/g)) {
-      assert.match(tag, / tabindex="0"/, `${file}: ${tag} cannot take the focus`);
+    const elements = elementsOf(parse(html));
+    for (const element of elements) {
+      const classes = attributeOf(element, 'class') ?? '';
+      if (!/\boverflow-(x-)?(auto|scroll)\b/.test(classes)) {
+        continue;
+      }
+      blockCount += 1;
+      const block = `${file}: <${element.tagName} class="${classes}">`;
+      assert.equal(attributeOf(element, 'tabindex'), '0', `${block} cannot take the focus`);
       // On an element without such a role the name does not count.
-      assert.match(tag, / role="(group|region)"/, `${file}: ${tag} has no role`);
-      const labelId = tag.match(/aria-labelledby="([^"]+)"/)?.[1];
-      assert.ok(
-        labelId ? hasId(html, labelId) : /aria-label="[^"]+"/.test(tag),
-        `${file}: ${tag} has no name`,
-      );
+      assert.match(attributeOf(element, 'role') ?? '', /^(group|region)$/, `${block} has no role`);
+      // The test above checks where aria-labelledby leads.
+      const name = attributeOf(element, 'aria-labelledby') || attributeOf(element, 'aria-label')?.trim();
+      assert.ok(name, `${block} has no name`);
     }
   }
+  assert.ok(blockCount > 0, 'no blocks that scroll sideways were found');
 });
 
 test('how it works, privacy and support pages of the extensions describe themselves as a web page', async () => {
