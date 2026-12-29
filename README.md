@@ -19,8 +19,9 @@ The site opens at `http://localhost:4321`.
 | Command           | Action                                                     |
 | :---------------- | :--------------------------------------------------------- |
 | `npm run dev`     | Starts the local dev server                                |
+| `npm run lint`    | Runs ESLint                                                |
 | `npm test`        | Runs the unit tests                                        |
-| `npm run build`   | Runs the tests, builds `./dist/` and checks the built HTML |
+| `npm run build`   | Lints, tests, builds `./dist/` and checks the built HTML   |
 | `npm run preview` | Serves the built site locally                              |
 
 ## Project structure
