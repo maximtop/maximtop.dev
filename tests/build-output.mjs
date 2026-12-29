@@ -428,8 +428,15 @@ test('make-it-sound-natural page publishes its demo and does not autoplay it for
   const players = html.match(/<video\b.*?<\/video>/gs) ?? [];
   assert.equal(players.length, 2, 'the demo should have a player for each motion preference');
 
-  const [, reducedMotion] = players;
+  const [autoplaying, reducedMotion] = players;
   assert.doesNotMatch(reducedMotion.match(/<video\b[^>]*>/)[0], /\sautoplay[\s=>]/);
+  for (const source of autoplaying.match(/<source\s[^>]*>/g)) {
+    assert.equal(
+      attribute(source, 'media'),
+      '(prefers-reduced-motion: no-preference)',
+      `the autoplaying player should get no file with reduced motion: ${source}`,
+    );
+  }
 
   for (const player of players) {
     const poster = attribute(player.match(/<video\b[^>]*>/)[0], 'poster');

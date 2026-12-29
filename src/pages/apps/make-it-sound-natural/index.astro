@@ -10,6 +10,22 @@ import { makeItSoundNatural } from '../../../data/make-it-sound-natural';
 import appWindow from '../../../assets/apps/make-it-sound-natural/window.png';
 
 const { demo } = makeItSoundNatural;
+/** What both players of the demo share. */
+const demoPlayer = {
+  muted: true,
+  loop: true,
+  playsinline: true,
+  controls: true,
+  poster: demo.posterUrl,
+  width: 960,
+  height: 630,
+  'aria-label': demo.label,
+};
+const demoSources = [
+  { src: demo.videoMp4Url, type: 'video/mp4' },
+  { src: demo.videoWebmUrl, type: 'video/webm' },
+];
+
 const title = 'Make It Sound Natural — Rewrite Text in Any Mac App';
 const description =
   'Select text in any Mac app, press a shortcut, and a more natural version replaces it. Switch styles in place. Free, open source, uses your AI API key.';
@@ -165,39 +181,30 @@ const schema = [
         </li>
       </ol>
       <figure class="my-8 overflow-hidden rounded-2xl border border-line bg-card p-3 shadow-sm sm:p-4">
-        {/* Autoplay cannot depend on a media query, so there are two players.
-            When the visitor asks for less motion, the first one is hidden and
-            has no source to play, and the second one waits for a click. */}
+        {/* Autoplay cannot depend on a media query, so there are two players, and CSS
+            shows the second one when the visitor asks for less motion. That one waits
+            for a click. The first one picks its source when the page loads:
+            - with less motion asked for by then, it gets none, and needs a reload to
+              play after the setting is turned off;
+            - with less motion asked for later, it is hidden but keeps its source. */}
         <video
+          {...demoPlayer}
           autoplay
-          muted
-          loop
-          playsinline
-          controls
           preload="metadata"
-          poster={demo.posterUrl}
-          width="960"
-          height="630"
-          aria-label={demo.label}
           class="h-auto w-full rounded-lg motion-reduce:hidden"
         >
-          <source media="(prefers-reduced-motion: no-preference)" src={demo.videoWebmUrl} type="video/webm" />
-          <source media="(prefers-reduced-motion: no-preference)" src={demo.videoMp4Url} type="video/mp4" />
+          {
+            demoSources.map((source) => (
+              <source {...source} media="(prefers-reduced-motion: no-preference)" />
+            ))
+          }
         </video>
         <video
-          muted
-          loop
-          playsinline
-          controls
+          {...demoPlayer}
           preload="none"
-          poster={demo.posterUrl}
-          width="960"
-          height="630"
-          aria-label={demo.label}
           class="hidden h-auto w-full rounded-lg motion-reduce:block"
         >
-          <source src={demo.videoWebmUrl} type="video/webm" />
-          <source src={demo.videoMp4Url} type="video/mp4" />
+          {demoSources.map((source) => <source {...source} />)}
         </video>
         <figcaption class="px-2 pt-3 pb-1 text-center text-xs leading-relaxed text-muted sm:text-sm">
           {demo.caption}
